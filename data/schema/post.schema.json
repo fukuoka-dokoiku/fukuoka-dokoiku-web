@@ -80,6 +80,12 @@
         }
       }
     },
+    "cover_photo": {
+      "description": "動画の表紙（カバー画像）のファイル名。photos/<id>/ に置いたファイル名だけを書く（例: cover.jpg）。縦長（横1080px）、500KB以下。トップの「動画で見る」と動画ページに使う。",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(jpg|jpeg|png|webp)$",
+      "maxLength": 64
+    },
     "question": {
       "description": "コメントを促す質問（任意）。動画の最終ページと同じ文言。",
       "type": "string",

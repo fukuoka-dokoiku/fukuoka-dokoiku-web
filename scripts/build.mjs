@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   ROOT, CONFIG, PHOTO_DIR, loadPosts, validateAll, visiblePosts,
-  spotTags, isFree, wardOf, jstYmd, daysBetween, md,
+  spotTags, isFree, wardOf, jstYmd, daysBetween, md, tiktokVideoId,
 } from './lib.mjs';
 import * as icon from './icons.mjs';
 
@@ -48,6 +48,15 @@ const wardsOf = (post) => [...new Set(post.spots.map((s) => wardOf(s.area)))];
 const mapUrl = (s) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map_query || `${s.name} 福岡`)}`;
 const tiktokOf = (post) => post.sns.tiktok_url || CONFIG.tiktok_profile;
+const videoIdOf = (post) => tiktokVideoId(post.sns.tiktok_url);
+const videoPath = (post) => `${postPath(post)}video/`;
+/** 動画の表紙（cover_photo）。なければ1番目のスポット写真 */
+const coverOf = (post) => (post.cover_photo ? { photo: post.cover_photo } : firstPhoto(post));
+/** 「動画を見る」のリンク先：サイト内の動画ページ（IDがあれば）／TikTok */
+const videoLink = (post) =>
+  videoIdOf(post) ? { href: url(videoPath(post)), attrs: '' } : { href: esc(tiktokOf(post)), attrs: ` ${ext}` };
+const playerSrc = (id) =>
+  `https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0&description=1&music_info=1`;
 const instagramOf = (post) => post.sns.instagram_url || CONFIG.instagram_profile;
 const ext = 'rel="noopener" target="_blank"';
 const num = (s) => `<span class="num">${esc(s)}</span>`;
@@ -179,10 +188,10 @@ ${ending.length ? `<section class="sec sec-scroll">
 ${posts.length ? `<section class="sec sec-scroll">
   <div class="sec-head"><h2 class="sec-title">動画で見る</h2><a href="${esc(CONFIG.tiktok_profile)}" ${ext} class="sec-more">${icon.tiktok(14)}もっと見る</a></div>
   <div class="hscroll">
-    ${posts.slice(0, 6).map((p) => `<a href="${esc(tiktokOf(p))}" ${ext} class="video-card" aria-label="${esc(p.title)}（TikTokで見る）">
-      <div class="video-photo-wrap">${photo(p, firstPhoto(p), 'video-photo')}<span class="play">${icon.play(14)}</span></div>
+    ${posts.slice(0, 6).map((p) => { const v = videoLink(p); return `<a href="${v.href}"${v.attrs} class="video-card" aria-label="${esc(p.title)}の動画を見る">
+      <div class="video-photo-wrap">${photo(p, coverOf(p), 'video-photo')}<span class="play">${icon.play(14)}</span></div>
       <p class="video-title">${esc(p.title)}</p>
-    </a>`).join('\n    ')}
+    </a>`; }).join('\n    ')}
   </div>
 </section>` : ''}
 
@@ -331,7 +340,7 @@ function postPage(post) {
   ${post.lead ? `<p class="post-lead">${esc(post.lead)}</p>` : ''}
   <p class="post-meta">${num(dotDate(post.publish_at))} 公開 ・ ${post.spots.length}スポット ・ 情報確認 ${num(checkedText)}</p>
   <div class="post-actions">
-    <a href="${answerUrl}" ${ext} class="btn-primary">${icon.tiktok(18)}動画を見る</a>
+    <a href="${videoLink(post).href}"${videoLink(post).attrs} class="btn-primary">${icon.tiktok(18)}動画を見る</a>
     <a href="${esc(instagramOf(post))}" ${ext} class="btn-circle" aria-label="Instagramで見る">${icon.instagram(20)}</a>
     <button type="button" class="btn-circle" data-share aria-label="このページを共有">${icon.share(18)}</button>
   </div>
@@ -390,6 +399,45 @@ ${rel.length ? `<section class="sec">
   });
 }
 
+// ---------- 動画ページ（TikTok 埋め込みプレーヤー） ----------
+function videoPage(post) {
+  const id = videoIdOf(post);
+  const others = posts.filter((p) => p.id !== post.id && videoIdOf(p)).slice(0, 4);
+  const cover = coverOf(post);
+  const body = `<div class="page-head">
+  <nav class="breadcrumb" aria-label="現在地"><a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(postPath(post))}">${esc(post.title)}</a><span aria-hidden="true">›</span><span>動画</span></nav>
+  <p class="eyebrow">Video</p>
+  <h1 class="page-title video-page-title">${esc(post.title)}</h1>
+</div>
+<section class="sec player-sec">
+  <div class="player">
+    <iframe src="${playerSrc(id)}" title="${esc(post.title)}（TikTokの動画）" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="player-note">再生されないときは、<a href="${esc(post.sns.tiktok_url)}" ${ext}>TikTokで開く</a>からご覧ください。</p>
+  <div class="video-actions">
+    <a href="${url(postPath(post))}" class="btn-primary">地図・営業時間を見る</a>
+    <a href="${esc(post.sns.tiktok_url)}" ${ext} class="btn-circle" aria-label="TikTokで開く">${icon.tiktok(20)}</a>
+    <a href="${esc(instagramOf(post))}" ${ext} class="btn-circle" aria-label="Instagramで見る">${icon.instagram(20)}</a>
+  </div>
+</section>
+${others.length ? `<section class="sec sec-scroll">
+  <h2 class="sec-title sec-title-s">ほかの動画</h2>
+  <div class="hscroll">
+    ${others.map((p) => `<a href="${url(videoPath(p))}" class="video-card" aria-label="${esc(p.title)}の動画を見る">
+      <div class="video-photo-wrap">${photo(p, coverOf(p), 'video-photo')}<span class="play">${icon.play(14)}</span></div>
+      <p class="video-title">${esc(p.title)}</p>
+    </a>`).join('\n    ')}
+  </div>
+</section>` : ''}
+<section class="sec notes">
+  <p>動画はTikTokの埋め込みプレーヤーで再生しています。${cover ? `${esc(CONFIG.photo_notice)}。` : ''}</p>
+</section>`;
+  return layout({
+    title: `${post.title}（動画）`, description: `${post.title}の動画。${CONFIG.description}`, pathName: videoPath(post),
+    body, ogType: 'video.other', ogImage: cover ? photoPath(post, cover) : '',
+  });
+}
+
 // ---------- このサイトについて / 404 ----------
 function aboutPage() {
   const body = `<div class="page-head">
@@ -403,6 +451,8 @@ function aboutPage() {
   <p>掲載情報は各スポットに記載の「情報確認日」時点のものです。料金・営業時間・定休日は変更されることがあります。お出かけ前に公式サイト等で最新の情報をご確認ください。</p>
   <h2 class="sec-title sec-title-s">写真について</h2>
   <p>動画およびこのサイトに掲載している写真はイメージです（AI生成画像を含みます）。実際の様子とは異なる場合がありますので、各スポットの公式情報もあわせてご確認ください。</p>
+  <h2 class="sec-title sec-title-s">動画の再生について</h2>
+  <p>動画ページでは、TikTokが提供する埋め込みプレーヤーで動画を再生しています。プレーヤーの利用には<a href="https://www.tiktok.com/legal/page/global/privacy-policy/ja" ${ext}>TikTokのプライバシーポリシー</a>が適用されます。</p>
   <h2 class="sec-title sec-title-s">掲載内容の修正・掲載のご相談</h2>
   <p>情報の誤りのご指摘や掲載に関するご相談は、TikTokまたはInstagramのDMからご連絡ください。</p>
 </section>`;
@@ -434,7 +484,8 @@ write('about/index.html', aboutPage());
 write('404.html', notFoundPage());
 for (const p of posts) {
   write(`p/${slugOf(p)}/index.html`, postPage(p));
-  for (const s of p.spots) {
+  if (videoIdOf(p)) write(`p/${slugOf(p)}/video/index.html`, videoPage(p));
+  for (const s of [...p.spots, { photo: p.cover_photo }]) {
     if (!s.photo) continue;
     const dest = path.join(OUT, 'photos', p.id, s.photo);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -443,7 +494,7 @@ for (const p of posts) {
 }
 write('.nojekyll', '');
 if (SITE_URL && !preview) {
-  const urls = ['/', LIST_PATH, '/about/', ...posts.map(postPath)];
+  const urls = ['/', LIST_PATH, '/about/', ...posts.flatMap((p) => (videoIdOf(p) ? [postPath(p), videoPath(p)] : [postPath(p)]))];
   write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

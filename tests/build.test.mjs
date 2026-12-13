@@ -43,7 +43,17 @@ test('お手本データでサイトを生成できる', () => {
   assert.match(post, /地下鉄〇〇駅から徒歩5分/);
   assert.match(post, /label label-end/);
 
-  for (const html of [top, list, post]) {
+  // 動画：表紙画像と、サイト内の動画ページ（TikTok 埋め込みプレーヤー）
+  assert.match(top, /href="\/fukuoka-dokoiku-web\/p\/sample-date\/video\/" class="video-card"/);
+  assert.match(top, /photos\/2026-12-20-sample-date\/cover\.jpg/);
+  assert.match(post, /href="\/fukuoka-dokoiku-web\/p\/sample-date\/video\/" class="btn-primary"/);
+  const video = read('p/sample-date/video/index.html');
+  assert.match(video, /<iframe src="https:\/\/www\.tiktok\.com\/player\/v1\/7000000000000000000\?autoplay=1&rel=0/);
+  assert.match(video, /地図・営業時間を見る/);
+  assert.ok(fs.existsSync(path.join(dist, 'photos/2026-12-20-sample-date/cover.jpg')));
+  assert.match(read('sitemap.xml'), /sample-date\/video\//);
+
+  for (const html of [top, list, post, video]) {
     assert.doesNotMatch(html, /undefined|\[object Object\]|NaN/);
   }
   fs.rmSync(dist, { recursive: true, force: true });

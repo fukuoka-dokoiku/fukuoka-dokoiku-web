@@ -152,31 +152,35 @@ export function validateAll(
 
     const seen = new Set();
     const usedPhotos = new Set();
-    post.spots.forEach((s, i) => {
-      if (s.photo) {
-        const label = `spots[${i}] ${s.name}`;
-        const rel = `photos/${post.id}/${s.photo}`;
-        const file = path.join(photoDir, post.id, s.photo);
-        if (usedPhotos.has(s.photo)) err(`${label}: 写真 ${s.photo} が別のスポットでも使われています`);
-        usedPhotos.add(s.photo);
-        if (!fs.existsSync(file)) {
-          err(`${label}: 写真 ${rel} が見つかりません（フォルダ名・ファイル名・拡張子の大文字小文字を確認）`);
-        } else {
-          const kb = fs.statSync(file).size / 1024;
-          const type = detectImageType(file);
-          const ext = s.photo.split('.').pop();
-          if (!type) err(`${label}: ${rel} は JPEG / PNG / WebP の画像ではありません（HEIC などは JPEG に変換してください）`);
-          else if (EXT_TYPE[ext] !== type) err(`${label}: ${rel} の中身は ${type} ですが拡張子が .${ext} です。拡張子を合わせてください`);
-          if (kb > CONFIG.photo_max_kb) err(`${label}: ${rel} が ${Math.round(kb)}KB あります。${CONFIG.photo_max_kb}KB 以下に縮小してください（横1080px・画質80程度が目安）`);
-          else if (kb > CONFIG.photo_warn_kb) warn(`${label}: ${rel} が ${Math.round(kb)}KB あります。${CONFIG.photo_warn_kb}KB 以下がおすすめです`);
-        }
+    const checkImage = (label, name) => {
+      const rel = `photos/${post.id}/${name}`;
+      const file = path.join(photoDir, post.id, name);
+      if (usedPhotos.has(name)) err(`${label}: 写真 ${name} が別の場所でも使われています`);
+      usedPhotos.add(name);
+      if (!fs.existsSync(file)) {
+        err(`${label}: 写真 ${rel} が見つかりません（フォルダ名・ファイル名・拡張子の大文字小文字を確認）`);
+        return;
       }
+      const kb = fs.statSync(file).size / 1024;
+      const type = detectImageType(file);
+      const ext = name.split('.').pop();
+      if (!type) err(`${label}: ${rel} は JPEG / PNG / WebP の画像ではありません（HEIC などは JPEG に変換してください）`);
+      else if (EXT_TYPE[ext] !== type) err(`${label}: ${rel} の中身は ${type} ですが拡張子が .${ext} です。拡張子を合わせてください`);
+      if (kb > CONFIG.photo_max_kb) err(`${label}: ${rel} が ${Math.round(kb)}KB あります。${CONFIG.photo_max_kb}KB 以下に縮小してください（横1080px・画質80程度が目安）`);
+      else if (kb > CONFIG.photo_warn_kb) warn(`${label}: ${rel} が ${Math.round(kb)}KB あります。${CONFIG.photo_warn_kb}KB 以下がおすすめです`);
+    };
+    if (post.cover_photo) checkImage('cover_photo（動画の表紙）', post.cover_photo);
+    post.spots.forEach((s, i) => {
+      if (s.photo) checkImage(`spots[${i}] ${s.name}`, s.photo);
     });
+    if (post.sns.tiktok_url && !tiktokVideoId(post.sns.tiktok_url)) {
+      warn('tiktok_url から動画のIDが読み取れないため、サイト内の動画ページで再生できません。短縮URL（vt.tiktok.com など）ではなく https://www.tiktok.com/@fukuoka_dokoiku/video/数字 の形で書いてください');
+    }
     const folder = path.join(photoDir, post.id);
     if (fs.existsSync(folder)) {
       for (const f of fs.readdirSync(folder)) {
         if (f.startsWith('.')) continue;
-        if (!usedPhotos.has(f)) warn(`photos/${post.id}/${f} はどのスポットの photo にも書かれていません（不要なら削除してください）`);
+        if (!usedPhotos.has(f)) warn(`photos/${post.id}/${f} はどのスポットの photo にも cover_photo にも書かれていません（不要なら削除してください）`);
       }
     }
     post.spots.forEach((s, i) => {
@@ -244,3 +248,9 @@ export const daysBetween = (fromYmd, toYmd) =>
 
 /** 「2027-01-11」→「1/11」 */
 export const md = (ymd) => `${Number(ymd.slice(5, 7))}/${Number(ymd.slice(8, 10))}`;
+
+/** TikTok の投稿URLから動画IDを取り出す（https://www.tiktok.com/@xxx/video/123… → 123…）。取り出せなければ null */
+export const tiktokVideoId = (u) => {
+  const m = /^https:\/\/(?:www\.)?tiktok\.com\/@[^/]+\/video\/(\d{5,25})(?:[/?#]|$)/.exec(u || '');
+  return m ? m[1] : null;
+};

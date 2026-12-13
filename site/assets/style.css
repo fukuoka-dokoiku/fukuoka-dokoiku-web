@@ -301,3 +301,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .cards-tile { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .post-hero { height: 360px; border-radius: 0 0 18px 18px; }
 }
+
+/* ---------- 動画ページ ---------- */
+.video-page-title { font-size: 22px; }
+.player-sec { display: flex; flex-direction: column; align-items: center; }
+.player {
+  width: 100%; max-width: 340px; aspect-ratio: 9 / 16; background: #000; border-radius: 18px; overflow: hidden;
+}
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.player-note { margin-top: 10px; font-size: 12px; color: var(--sub); text-align: center; }
+.video-actions { display: flex; gap: 8px; width: 100%; max-width: 340px; margin-top: 14px; }

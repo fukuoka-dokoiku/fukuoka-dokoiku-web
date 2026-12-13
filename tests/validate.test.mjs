@@ -7,7 +7,13 @@ import { ROOT, validateAll, visiblePosts } from '../scripts/lib.mjs';
 
 const sample = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/examples/2026-12-20-sample-date.json'), 'utf8'));
 const NOW = new Date('2026-12-21T00:00:00+09:00');
-const clone = () => structuredClone(sample);
+// テストの基本形：表紙と TikTok URL はなし（必要なテストで個別に足す）
+const clone = () => {
+  const p = structuredClone(sample);
+  delete p.cover_photo;
+  p.sns.tiktok_url = null;
+  return p;
+};
 const entry = (data, file = `${data.id}.json`) => ({ file, data });
 const PHOTOS = path.join(ROOT, 'docs/examples/photos');
 const run = (...entries) => validateAll(entries, { now: NOW, photoDir: PHOTOS });
@@ -161,7 +167,7 @@ test('ファイル名の書き方違反（大文字・日本語）はエラー',
 test('同じ写真を2つのスポットに使うとエラー', () => {
   const p = clone();
   p.spots[1].photo = p.spots[0].photo;
-  assert.ok(run(entry(p)).errors.some((e) => e.includes('別のスポットでも')));
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('別の場所でも')));
 });
 
 test('使われていない写真・特集のない写真フォルダは注意', () => {
@@ -177,7 +183,7 @@ test('使われていない写真・特集のない写真フォルダは注意',
 import { spotTags, isFree, wardOf, daysBetween, md, jstYmd } from '../scripts/lib.mjs';
 
 test('追加項目つきのお手本はエラーなし', () => {
-  const p = clone();
+  const p = structuredClone(sample);
   assert.ok(p.spots[3].end_date && p.question_options);
   assert.deepEqual(run(entry(p)).errors, []);
 });
@@ -220,4 +226,16 @@ test('表示用の関数', () => {
   assert.equal(daysBetween('2026-12-14', '2026-12-25'), 11);
   assert.equal(md('2027-01-11'), '1/11');
   assert.equal(jstYmd(new Date('2026-12-13T15:30:00Z')), '2026-12-14');
+});
+
+test('cover_photo の確認と、TikTok の短縮URLへの注意', async () => {
+  const { tiktokVideoId } = await import('../scripts/lib.mjs');
+  assert.equal(tiktokVideoId('https://www.tiktok.com/@fukuoka_dokoiku/video/7450000000000000000?lang=ja'), '7450000000000000000');
+  assert.equal(tiktokVideoId('https://vt.tiktok.com/ZSabc/'), null);
+  const p = clone();
+  p.cover_photo = 'nothing.jpg';
+  assert.ok(run(entry(p)).errors.some((e) => e.startsWith(`${p.id}.json: cover_photo`) && e.includes('見つかりません')));
+  const q = clone();
+  q.sns.tiktok_url = 'https://vt.tiktok.com/ZSabc/';
+  assert.ok(run(entry(q)).warnings.some((w) => w.includes('動画のIDが読み取れない')));
 });

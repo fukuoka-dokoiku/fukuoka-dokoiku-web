@@ -6,9 +6,10 @@
   "status": "approved",
   "publish_at": "2026-12-20T19:00:00+09:00",
   "sns": {
-    "tiktok_url": null,
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7000000000000000000",
     "instagram_url": null
   },
+  "cover_photo": "cover.jpg",
   "question": "行きたいのは何番？",
   "question_options": [
     "屋内派",
