@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-14-free-spots",
+  "title": "福岡無料スポット7選",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-14T12:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "tsubame-no-mori",
+      "name": "つばめの杜ひろば",
+      "area": "博多駅",
+      "genre": "展望",
+      "price": "入場無料",
+      "hours": "10:00〜22:00",
+      "closed": "JR博多シティ休業日に準じる",
+      "point": "駅屋上から博多湾まで一望",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "acros-fukuoka",
+      "name": "アクロス福岡ステップガーデン",
+      "area": "天神",
+      "genre": "展望",
+      "price": "入場無料",
+      "hours": "3〜10月9:00〜18:00／11〜2月9:00〜17:00",
+      "closed": "12/31〜1/2・雨天時",
+      "point": "都会の山を登る屋上庭園",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "ohori-park",
+      "name": "大濠公園",
+      "area": "中央区・大濠",
+      "genre": "公園",
+      "price": "入園無料",
+      "hours": "終日（散策）",
+      "closed": "なし",
+      "point": "池の浮見堂と水辺の散歩道",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "fukuoka-castle-maizuru",
+      "name": "福岡城跡・舞鶴公園",
+      "area": "中央区・城内",
+      "genre": "公園",
+      "price": "散策無料",
+      "hours": "終日（散策）",
+      "closed": "なし",
+      "point": "天守台から市街とドームを一望",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "seaside-momochi",
+      "name": "シーサイドももち海浜公園",
+      "area": "早良区・百道浜",
+      "genre": "海浜公園",
+      "price": "公園・砂浜の利用無料",
+      "hours": "終日（散策）",
+      "closed": "なし",
+      "point": "福岡タワーを眺める海辺散歩",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "shiomi-park-observatory",
+      "name": "潮見公園展望台",
+      "area": "東区・志賀島",
+      "genre": "展望",
+      "price": "無料（駐車場約10台・無料）",
+      "hours": "24時間開放",
+      "closed": "なし",
+      "point": "博多湾360度のパノラマ",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "miyajidake-shrine",
+      "name": "宮地嶽神社",
+      "area": "福津市",
+      "genre": "神社",
+      "price": "参拝無料",
+      "hours": "終日参拝可（社務所は日中）",
+      "closed": "なし",
+      "point": "まっすぐ伸びる参道と大注連縄",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    }
+  ],
+  "question": "街なか無料派？自然で無料派？",
+  "question_options": [
+    "街なか無料派",
+    "自然で無料派"
+  ]
+}

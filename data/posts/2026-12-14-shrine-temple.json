@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-14-shrine-temple",
+  "title": "福岡神社仏閣7選",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-14T18:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "kushida-shrine",
+      "name": "櫛田神社",
+      "area": "博多区・上川端",
+      "genre": "神社",
+      "price": "参拝無料",
+      "hours": "開門4:00〜22:00／社務9:00〜17:00",
+      "closed": "無休",
+      "point": "博多の総鎮守、山笠の飾り山笠",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "hakozaki-gu",
+      "name": "筥崎宮",
+      "area": "東区・箱崎",
+      "genre": "神社",
+      "price": "参拝無料",
+      "hours": "開門6:00〜19:00／授与所8:30〜17:30",
+      "closed": "無休",
+      "point": "日本三大八幡宮、「敵国降伏」の楼門",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "sumiyoshi-shrine",
+      "name": "住吉神社",
+      "area": "博多区・住吉",
+      "genre": "神社",
+      "price": "参拝無料",
+      "hours": "受付9:00〜17:00",
+      "closed": "無休",
+      "point": "筑前國一之宮、朱色の本殿",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "tochoji",
+      "name": "東長寺",
+      "area": "博多区・御供所",
+      "genre": "寺院",
+      "price": "境内無料（大仏殿は公式確認）",
+      "hours": "9:00〜17:00（大仏殿16:45まで）",
+      "closed": "無休",
+      "point": "朱塗りの五重塔と福岡大仏",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "kashii-gu",
+      "name": "香椎宮",
+      "area": "東区・香椎",
+      "genre": "神社",
+      "price": "参拝無料",
+      "hours": "開門6:00〜18:00／授与9:00〜17:00",
+      "closed": "無休",
+      "point": "夫婦神を祀る勅祭社、香椎造の本殿",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "munakata-taisha",
+      "name": "宗像大社",
+      "area": "宗像市・田島",
+      "genre": "神社",
+      "price": "参拝無料（神宝館800円）",
+      "hours": "祈願9:00〜17:00／神宝館9:00〜16:30",
+      "closed": "無休",
+      "point": "世界遺産、宗像三女神の総社",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "nyoirinji",
+      "name": "如意輪寺（かえる寺）",
+      "area": "小郡市・横隈",
+      "genre": "寺院",
+      "price": "拝観無料",
+      "hours": "9:00〜17:00",
+      "closed": "なし",
+      "point": "約1万体のカエル像が出迎える",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    }
+  ],
+  "question": "神社派？お寺派？",
+  "question_options": [
+    "神社派",
+    "お寺派"
+  ]
+}

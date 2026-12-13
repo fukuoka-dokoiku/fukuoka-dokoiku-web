@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-14-teiban-date",
+  "title": "福岡定番デート7選",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-14T09:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "canal-city-hakata",
+      "name": "キャナルシティ博多",
+      "area": "博多・住吉",
+      "genre": "ショッピング",
+      "price": "入場無料（噴水ショー観覧無料）",
+      "hours": "ショップ10:00〜21:00／噴水10:00〜22:00",
+      "closed": "年中無休",
+      "point": "運河と噴水ショーが定番",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "fukuoka-tower",
+      "name": "福岡タワー",
+      "area": "百道浜",
+      "genre": "展望",
+      "price": "展望 大人1,000円",
+      "hours": "9:30〜22:00（最終入館21:30）",
+      "closed": "公式サイトで確認",
+      "point": "海浜タワーから博多湾を一望",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "ohori-park",
+      "name": "大濠公園",
+      "area": "中央区・大濠",
+      "genre": "公園",
+      "price": "公園無料／日本庭園 一般250円",
+      "hours": "公園は常時開放／庭園9:00〜17:00頃",
+      "closed": "庭園は月曜休園",
+      "point": "池に映る浮見堂と水辺散歩",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "dazaifu-tenmangu",
+      "name": "太宰府天満宮",
+      "area": "太宰府",
+      "genre": "神社",
+      "price": "参拝無料",
+      "hours": "開門6:00〜6:30／閉門18:30〜19:30（季節で変動）",
+      "closed": "年中無休",
+      "point": "心字池の太鼓橋と参道散策",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "mojiko-retro",
+      "name": "門司港レトロ",
+      "area": "北九州・門司港",
+      "genre": "観光地",
+      "price": "散策無料（施設は有料あり）",
+      "hours": "施設により異なる（展望室10:00〜21:30）",
+      "closed": "施設により異なる",
+      "point": "レトロ建築と関門海峡の港景色",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "yanagawa-kawakudari",
+      "name": "柳川・川下り",
+      "area": "柳川市",
+      "genre": "川下り",
+      "price": "乗合船 大人2,000円（約60分）",
+      "hours": "受付9:10〜15:30",
+      "closed": "年中無休（船会社による）",
+      "point": "どんこ舟で柳並木の堀めぐり",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "uminonakamichi-park",
+      "name": "海の中道海浜公園",
+      "area": "東区・海の中道",
+      "genre": "公園",
+      "price": "入園 大人450円",
+      "hours": "9:30〜17:30（11〜2月は17:00まで）",
+      "closed": "火曜など（公式カレンダー確認）",
+      "point": "花の丘と広い芝生でピクニック",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    }
+  ],
+  "question": "街デート派？自然デート派？",
+  "question_options": [
+    "街デート派",
+    "自然デート派"
+  ]
+}

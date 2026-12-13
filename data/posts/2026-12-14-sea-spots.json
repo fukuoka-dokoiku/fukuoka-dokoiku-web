@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-14-sea-spots",
+  "title": "福岡海スポット7選",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-14T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "seaside-momochi",
+      "name": "シーサイドももち海浜公園",
+      "area": "早良区・百道浜",
+      "genre": "海浜公園",
+      "price": "公園・砂浜の利用無料",
+      "hours": "終日散策（駐車場7:00〜23:00）",
+      "closed": "なし",
+      "point": "福岡タワーを眺める砂浜散歩",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "marine-world-uminonakamichi",
+      "name": "マリンワールド海の中道",
+      "area": "東区・海の中道",
+      "genre": "水族館",
+      "price": "大人2,500円",
+      "hours": "9:30〜17:30（12〜2月10:00〜17:00）",
+      "closed": "1月第3月曜から4日間",
+      "point": "外洋大水槽とイルカショー",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "sakurai-futamigaura",
+      "name": "桜井二見ヶ浦",
+      "area": "糸島市・志摩桜井",
+      "genre": "海",
+      "price": "散策無料（駐車場1時間300円）",
+      "hours": "散策自由",
+      "closed": "なし",
+      "point": "白い鳥居と夫婦岩の絶景",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "nokonoshima-island-park",
+      "name": "のこのしまアイランドパーク",
+      "area": "西区・能古島",
+      "genre": "公園",
+      "price": "入園 大人1,500円",
+      "hours": "9:00〜17:30（日祝18:30・冬季17:30）",
+      "closed": "年中無休",
+      "point": "花畑の先に広がる博多湾",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "shiomi-park-observatory",
+      "name": "潮見公園展望台",
+      "area": "東区・志賀島",
+      "genre": "展望",
+      "price": "無料（駐車場約10台・無料）",
+      "hours": "散策自由",
+      "closed": "なし",
+      "point": "博多湾360度のパノラマ",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "fukuma-coast",
+      "name": "福間海岸",
+      "area": "福津市・西福間",
+      "genre": "海",
+      "price": "散策無料（公共駐車場無料）",
+      "hours": "散策自由（遊泳は夏季）",
+      "closed": "なし",
+      "point": "濡れた砂浜に映る“かがみの海”",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "keya-beach",
+      "name": "芥屋海水浴場・芥屋の大門",
+      "area": "糸島市・志摩芥屋",
+      "genre": "海",
+      "price": "散策無料（遊覧船 大人1,200円）",
+      "hours": "散策自由（遊覧船4〜11月）",
+      "closed": "なし（遊覧船は冬季休業）",
+      "point": "玄界灘にそそり立つ奇岩と洞窟",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    }
+  ],
+  "question": "街から近い海派？糸島ドライブ派？",
+  "question_options": [
+    "街から近い海派",
+    "糸島ドライブ派"
+  ]
+}
