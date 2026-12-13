@@ -111,13 +111,8 @@ main, .site-footer { max-width: 680px; margin: 0 auto; padding: 0 18px; }
   position: relative; margin: 0 -16px 14px; aspect-ratio: 4 / 5; background: var(--line);
 }
 .spot-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo-badge {
-  position: absolute; right: 8px; bottom: 8px; font-size: 11px; white-space: nowrap; line-height: 1.4; color: #fff;
-  background: rgba(0, 0, 0, .55); padding: 2px 8px; border-radius: 6px; pointer-events: none;
-}
 .spot.has-photo .spot-num { margin-top: -32px; border: 3px solid var(--card); flex-basis: 40px; height: 40px; position: relative; }
 .post-list a.has-thumb { display: flex; gap: 12px; align-items: stretch; padding: 10px; }
 .thumb { position: relative; flex: 0 0 104px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--line); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.thumb .photo-badge { left: 3px; right: 3px; bottom: 3px; font-size: 8.5px; padding: 1px 0; border-radius: 4px; text-align: center; }
-.post-list-body { display: block; min-width: 0; align-self: center; }
+.thumb .post-list-body { display: block; min-width: 0; align-self: center; }

@@ -111,7 +111,6 @@ function photoFigure(post, s, i) {
   if (!s.photo) return '';
   return `<figure class="spot-photo">
     <img src="${url(photoPath(post, s))}" alt="${esc(s.name)}のイメージ写真" ${i > 0 ? 'loading="lazy" ' : ''}decoding="async">
-    <span class="photo-badge">${esc(NOTICE)}</span>
   </figure>`;
 }
 
@@ -174,7 +173,7 @@ function indexPage() {
 ${posts
   .map(
     (p) => `  <li><a href="${url(postPath(p))}"${firstPhoto(p) ? ' class="has-thumb"' : ''}>
-    ${firstPhoto(p) ? `<span class="thumb"><img src="${url(photoPath(p, firstPhoto(p)))}" alt="" loading="lazy" decoding="async"><span class="photo-badge">${esc(NOTICE)}</span></span>` : ''}
+    ${firstPhoto(p) ? `<span class="thumb"><img src="${url(photoPath(p, firstPhoto(p)))}" alt="" loading="lazy" decoding="async"></span>` : ''}
     <span class="post-list-body">
     <span class="post-theme">${esc(THEME[p.theme])}</span>
     <span class="post-list-title">${esc(p.title)}</span>
@@ -183,7 +182,8 @@ ${posts
   </a></li>`,
   )
   .join('\n')}
-</ul>`
+</ul>
+${posts.some(firstPhoto) ? `<p class="disclaimer">${esc(NOTICE)}。</p>` : ''}`
     : '<p class="empty">特集はまもなく公開します。TikTok・Instagramをフォローしてお待ちください。</p>';
   const body = `<section class="hero">
   <h1>${esc(CONFIG.site_name)}</h1>
