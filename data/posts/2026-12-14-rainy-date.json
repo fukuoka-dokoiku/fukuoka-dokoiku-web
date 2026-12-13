@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-14-rainy-date",
+  "title": "福岡雨の日デート7選",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-14T11:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "fukuoka-science-museum",
+      "name": "福岡市科学館",
+      "area": "中央区・六本松",
+      "genre": "科学館",
+      "price": "入館無料（展示・ドーム各510円）",
+      "hours": "9:30〜21:30（展示は18:00まで）",
+      "closed": "火曜・年末年始",
+      "point": "ドームシアターのプラネタリウム",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "teamlab-forest-fukuoka",
+      "name": "チームラボフォレスト 福岡",
+      "area": "中央区・地行浜",
+      "genre": "ミュージアム",
+      "price": "16歳以上2,400円〜",
+      "hours": "平日11:00〜19:00／土日祝10:00〜19:00",
+      "closed": "なし（不定休）",
+      "point": "捕まえて集める森の没入アート",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "canal-city-hakata",
+      "name": "キャナルシティ博多",
+      "area": "博多区・住吉",
+      "genre": "ショッピング",
+      "price": "入館無料",
+      "hours": "ショップ10:00〜21:00",
+      "closed": "年中無休",
+      "point": "噴水ショーとアクアパノラマ",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "lalaport-fukuoka",
+      "name": "ららぽーと福岡",
+      "area": "博多区・那珂",
+      "genre": "ショッピング",
+      "price": "入館無料",
+      "hours": "10:00〜21:00",
+      "closed": "不定休",
+      "point": "実物大νガンダムと屋内エンタメ",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "fukuoka-city-museum",
+      "name": "福岡市博物館",
+      "area": "早良区・百道浜",
+      "genre": "博物館",
+      "price": "一般200円（中学生以下無料）",
+      "hours": "9:30〜17:30（入館17:00まで）",
+      "closed": "月曜・年末年始",
+      "point": "国宝・金印と遣唐使船模型",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "fukuoka-asian-art-museum",
+      "name": "福岡アジア美術館",
+      "area": "博多区・中洲川端",
+      "genre": "美術館",
+      "price": "入館無料（ギャラリー200円）",
+      "hours": "9:30〜18:00（金土20:00まで）",
+      "closed": "水曜・年末年始",
+      "point": "アートカフェでゆっくり鑑賞",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "fukuoka-tower",
+      "name": "福岡タワー",
+      "area": "早良区・百道浜",
+      "genre": "展望",
+      "price": "大人1,000円",
+      "hours": "9:30〜22:00（最終入館21:30）",
+      "closed": "6月最終週の月・火曜",
+      "point": "地上123m展望室から360度パノラマ",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    }
+  ],
+  "question": "プラネタリウム派？チームラボ派？",
+  "question_options": [
+    "プラネタリウム派",
+    "チームラボ派"
+  ]
+}

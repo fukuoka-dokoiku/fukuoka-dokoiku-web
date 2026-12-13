@@ -1,0 +1,106 @@
+{
+  "id": "2026-12-14-powerspot",
+  "title": "福岡パワースポット7選",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-14T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "学業・縁結び・仕事運、願いごとはどれ派？",
+  "spots": [
+    {
+      "spot_id": "dazaifu-tenmangu",
+      "name": "太宰府天満宮",
+      "area": "太宰府",
+      "genre": "神社",
+      "price": "無料",
+      "hours": "6:30〜18:30（12〜3月）",
+      "closed": "なし（年中参拝可）",
+      "point": "学業・合格祈願の総本宮",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "miyajidake-shrine",
+      "name": "宮地嶽神社",
+      "area": "福津",
+      "genre": "神社",
+      "price": "無料",
+      "hours": "授与所 9:00〜17:00",
+      "closed": "なし（年中参拝可）",
+      "point": "年に2回だけの「光の道」",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "sakurai-shrine",
+      "name": "櫻井神社",
+      "area": "糸島",
+      "genre": "神社",
+      "price": "無料",
+      "hours": "授与所 9:00〜16:30頃",
+      "closed": "なし（年中参拝可）",
+      "point": "白い鳥居と夫婦岩・二見ヶ浦",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "kamado-shrine",
+      "name": "宝満宮竈門神社",
+      "area": "太宰府",
+      "genre": "神社",
+      "price": "無料",
+      "hours": "授与所 8:30〜18:00",
+      "closed": "なし（年中参拝可）",
+      "point": "縁結びの神様、愛敬の岩",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "nanzoin",
+      "name": "南蔵院",
+      "area": "篠栗",
+      "genre": "寺院",
+      "price": "国内在住は無料（体内参拝500円）",
+      "hours": "涅槃像 9:00〜17:00",
+      "closed": "なし（年中参拝可）",
+      "point": "全長41m、ブロンズ製世界最大級",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "shikaumi-shrine",
+      "name": "志賀海神社",
+      "area": "志賀島",
+      "genre": "神社",
+      "price": "無料",
+      "hours": "6:00〜17:30",
+      "closed": "なし（年中参拝可）",
+      "point": "「龍の都」海神の総本社",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "arawara-shrine",
+      "name": "現人神社",
+      "area": "那珂川",
+      "genre": "神社",
+      "price": "無料",
+      "hours": "受付 9:00〜17:00",
+      "closed": "なし（年中参拝可）",
+      "point": "仕事運×季節の回廊飾り",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    }
+  ]
+}

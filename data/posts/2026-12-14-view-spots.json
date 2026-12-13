@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-14-view-spots",
+  "title": "福岡展望スポット7選",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-14T17:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "fukuoka-tower",
+      "name": "福岡タワー",
+      "area": "百道浜",
+      "genre": "展望",
+      "price": "展望 大人1,000円",
+      "hours": "9:30〜22:00（最終入館21:30）",
+      "closed": "6月最終週の月・火曜",
+      "point": "地上123mから360度パノラマ",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "hakata-port-tower",
+      "name": "博多ポートタワー",
+      "area": "博多ふ頭",
+      "genre": "展望",
+      "price": "入場無料",
+      "hours": "10:00〜20:00（入場19:40まで）",
+      "closed": "水曜・年末年始",
+      "point": "地上70mの無料展望室",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "tsubame-no-mori",
+      "name": "つばめの杜ひろば",
+      "area": "博多駅",
+      "genre": "展望",
+      "price": "入場無料",
+      "hours": "10:00〜22:00",
+      "closed": "JR博多シティ休業日に準じる",
+      "point": "駅屋上から博多湾まで一望",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "acros-fukuoka",
+      "name": "アクロス福岡",
+      "area": "天神",
+      "genre": "展望",
+      "price": "ステップガーデン無料",
+      "hours": "3〜10月9:00〜18:00／11〜2月9:00〜17:00",
+      "closed": "12/31〜1/2・雨天時",
+      "point": "都会の山を登る屋上庭園",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "aburayama-observatory",
+      "name": "油山・片江展望台",
+      "area": "城南区・片江",
+      "genre": "展望",
+      "price": "無料",
+      "hours": "終日（散策）",
+      "closed": "なし",
+      "point": "市街一帯を120度パノラマ",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "shiomi-park-observatory",
+      "name": "潮見公園展望台",
+      "area": "東区・志賀島",
+      "genre": "展望",
+      "price": "無料",
+      "hours": "24時間開放",
+      "closed": "なし",
+      "point": "博多湾360度のパノラマ",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    },
+    {
+      "spot_id": "mojiko-retro-observatory",
+      "name": "門司港レトロ展望室",
+      "area": "北九州・門司港",
+      "genre": "展望",
+      "price": "大人600円",
+      "hours": "10:00〜22:00（入館21:30まで）",
+      "closed": "年4回不定休",
+      "point": "地上103mから関門海峡を一望",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14"
+    }
+  ],
+  "question": "昼の絶景派？夜景派？",
+  "question_options": [
+    "昼の絶景派",
+    "夜景派"
+  ]
+}
