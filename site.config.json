@@ -10,5 +10,7 @@
   "stale_days": 90,
   "photo_max_kb": 500,
   "photo_warn_kb": 300,
-  "photo_notice": "※写真はイメージです"
+  "photo_notice": "※写真はイメージです",
+  "popular": [],
+  "_popular_note": "popular: よく見られている特集の id を順に並べる（空ならトップに「新着の特集」を表示）"
 }

@@ -189,10 +189,19 @@ export function validateAll(
         if (checked > now.getTime() + 86400000) err(`${label}: checked_at が未来の日付です`);
         else if ((now.getTime() - checked) / 86400000 > staleDays) warn(`${label}: 情報確認日 ${s.checked_at} から${staleDays}日以上たっています。営業時間などの再確認をおすすめします`);
       }
+      if (s.end_date) {
+        if (!isRealDate(s.end_date)) err(`${label}: end_date ${s.end_date} が存在しない日付です`);
+        else if (s.end_date < post.publish_at.slice(0, 10)) warn(`${label}: end_date ${s.end_date} が公開日より前です。年を確認してください`);
+      }
+      if (s.tags && new Set(s.tags).size !== s.tags.length) err(`${label}: tags に同じタグが重複しています`);
+      if (s.tags && s.tags.includes('屋内') && s.tags.includes('屋外')) warn(`${label}: tags に「屋内」と「屋外」の両方があります`);
       const prev = spotNames.get(s.spot_id);
       if (prev && prev.name !== s.name) warn(`${label}: spot_id "${s.spot_id}" は ${prev.file} で「${prev.name}」という名前です。同じスポットなら名前を揃え、別のスポットなら spot_id を変えてください`);
       else if (!prev) spotNames.set(s.spot_id, { name: s.name, file });
     });
+  }
+  for (const id of CONFIG.popular || []) {
+    if (!postIds.has(id)) warnings.push(`site.config.json: popular の "${id}" に対応する特集がありません`);
   }
   if (fs.existsSync(photoDir)) {
     for (const d of fs.readdirSync(photoDir, { withFileTypes: true })) {
@@ -212,3 +221,26 @@ export function visiblePosts(entries, { now = new Date(), preview = false } = {}
     .filter((p) => preview || (p.status !== 'draft' && Date.parse(p.publish_at) <= now.getTime()))
     .sort((a, b) => Date.parse(b.publish_at) - Date.parse(a.publish_at));
 }
+
+// ---------- 表示用の小さな関数（build と テストで共通） ----------
+export const TAGS = ['無料', '屋内', '屋外', '雨の日OK', '夜遅くまでOK', '駅から近い'];
+
+/** 料金に「無料」を含むか、tags に「無料」があれば無料扱い */
+export const isFree = (s) => /無料/.test(s.price) || (s.tags || []).includes('無料');
+
+/** スポットの条件タグ（無料は料金から自動で補う）。TAGS の順に並べる */
+export const spotTags = (s) => TAGS.filter((t) => (t === '無料' ? isFree(s) : (s.tags || []).includes(t)));
+
+/** 「中央区・天神中央公園」→「中央区」 */
+export const wardOf = (area) => area.split('・')[0].trim();
+
+/** 日本時間の今日（YYYY-MM-DD） */
+export const jstYmd = (date = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+
+/** 2つの YYYY-MM-DD の差（日数） */
+export const daysBetween = (fromYmd, toYmd) =>
+  Math.round((Date.parse(`${toYmd}T00:00:00Z`) - Date.parse(`${fromYmd}T00:00:00Z`)) / 86400000);
+
+/** 「2027-01-11」→「1/11」 */
+export const md = (ymd) => `${Number(ymd.slice(5, 7))}/${Number(ymd.slice(8, 10))}`;

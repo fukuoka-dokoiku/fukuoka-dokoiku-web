@@ -172,3 +172,52 @@ test('使われていない写真・特集のない写真フォルダは注意',
   assert.ok(warnings.some((w) => w.includes('99.jpg')));
   assert.ok(warnings.some((w) => w.includes('2026-01-01-unknown')));
 });
+
+// ---------- 追加項目（終了日・閉店時刻・タグ・質問の選択肢） ----------
+import { spotTags, isFree, wardOf, daysBetween, md, jstYmd } from '../scripts/lib.mjs';
+
+test('追加項目つきのお手本はエラーなし', () => {
+  const p = clone();
+  assert.ok(p.spots[3].end_date && p.question_options);
+  assert.deepEqual(run(entry(p)).errors, []);
+});
+
+test('end_date の書き方違反・存在しない日付はエラー', () => {
+  const p = clone();
+  p.spots[0].end_date = '2027/01/11';
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('end_date')));
+  p.spots[0].end_date = '2027-02-30';
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('存在しない日付')));
+});
+
+test('close_time は「22:00」「翌1:00」の形だけ', () => {
+  const p = clone();
+  p.spots[0].close_time = '翌1:00';
+  assert.deepEqual(run(entry(p)).errors, []);
+  p.spots[0].close_time = '夜10時';
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('close_time')));
+});
+
+test('tags は決まった言葉だけ・重複はエラー', () => {
+  const p = clone();
+  p.spots[0].tags = ['デート向き'];
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('使える値')));
+  p.spots[0].tags = ['屋外', '屋外'];
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('重複')));
+});
+
+test('question_options は2つ', () => {
+  const p = clone();
+  p.question_options = ['A'];
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('question_options')));
+});
+
+test('表示用の関数', () => {
+  assert.equal(isFree({ price: '外観は無料' }), true);
+  assert.equal(isFree({ price: '大人800円', tags: [] }), false);
+  assert.deepEqual(spotTags({ price: '無料', tags: ['駅から近い', '屋外'] }), ['無料', '屋外', '駅から近い']);
+  assert.equal(wardOf('中央区・天神中央公園'), '中央区');
+  assert.equal(daysBetween('2026-12-14', '2026-12-25'), 11);
+  assert.equal(md('2027-01-11'), '1/11');
+  assert.equal(jstYmd(new Date('2026-12-13T15:30:00Z')), '2026-12-14');
+});

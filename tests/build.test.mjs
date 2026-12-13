@@ -1,0 +1,50 @@
+// お手本データでサイトを生成し、主要な部品が出力されることを確かめる
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { ROOT } from '../scripts/lib.mjs';
+
+const dist = path.join(ROOT, 'dist');
+const read = (p) => fs.readFileSync(path.join(dist, p), 'utf8');
+
+test('お手本データでサイトを生成できる', () => {
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], {
+    env: {
+      ...process.env,
+      DATA_DIR: path.join(ROOT, 'docs/examples'),
+      PHOTO_DIR: path.join(ROOT, 'docs/examples/photos'),
+      BUILD_NOW: '2026-12-21T12:00:00+09:00',
+      BASE_PATH: '/fukuoka-dokoiku-web',
+      SITE_URL: 'https://example.github.io/fukuoka-dokoiku-web',
+    },
+    stdio: 'pipe',
+  });
+  for (const f of ['index.html', 'features/index.html', 'p/sample-date/index.html', 'about/index.html', '404.html', 'assets/app.js', 'assets/logo.svg', 'sitemap.xml']) {
+    assert.ok(fs.existsSync(path.join(dist, f)), f);
+  }
+  const top = read('index.html');
+  assert.match(top, /今週末、福岡どこいく？/);
+  assert.match(top, /もうすぐ終了/);           // end_date 2027-01-11 のスポットがある
+  assert.match(top, /あと<span class="num">21<\/span>日/);
+  assert.match(top, /class="logo-mark"/);
+  assert.match(top, /aria-label="TikTok（/);
+  assert.match(top, /action="\/fukuoka-dokoiku-web\/features\/"/);
+
+  const list = read('features/index.html');
+  assert.match(list, /data-tags="[^"]*雨の日OK/);
+  assert.match(list, /<option value="中央区">/);
+
+  const post = read('p/sample-date/index.html');
+  assert.match(post, /スポットを比べる/);
+  assert.match(post, /<td>(<span class="num">)?—/);  // close_time / end_date がない行は —
+  assert.match(post, /屋内派/);
+  assert.match(post, /地下鉄〇〇駅から徒歩5分/);
+  assert.match(post, /label label-end/);
+
+  for (const html of [top, list, post]) {
+    assert.doesNotMatch(html, /undefined|\[object Object\]|NaN/);
+  }
+  fs.rmSync(dist, { recursive: true, force: true });
+});

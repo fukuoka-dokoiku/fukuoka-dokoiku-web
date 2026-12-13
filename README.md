@@ -32,8 +32,9 @@ tests/               チェック処理のテスト
 
 | URL | 内容 |
 |---|---|
-| `/` | 特集一覧（プロフィールのリンク先） |
-| `/p/<idの日付より後ろ>/` | 特集ページ（7スポットの写真と情報、Googleマップ・公式サイトへのリンク、SNS投稿へのボタン、情報確認日） |
+| `/` | トップ（検索・条件ボタン・もうすぐ終了・動画で見る・新着／人気の特集）。プロフィールのリンク先 |
+| `/features/` | 特集一覧（テーマ・エリア・無料ありで絞り込み、タイル／リスト切替、検索 `?q=`・条件 `?tag=`） |
+| `/p/<idの日付より後ろ>/` | 特集ページ（目次・比較表・ラベル・二択質問・関連特集、7スポットの写真と情報、Googleマップ・公式サイトへのリンク、SNS投稿へのボタン、情報確認日） |
 | `/about/` | このサイトについて（運営・掲載情報の注意書き） |
 
 ## 運用フロー
@@ -80,3 +81,10 @@ npm run preview    # 下書き・予約前も含めて生成し http://localhost
 ```bash
 DATA_DIR=docs/examples PHOTO_DIR=docs/examples/photos npm run preview
 ```
+
+## デザインとロゴ
+
+- 色・フォントは決定版モック（デザインキャンバス「WKD FUKUOKA 画面改善案」の「決定版モック」ページ）どおり。主役の青 `#167DA7`、フッターの深い青 `#235D9B`。本文 Noto Sans JP、小見出し しっぽり明朝、英字・数字 Nunito（Google Fonts）。
+- WKD 丸ロゴは `scripts/icons.mjs` の `logo()`（SVG）。ファビコンは `dist/assets/logo.svg` に自動出力。
+- TikTok・Instagram のロゴは [simple-icons](https://simpleicons.org/)（CC0）の単色ロゴを使用。各社のブランドガイドラインに従い、形・比率は変えず単色で表示する。
+- トップの「よく見られている特集」は `site.config.json` の `popular` に特集の id を順に並べると表示される（空のあいだは「新着の特集」を表示）。
