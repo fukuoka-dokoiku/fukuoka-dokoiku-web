@@ -46,6 +46,7 @@ test('お手本データでサイトを生成できる', () => {
   // トップ：航空写真のヒーローと、セクションごとの帯
   assert.match(top, /class="hero" style="--hero-img: url\('\/fukuoka-dokoiku-web\/assets\/hero-fukuoka\.jpg'\)"/);
   assert.ok(fs.existsSync(path.join(dist, 'assets/hero-fukuoka.jpg')));
+  assert.doesNotMatch(top, /写真はイメージ/); // トップには写真の注意書きを出さない
   for (const band of ['band-ending', 'band-videos', 'band-new']) assert.match(top, new RegExp(`class="band ${band}"`));
   // 動画：表紙画像と、サイト内の動画ページ（TikTok 埋め込みプレーヤー）
   assert.match(top, /href="\/fukuoka-dokoiku-web\/p\/sample-date\/video\/" class="video-card"/);

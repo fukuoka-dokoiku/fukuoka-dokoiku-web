@@ -216,7 +216,7 @@ ${posts.length ? `<section class="band band-videos" aria-labelledby="h-videos">
   const og = posts[0] && firstPhoto(posts[0]);
   return layout({
     title: '', description: CONFIG.description, pathName: '/', body,
-    ogImage: og ? photoPath(posts[0], og) : '', hasPhotos: true,
+    ogImage: og ? photoPath(posts[0], og) : '', hasPhotos: false, // トップには「写真はイメージです」を出さない（運用者の指示）
   });
 }
 
