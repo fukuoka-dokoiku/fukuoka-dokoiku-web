@@ -27,7 +27,8 @@ main, .site-footer { max-width: 680px; margin: 0 auto; padding: 0 18px; }
   max-width: 680px; margin: 0 auto; padding: 14px 18px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; letter-spacing: .02em; }
+.brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; letter-spacing: .12em; }
+.hero-logo { letter-spacing: .1em; }
 .header-sns a { font-size: 13px; color: var(--muted); text-decoration: none; margin-left: 12px; }
 
 .hero { padding: 28px 0 8px; }

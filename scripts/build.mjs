@@ -44,7 +44,10 @@ const mapUrl = (s) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map_query || `${s.name} 福岡`)}`;
 
 function layout({ title, description, pathName, body, ogType = 'website', ogImage = '' }) {
-  const fullTitle = title ? `${title}｜${CONFIG.site_name}` : `${CONFIG.site_name}｜${CONFIG.tagline}`;
+  // 検索対策のため、どのページのタイトルにも「福岡のデート・おでかけスポット」を含める
+  const fullTitle = title
+    ? `${title}｜${CONFIG.site_name}（${CONFIG.title_keywords}）`
+    : `${CONFIG.site_name}｜${CONFIG.title_keywords}`;
   return `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -87,7 +90,7 @@ ${body}
 
 function followBox() {
   return `<section class="follow">
-  <p class="follow-title">毎日、福岡のおでかけ先を紹介しています</p>
+  <p class="follow-title">TikTok・Instagram「${esc(CONFIG.sns_name)}」で<br>毎日、福岡のおでかけ先を紹介しています</p>
   <div class="btn-row">
     <a class="btn btn-tiktok" href="${esc(CONFIG.tiktok_profile)}" rel="noopener" target="_blank">TikTokをフォロー</a>
     <a class="btn btn-insta" href="${esc(CONFIG.instagram_profile)}" rel="noopener" target="_blank">Instagramをフォロー</a>
@@ -186,9 +189,9 @@ ${posts
 ${posts.some(firstPhoto) ? `<p class="disclaimer">${esc(NOTICE)}。</p>` : ''}`
     : '<p class="empty">特集はまもなく公開します。TikTok・Instagramをフォローしてお待ちください。</p>';
   const body = `<section class="hero">
-  <h1>${esc(CONFIG.site_name)}</h1>
-  <p>${esc(CONFIG.tagline)}</p>
-  <p class="hero-sub">動画で紹介したスポットの料金・営業時間・定休日・地図をここにまとめています。</p>
+  <h1 class="hero-logo">${esc(CONFIG.site_name)}</h1>
+  <p>${esc(CONFIG.title_keywords)}</p>
+  <p class="hero-sub">TikTok・Instagram「${esc(CONFIG.sns_name)}」の動画で紹介したスポットの料金・営業時間・定休日・地図をここにまとめています。</p>
 </section>
 <section>
   <h2 class="section-title">新着の特集</h2>
@@ -200,7 +203,7 @@ ${posts.some(firstPhoto) ? `<p class="disclaimer">${esc(NOTICE)}。</p>` : ''}`
 function aboutPage() {
   const body = `<article class="post about">
   <h1>このサイトについて</h1>
-  <p>「${esc(CONFIG.site_name)}」は、福岡のデート・おでかけスポットを紹介するTikTok・Instagramアカウント（${esc(CONFIG.handle)}）の公式まとめサイトです。動画で紹介したスポットの料金目安・営業時間・定休日・地図をまとめています。</p>
+  <p>「${esc(CONFIG.site_name)}」は、福岡のデート・おでかけスポットを紹介するTikTok・Instagramアカウント「${esc(CONFIG.sns_name)}」（${esc(CONFIG.handle)}）の公式まとめサイトです。動画で紹介したスポットの料金目安・営業時間・定休日・地図をまとめています。</p>
   <h2>掲載情報について</h2>
   <p>掲載情報は各スポットに記載の「情報確認日」時点のものです。料金・営業時間・定休日は変更されることがあります。お出かけ前に公式サイト等で最新の情報をご確認ください。</p>
   <h2>写真について</h2>

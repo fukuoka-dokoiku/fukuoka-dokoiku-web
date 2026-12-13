@@ -2,7 +2,7 @@
   "name": "fukuoka-dokoiku-web",
   "private": true,
   "type": "module",
-  "description": "福岡どこいく？ スポットまとめサイト（data/posts/*.json から静的ページを生成）",
+  "description": "WKD FUKUOKA 福岡のデート・おでかけスポットまとめサイト（data/posts/*.json から静的ページを生成）",
   "engines": { "node": ">=20" },
   "scripts": {
     "validate": "node scripts/validate.mjs",
