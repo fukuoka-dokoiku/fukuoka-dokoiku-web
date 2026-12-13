@@ -68,6 +68,21 @@ function photo(post, s, cls, { eager = false, alt = '' } = {}) {
 }
 
 // ---------- 共通パーツ ----------
+/** セクション見出し（全ページ共通）：アイコン付き英字ラベル＋明朝の見出し＋ひと言 */
+function bandHead({ ic, label, title, id, desc = '', more = '', tag = 'h2' }) {
+  return `<div class="band-head">
+    <div><p class="band-label">${ic}${esc(label)}</p><${tag} class="band-title" id="${id}">${title}</${tag}>${desc ? `<p class="band-desc">${desc}</p>` : ''}</div>
+    ${more}
+  </div>`;
+}
+/** ページ見出し（特集一覧・このサイトについて・動画・404） */
+function pageHead({ crumbs, label, ic, title, aside = '' }) {
+  return `<div class="page-head">
+  ${crumbs ? `<nav class="breadcrumb" aria-label="現在地">${crumbs}</nav>` : ''}
+  <p class="band-label band-label-blue">${ic}${esc(label)}</p>
+  <div class="title-row"><h1 class="page-title">${title}</h1>${aside}</div>
+</div>`;
+}
 function brand(size, cls) {
   return `<span class="${cls}">${icon.logo(size)}<span class="brand-sub">FUKUOKA</span></span>`;
 }
@@ -174,10 +189,8 @@ function topPage() {
   </div>
 </section>
 
-${ending.length ? `<section class="band band-ending" aria-labelledby="h-ending">
-  <div class="band-head">
-    <div><p class="band-label">${icon.clock(14)}Ending soon</p><h2 class="band-title" id="h-ending">もうすぐ終了</h2><p class="band-desc">期間限定のスポットを、終了日が近い順に</p></div>
-  </div>
+${ending.length ? `<section class="band band-sand band-ending" aria-labelledby="h-ending">
+  ${bandHead({ ic: icon.clock(14), label: 'Ending soon', title: 'もうすぐ終了', id: 'h-ending', desc: '期間限定のスポットを、終了日が近い順に' })}
   <div class="hscroll">
     ${ending.map(({ p, s, i, days }) => `<a href="${url(postPath(p))}#spot-${i + 1}" class="end-card">
       <div class="end-photo-wrap">${photo(p, s, 'end-photo', { alt: '' })}<span class="badge-days">${days === 0 ? '今日まで' : `あと${num(days)}日`}</span></div>
@@ -187,11 +200,8 @@ ${ending.length ? `<section class="band band-ending" aria-labelledby="h-ending">
   </div>
 </section>` : ''}
 
-${posts.length ? `<section class="band band-videos" aria-labelledby="h-videos">
-  <div class="band-head">
-    <div><p class="band-label">${icon.film(14)}Videos</p><h2 class="band-title" id="h-videos">動画で見る</h2><p class="band-desc">表紙をタップすると動画が流れます</p></div>
-    <a href="${esc(CONFIG.tiktok_profile)}" ${ext} class="band-more">${icon.tiktok(14)}もっと見る</a>
-  </div>
+${posts.length ? `<section class="band band-navy band-videos" aria-labelledby="h-videos">
+  ${bandHead({ ic: icon.film(14), label: 'Videos', title: '動画で見る', id: 'h-videos', desc: '表紙をタップすると動画が流れます', more: `<a href="${esc(CONFIG.tiktok_profile)}" ${ext} class="band-more">${icon.tiktok(14)}もっと見る</a>` })}
   <div class="hscroll">
     ${posts.slice(0, 6).map((p) => { const v = videoLink(p); return `<a href="${v.href}"${v.attrs} class="video-card" aria-label="${esc(p.title)}の動画を見る">
       <div class="video-photo-wrap">${photo(p, coverOf(p), 'video-photo')}<span class="play">${icon.play(14)}</span></div>
@@ -200,10 +210,8 @@ ${posts.length ? `<section class="band band-videos" aria-labelledby="h-videos">
   </div>
 </section>` : ''}
 
-<section class="band band-new" aria-labelledby="h-new">
-  <div class="band-head">
-    <div><p class="band-label">${icon.sparkle(14)}${popular.length ? 'Popular' : 'New'}</p><h2 class="band-title" id="h-new">${popular.length ? 'よく見られている特集' : '新着の特集'}</h2><p class="band-desc">${popular.length ? 'いま読まれている特集' : '新しく公開した特集'}</p></div>
-  </div>
+<section class="band band-mint band-new band-full" aria-labelledby="h-new">
+  ${bandHead({ ic: icon.sparkle(14), label: popular.length ? 'Popular' : 'New', title: popular.length ? 'よく見られている特集' : '新着の特集', id: 'h-new', desc: popular.length ? 'いま読まれている特集' : '新しく公開した特集' })}
   ${rankList.length ? `<ol class="rank-list">
     ${rankList.map((p, i) => `<li><a href="${url(postPath(p))}" class="rank-item">
       ${popular.length ? `<span class="rank-num">${i + 1}</span>` : ''}
@@ -246,11 +254,11 @@ function listPage() {
       </a>
     </li>`;
   });
-  const body = `<div class="page-head">
-  <nav class="breadcrumb" aria-label="現在地"><a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>特集一覧</span></nav>
-  <p class="eyebrow">Features</p>
-  <div class="title-row"><h1 class="page-title">特集一覧</h1><span class="count"><span class="num count-num" id="result-count">${posts.length}</span>件</span></div>
-</div>
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>特集一覧</span>`,
+    ic: icon.book(14), label: 'Features', title: '特集一覧',
+    aside: `<span class="count"><span class="num count-num" id="result-count">${posts.length}</span>件</span>`,
+  })}
 
 <section class="filters" aria-label="絞り込み">
   <div class="tabs" role="group" aria-label="テーマ">
@@ -354,8 +362,8 @@ function postPage(post) {
   <p class="share-done" role="status" hidden>URLをコピーしました</p>
 </section>
 
-<section class="sec sec-scroll">
-  <h2 class="sec-title sec-title-s">目次</h2>
+<section class="band band-blue band-toc" aria-labelledby="h-toc">
+  ${bandHead({ ic: icon.toc(14), label: 'Contents', title: '目次', id: 'h-toc', desc: 'タップすると各スポットの詳細へ移動します' })}
   <div class="hscroll toc">
     ${post.spots.map((s, i) => `<a href="#spot-${i + 1}" class="toc-item">
       <div class="toc-photo-wrap">${photo(post, s, 'toc-photo')}<span class="toc-num">${i + 1}</span></div>
@@ -364,8 +372,8 @@ function postPage(post) {
   </div>
 </section>
 
-<section class="sec">
-  <h2 class="sec-title sec-title-s">${post.spots.length}スポットを比べる</h2>
+<section class="band band-sand band-full" aria-labelledby="h-compare">
+  ${bandHead({ ic: icon.scale(14), label: 'Compare', title: `${post.spots.length}スポットを比べる`, id: 'h-compare', desc: '料金・何時まで・終了日をひと目で' })}
   <div class="table-wrap">
     <table class="compare">
       <thead><tr><th scope="col">スポット</th><th scope="col">料金</th><th scope="col">まで</th><th scope="col">終了</th></tr></thead>
@@ -376,27 +384,30 @@ function postPage(post) {
   </div>
 </section>
 
-<section class="sec spots">
+<section class="band band-cream band-full" aria-labelledby="h-spots">
+  ${bandHead({ ic: icon.spot(14), label: 'Spots', title: 'スポット詳細', id: 'h-spots', desc: '料金・営業時間・定休日・地図' })}
+  <div class="spots">
   ${post.spots.map((s, i) => spotCard(post, s, i)).join('\n  ')}
+  </div>
 </section>
 
-${post.question ? `<section class="question">
-  <p class="eyebrow eyebrow-light">Question</p>
-  <p class="question-text">${esc(post.question)}</p>
+${post.question ? `<section class="band band-navy band-full question" aria-labelledby="h-question">
+  ${bandHead({ ic: icon.chat(14), label: 'Question', title: esc(post.question), id: 'h-question', desc: 'あなたはどっち？' })}
   <div class="question-options">
     ${(post.question_options || ['コメントで答える']).map((o) => `<a href="${answerUrl}" ${ext} class="option">${esc(o)}</a>`).join('\n    ')}
   </div>
   <p class="question-note">押すとTikTokの投稿が開きます。コメントで教えてね</p>
 </section>` : ''}
 
-${rel.length ? `<section class="sec">
-  <h2 class="sec-title sec-title-s">あわせて見たい特集</h2>
+${rel.length ? `<section class="band band-mint band-full" aria-labelledby="h-related">
+  ${bandHead({ ic: icon.book(14), label: 'More', title: 'あわせて見たい特集', id: 'h-related', desc: '同じテーマ・同じエリアの特集' })}
   <div class="related">
     ${rel.map(({ p, why }) => `<a href="${url(postPath(p))}" class="related-item">${photo(p, firstPhoto(p), 'related-photo')}<span class="related-why">${why}</span><span class="related-title">${esc(p.title)}</span></a>`).join('\n    ')}
   </div>
 </section>` : ''}
 
 <section class="sec notes">
+  <p class="notes-label">${icon.info(13)}ご利用にあたって</p>
   ${hero ? `<p>${esc(CONFIG.photo_notice)}。実際の様子とは異なる場合があります。</p>` : ''}
   <p>掲載情報は各スポットの情報確認日時点のものです。料金・営業時間・定休日は変更されることがあるため、お出かけ前に公式サイト等で最新情報をご確認ください。</p>
 </section>`;
@@ -411,11 +422,10 @@ function videoPage(post) {
   const id = videoIdOf(post);
   const others = posts.filter((p) => p.id !== post.id && videoIdOf(p)).slice(0, 4);
   const cover = coverOf(post);
-  const body = `<div class="page-head">
-  <nav class="breadcrumb" aria-label="現在地"><a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(postPath(post))}">${esc(post.title)}</a><span aria-hidden="true">›</span><span>動画</span></nav>
-  <p class="eyebrow">Video</p>
-  <h1 class="page-title video-page-title">${esc(post.title)}</h1>
-</div>
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(postPath(post))}">${esc(post.title)}</a><span aria-hidden="true">›</span><span>動画</span>`,
+    ic: icon.film(14), label: 'Video', title: esc(post.title),
+  })}
 <section class="sec player-sec">
   <div class="player">
     <iframe src="${playerSrc(id)}" title="${esc(post.title)}（TikTokの動画）" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -427,8 +437,8 @@ function videoPage(post) {
     <a href="${esc(instagramOf(post))}" ${ext} class="btn-circle" aria-label="Instagramで見る">${icon.instagram(20)}</a>
   </div>
 </section>
-${others.length ? `<section class="sec sec-scroll">
-  <h2 class="sec-title sec-title-s">ほかの動画</h2>
+${others.length ? `<section class="band band-navy" aria-labelledby="h-others">
+  ${bandHead({ ic: icon.film(14), label: 'Videos', title: 'ほかの動画', id: 'h-others' })}
   <div class="hscroll">
     ${others.map((p) => `<a href="${url(videoPath(p))}" class="video-card" aria-label="${esc(p.title)}の動画を見る">
       <div class="video-photo-wrap">${photo(p, coverOf(p), 'video-photo')}<span class="play">${icon.play(14)}</span></div>
@@ -447,11 +457,10 @@ ${others.length ? `<section class="sec sec-scroll">
 
 // ---------- このサイトについて / 404 ----------
 function aboutPage() {
-  const body = `<div class="page-head">
-  <nav class="breadcrumb" aria-label="現在地"><a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>このサイトについて</span></nav>
-  <p class="eyebrow">About</p>
-  <h1 class="page-title">このサイトについて</h1>
-</div>
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>このサイトについて</span>`,
+    ic: icon.info(14), label: 'About', title: 'このサイトについて',
+  })}
 <section class="sec prose">
   <p>「${esc(CONFIG.site_name)}」は、福岡のデート・おでかけスポットを紹介するTikTok・Instagramアカウント「${esc(CONFIG.sns_name)}」（${esc(CONFIG.handle)}）の公式まとめサイトです。動画で紹介したスポットの料金目安・営業時間・定休日・地図をまとめています。</p>
   <h2 class="sec-title sec-title-s">掲載情報について</h2>
@@ -467,10 +476,7 @@ function aboutPage() {
 }
 
 function notFoundPage() {
-  const body = `<div class="page-head">
-  <p class="eyebrow">404</p>
-  <h1 class="page-title">ページが見つかりません</h1>
-</div>
+  const body = `${pageHead({ ic: icon.info(14), label: '404', title: 'ページが見つかりません' })}
 <section class="sec prose"><p>お探しのページは移動または削除された可能性があります。</p><p><a href="${url('/')}">トップへ戻る</a>　<a href="${url(LIST_PATH)}">特集一覧を見る</a></p></section>`;
   return layout({ title: 'ページが見つかりません', description: CONFIG.description, pathName: '/404.html', body });
 }

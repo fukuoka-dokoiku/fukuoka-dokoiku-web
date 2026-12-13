@@ -36,3 +36,9 @@ export const clock = (size = 14) => line(size, '<circle cx="12" cy="12" r="8.5"/
 export const film = (size = 14) => line(size, '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>');
 export const sparkle = (size = 14) => line(size, '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>');
 export const arrow = (size = 14) => line(size, '<path d="M5 12h14M13 6l6 6-6 6"/>');
+export const toc = (size = 14) => line(size, '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>');
+export const scale = (size = 14) => line(size, '<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 8l-2.5 6a3 3 0 0 0 5 0z"/>');
+export const spot = (size = 14) => line(size, '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>');
+export const chat = (size = 14) => line(size, '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>');
+export const book = (size = 14) => line(size, '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>');
+export const info = (size = 14) => line(size, '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>');

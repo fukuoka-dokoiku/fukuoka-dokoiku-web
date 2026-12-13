@@ -90,5 +90,13 @@ DATA_DIR=docs/examples PHOTO_DIR=docs/examples/photos npm run preview
 - WKD 丸ロゴは `scripts/icons.mjs` の `logo()`（SVG）。ファビコンは `dist/assets/logo.svg` に自動出力。
 - TikTok・Instagram のロゴは [simple-icons](https://simpleicons.org/)（CC0）の単色ロゴを使用。各社のブランドガイドラインに従い、形・比率は変えず単色で表示する。
 - トップの写真は `assets/hero-fukuoka.jpg`。差し替えるときは同じファイル名で上書きする（横1600px程度・500KB前後が目安。文字が読めるよう、サイト側で暗めのグラデーションを重ねている）。
-- トップは「もうすぐ終了」（砂色）・「動画で見る」（夜の紺）・「新着の特集」（淡いミント）の帯で色分けしている。
+- セクションは役割ごとに色の帯で分ける（`site/assets/style.css` の `.band-*`）。見出しは全ページ共通で「アイコン付き英字ラベル＋明朝の見出し＋ひと言」（`scripts/build.mjs` の `bandHead()`／`pageHead()`）。
+
+  | 色 | 役割 | 使っている場所 |
+  |---|---|---|
+  | 淡い青 `band-blue` | 案内 | 特集ページの目次、各ページの見出しラベル |
+  | 砂色×朱茶 `band-sand` | 期間・比較 | トップ「もうすぐ終了」、特集ページの比較表、「◯/◯まで」ラベル |
+  | クリーム `band-cream` | スポットの詳細 | 特集ページのスポット詳細 |
+  | 夜の紺 `band-navy` | 動画・TikTok | トップ「動画で見る」、特集ページの二択質問、動画ページの「ほかの動画」 |
+  | 淡いミント×緑がかった青 `band-mint` | ほかの特集への導線 | トップ「新着の特集」、特集ページ「あわせて見たい特集」 |
 - トップの「よく見られている特集」は `site.config.json` の `popular` に特集の id を順に並べると表示される（空のあいだは「新着の特集」を表示）。

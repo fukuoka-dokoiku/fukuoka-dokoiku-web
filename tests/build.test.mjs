@@ -47,7 +47,9 @@ test('お手本データでサイトを生成できる', () => {
   assert.match(top, /class="hero" style="--hero-img: url\('\/fukuoka-dokoiku-web\/assets\/hero-fukuoka\.jpg'\)"/);
   assert.ok(fs.existsSync(path.join(dist, 'assets/hero-fukuoka.jpg')));
   assert.doesNotMatch(top, /写真はイメージ/); // トップには写真の注意書きを出さない
-  for (const band of ['band-ending', 'band-videos', 'band-new']) assert.match(top, new RegExp(`class="band ${band}"`));
+  assert.match(top, /class="band band-sand band-ending"/);
+  assert.match(top, /class="band band-navy band-videos"/);
+  assert.match(top, /class="band band-mint band-new band-full"/);
   // 動画：表紙画像と、サイト内の動画ページ（TikTok 埋め込みプレーヤー）
   assert.match(top, /href="\/fukuoka-dokoiku-web\/p\/sample-date\/video\/" class="video-card"/);
   assert.match(top, /photos\/2026-12-20-sample-date\/cover\.jpg/);
@@ -58,6 +60,12 @@ test('お手本データでサイトを生成できる', () => {
   assert.ok(fs.existsSync(path.join(dist, 'photos/2026-12-20-sample-date/cover.jpg')));
   assert.match(read('sitemap.xml'), /sample-date\/video\//);
 
+  // 特集ページ：セクションごとの帯（目次＝青、比較＝砂色、詳細＝クリーム、質問＝紺、関連＝ミント）
+  for (const [cls, title] of [['band-blue band-toc', '目次'], ['band-sand band-full', 'スポットを比べる'], ['band-cream band-full', 'スポット詳細'], ['band-navy band-full question', '屋内派']]) {
+    assert.match(post, new RegExp(`class="band ${cls}"`), cls);
+    assert.ok(post.includes(title), title);
+  }
+  assert.match(list, /class="band-label band-label-blue"/);
   for (const html of [top, list, post, video]) {
     assert.doesNotMatch(html, /undefined|\[object Object\]|NaN/);
   }
