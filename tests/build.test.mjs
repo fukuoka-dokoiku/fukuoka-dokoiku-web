@@ -46,7 +46,8 @@ test('お手本データでサイトを生成できる', () => {
   // トップ：航空写真のヒーローと、セクションごとの帯
   // ヒーロー：写真は <img> で全体を見せ、文字は写真の外（hero-body）に置く
   assert.match(top, /<div class="hero-photo">\s*<img src="\/fukuoka-dokoiku-web\/assets\/hero-fukuoka\.jpg"/);
-  assert.match(top, /<div class="hero-body">[\s\S]*今週末、福岡どこいく？/);
+  assert.match(top, /<div class="hero-text">\s*<p class="eyebrow eyebrow-light">Weekend in Fukuoka<\/p>\s*<h1 class="hero-title">今週末、福岡どこいく？/);
+  assert.match(top, /<div class="hero-body">\s*<form class="search"/);
   assert.ok(fs.existsSync(path.join(dist, 'assets/hero-fukuoka.jpg')));
   assert.doesNotMatch(top, /写真はイメージ/); // トップには写真の注意書きを出さない
   assert.match(top, /class="band band-sand band-ending"/);

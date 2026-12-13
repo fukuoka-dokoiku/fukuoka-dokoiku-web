@@ -89,7 +89,7 @@ DATA_DIR=docs/examples PHOTO_DIR=docs/examples/photos npm run preview
 - 色・フォントは決定版モック（デザインキャンバス「WKD FUKUOKA 画面改善案」の「決定版モック」ページ）どおり。主役の青 `#167DA7`、フッターの深い青 `#235D9B`。本文 Noto Sans JP、小見出し しっぽり明朝、英字・数字 Nunito（Google Fonts）。
 - WKD 丸ロゴは `scripts/icons.mjs` の `logo()`（SVG）。ファビコンは `dist/assets/logo.svg` に自動出力。
 - TikTok・Instagram のロゴは [simple-icons](https://simpleicons.org/)（CC0）の単色ロゴを使用。各社のブランドガイドラインに従い、形・比率は変えず単色で表示する。
-- トップの写真は `assets/hero-fukuoka.jpg`。差し替えるときは同じファイル名で上書きする（横1600px×縦1067px程度の横長・500KB前後が目安）。写真は横いっぱいに切り取らず全体を表示し（ヒーローの高さ＝写真の高さ）、見出し・検索・条件ボタンは写真の下部にまとめて重ねる（下側だけ暗いグラデーション）。PCは最大幅880px。
+- トップの写真は `assets/hero-fukuoka.jpg`。差し替えるときは同じファイル名で上書きする（横1600px×縦1067px程度の横長・500KB前後が目安）。写真は横いっぱいに切り取らず全体を表示し（ヒーローの高さ＝写真の高さ）、見出し（英字ラベル・タイトル・補足）は左上、検索と条件ボタンは下側に重ねる（上下だけ暗いグラデーション）。PCは最大幅880px。
 - セクションは役割ごとに色の帯で分ける（`site/assets/style.css` の `.band-*`）。見出しは全ページ共通で「アイコン付き英字ラベル＋明朝の見出し＋ひと言」（`scripts/build.mjs` の `bandHead()`／`pageHead()`）。
 
   | 色 | 役割 | 使っている場所 |
