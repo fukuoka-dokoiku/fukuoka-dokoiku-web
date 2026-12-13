@@ -160,7 +160,7 @@ function topPage() {
   const ending = endingSoon();
   const popular = (CONFIG.popular || []).map((id) => posts.find((p) => p.id === id)).filter(Boolean);
   const rankList = popular.length ? popular : posts.slice(0, 5);
-  const body = `<section class="hero">
+  const body = `<section class="hero" style="--hero-img: url('${url('/assets/hero-fukuoka.jpg')}')">
   <p class="eyebrow eyebrow-light">Weekend in Fukuoka</p>
   <h1 class="hero-title">今週末、福岡どこいく？</h1>
   <p class="hero-sub">${esc(CONFIG.title_keywords)}</p>
@@ -174,8 +174,10 @@ function topPage() {
   </div>
 </section>
 
-${ending.length ? `<section class="sec sec-scroll">
-  <div class="sec-head"><h2 class="sec-title">もうすぐ終了</h2><span class="sec-aside">終了日が近い順</span></div>
+${ending.length ? `<section class="band band-ending" aria-labelledby="h-ending">
+  <div class="band-head">
+    <div><p class="band-label">${icon.clock(14)}Ending soon</p><h2 class="band-title" id="h-ending">もうすぐ終了</h2><p class="band-desc">期間限定のスポットを、終了日が近い順に</p></div>
+  </div>
   <div class="hscroll">
     ${ending.map(({ p, s, i, days }) => `<a href="${url(postPath(p))}#spot-${i + 1}" class="end-card">
       <div class="end-photo-wrap">${photo(p, s, 'end-photo', { alt: '' })}<span class="badge-days">${days === 0 ? '今日まで' : `あと${num(days)}日`}</span></div>
@@ -185,8 +187,11 @@ ${ending.length ? `<section class="sec sec-scroll">
   </div>
 </section>` : ''}
 
-${posts.length ? `<section class="sec sec-scroll">
-  <div class="sec-head"><h2 class="sec-title">動画で見る</h2><a href="${esc(CONFIG.tiktok_profile)}" ${ext} class="sec-more">${icon.tiktok(14)}もっと見る</a></div>
+${posts.length ? `<section class="band band-videos" aria-labelledby="h-videos">
+  <div class="band-head">
+    <div><p class="band-label">${icon.film(14)}Videos</p><h2 class="band-title" id="h-videos">動画で見る</h2><p class="band-desc">表紙をタップすると動画が流れます</p></div>
+    <a href="${esc(CONFIG.tiktok_profile)}" ${ext} class="band-more">${icon.tiktok(14)}もっと見る</a>
+  </div>
   <div class="hscroll">
     ${posts.slice(0, 6).map((p) => { const v = videoLink(p); return `<a href="${v.href}"${v.attrs} class="video-card" aria-label="${esc(p.title)}の動画を見る">
       <div class="video-photo-wrap">${photo(p, coverOf(p), 'video-photo')}<span class="play">${icon.play(14)}</span></div>
@@ -195,8 +200,10 @@ ${posts.length ? `<section class="sec sec-scroll">
   </div>
 </section>` : ''}
 
-<section class="sec">
-  <h2 class="sec-title">${popular.length ? 'よく見られている特集' : '新着の特集'}</h2>
+<section class="band band-new" aria-labelledby="h-new">
+  <div class="band-head">
+    <div><p class="band-label">${icon.sparkle(14)}${popular.length ? 'Popular' : 'New'}</p><h2 class="band-title" id="h-new">${popular.length ? 'よく見られている特集' : '新着の特集'}</h2><p class="band-desc">${popular.length ? 'いま読まれている特集' : '新しく公開した特集'}</p></div>
+  </div>
   ${rankList.length ? `<ol class="rank-list">
     ${rankList.map((p, i) => `<li><a href="${url(postPath(p))}" class="rank-item">
       ${popular.length ? `<span class="rank-num">${i + 1}</span>` : ''}
@@ -204,12 +211,12 @@ ${posts.length ? `<section class="sec sec-scroll">
       <span class="rank-body"><span class="rank-title">${esc(p.title)}</span><span class="rank-meta">${esc(THEME[p.theme])} ・ ${num(dotDate(p.publish_at))}</span></span>
     </a></li>`).join('\n    ')}
   </ol>
-  <p class="sec-link"><a href="${url(LIST_PATH)}">特集一覧を見る</a></p>` : '<p class="empty">特集はまもなく公開します。TikTok・Instagramをフォローしてお待ちください。</p>'}
+  <p class="band-link"><a href="${url(LIST_PATH)}" class="btn-band">特集一覧を見る${icon.arrow(14)}</a></p>` : '<p class="empty">特集はまもなく公開します。TikTok・Instagramをフォローしてお待ちください。</p>'}
 </section>`;
   const og = posts[0] && firstPhoto(posts[0]);
   return layout({
     title: '', description: CONFIG.description, pathName: '/', body,
-    ogImage: og ? photoPath(posts[0], og) : '', hasPhotos: posts.some(firstPhoto),
+    ogImage: og ? photoPath(posts[0], og) : '', hasPhotos: true,
   });
 }
 
@@ -477,6 +484,8 @@ function write(rel, content) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'site'), OUT, { recursive: true });
+// リポジトリ直下の assets/（運用者がアップロードする画像。例：トップの写真 hero-fukuoka.jpg）
+if (fs.existsSync(path.join(ROOT, 'assets'))) fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 write('assets/logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#167da7" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="45"/><path d="M11.5 28 L19.5 72 L27.5 36 L35.5 72 L44 28 V72 M44 56 L63 28 M50.5 46.5 L63 72 M63 28 V72 M63 28 H68 A21 22 0 0 1 68 72 H63"/></svg>\n`);
 write('index.html', topPage());
 write('features/index.html', listPage());

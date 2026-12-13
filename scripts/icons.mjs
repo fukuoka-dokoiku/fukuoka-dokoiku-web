@@ -32,3 +32,7 @@ export const list = (size = 16) => line(size, '<path d="M5 6h14M5 12h14M5 18h14"
 export const chevron = (size = 14) => line(size, '<path d="M6 9l6 6 6-6"/>');
 export const external = (size = 14) => line(size, '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>');
 export const play = (size = 14) => svg(size, '0 0 24 24', '<path d="M7 4l13 8-13 8z" fill="currentColor"/>');
+export const clock = (size = 14) => line(size, '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
+export const film = (size = 14) => line(size, '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>');
+export const sparkle = (size = 14) => line(size, '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>');
+export const arrow = (size = 14) => line(size, '<path d="M5 12h14M13 6l6 6-6 6"/>');

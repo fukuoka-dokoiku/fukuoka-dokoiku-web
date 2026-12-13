@@ -22,7 +22,8 @@ docs/                Muse向けガイド・お手本（docs/examples/photos は�
 scripts/validate.mjs データチェック
 scripts/build.mjs    サイト生成（dist/ に出力）
 scripts/serve.mjs    手元確認用サーバー
-site/assets/         CSS
+site/assets/         CSS・JavaScript
+assets/              運用者がアップロードする画像（トップの写真 hero-fukuoka.jpg）。そのまま /assets/ に公開
 site.config.json     サイト名・SNSのURLなど
 tests/               チェック処理のテスト
 .github/workflows/   check.yml（PRごとのチェック）、deploy.yml（自動公開）
@@ -88,4 +89,6 @@ DATA_DIR=docs/examples PHOTO_DIR=docs/examples/photos npm run preview
 - 色・フォントは決定版モック（デザインキャンバス「WKD FUKUOKA 画面改善案」の「決定版モック」ページ）どおり。主役の青 `#167DA7`、フッターの深い青 `#235D9B`。本文 Noto Sans JP、小見出し しっぽり明朝、英字・数字 Nunito（Google Fonts）。
 - WKD 丸ロゴは `scripts/icons.mjs` の `logo()`（SVG）。ファビコンは `dist/assets/logo.svg` に自動出力。
 - TikTok・Instagram のロゴは [simple-icons](https://simpleicons.org/)（CC0）の単色ロゴを使用。各社のブランドガイドラインに従い、形・比率は変えず単色で表示する。
+- トップの写真は `assets/hero-fukuoka.jpg`。差し替えるときは同じファイル名で上書きする（横1600px程度・500KB前後が目安。文字が読めるよう、サイト側で暗めのグラデーションを重ねている）。
+- トップは「もうすぐ終了」（砂色）・「動画で見る」（夜の紺）・「新着の特集」（淡いミント）の帯で色分けしている。
 - トップの「よく見られている特集」は `site.config.json` の `popular` に特集の id を順に並べると表示される（空のあいだは「新着の特集」を表示）。

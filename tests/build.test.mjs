@@ -43,6 +43,10 @@ test('お手本データでサイトを生成できる', () => {
   assert.match(post, /地下鉄〇〇駅から徒歩5分/);
   assert.match(post, /label label-end/);
 
+  // トップ：航空写真のヒーローと、セクションごとの帯
+  assert.match(top, /class="hero" style="--hero-img: url\('\/fukuoka-dokoiku-web\/assets\/hero-fukuoka\.jpg'\)"/);
+  assert.ok(fs.existsSync(path.join(dist, 'assets/hero-fukuoka.jpg')));
+  for (const band of ['band-ending', 'band-videos', 'band-new']) assert.match(top, new RegExp(`class="band ${band}"`));
   // 動画：表紙画像と、サイト内の動画ページ（TikTok 埋め込みプレーヤー）
   assert.match(top, /href="\/fukuoka-dokoiku-web\/p\/sample-date\/video\/" class="video-card"/);
   assert.match(top, /photos\/2026-12-20-sample-date\/cover\.jpg/);
