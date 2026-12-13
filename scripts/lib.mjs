@@ -7,6 +7,9 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
   : path.join(ROOT, 'data', 'posts');
+export const PHOTO_DIR = process.env.PHOTO_DIR
+  ? path.resolve(process.env.PHOTO_DIR)
+  : path.join(ROOT, 'photos');
 export const SCHEMA = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'data', 'schema', 'post.schema.json'), 'utf8'),
 );
@@ -92,10 +95,27 @@ function isRealDate(ymd) {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
+/** ファイル先頭のバイト列から画像形式を判定する（拡張子だけ変えた HEIC などを見分けるため） */
+export function detectImageType(file) {
+  const fd = fs.openSync(file, 'r');
+  const buf = Buffer.alloc(12);
+  fs.readSync(fd, buf, 0, 12, 0);
+  fs.closeSync(fd);
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpeg';
+  if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
+  if (buf.toString('latin1', 0, 4) === 'RIFF' && buf.toString('latin1', 8, 12) === 'WEBP') return 'webp';
+  return null;
+}
+const EXT_TYPE = { jpg: 'jpeg', jpeg: 'jpeg', png: 'png', webp: 'webp' };
+
 /** 全ファイルをチェックして { errors, warnings } を返す */
-export function validateAll(entries, { now = new Date(), staleDays = CONFIG.stale_days } = {}) {
+export function validateAll(
+  entries,
+  { now = new Date(), staleDays = CONFIG.stale_days, photoDir = PHOTO_DIR } = {},
+) {
   const errors = [];
   const warnings = [];
+  const postIds = new Set(entries.filter((e) => e.data && typeof e.data.id === 'string').map((e) => e.data.id));
   const slugs = new Map();
   const spotNames = new Map();
 
@@ -131,6 +151,34 @@ export function validateAll(entries, { now = new Date(), staleDays = CONFIG.stal
     }
 
     const seen = new Set();
+    const usedPhotos = new Set();
+    post.spots.forEach((s, i) => {
+      if (s.photo) {
+        const label = `spots[${i}] ${s.name}`;
+        const rel = `photos/${post.id}/${s.photo}`;
+        const file = path.join(photoDir, post.id, s.photo);
+        if (usedPhotos.has(s.photo)) err(`${label}: 写真 ${s.photo} が別のスポットでも使われています`);
+        usedPhotos.add(s.photo);
+        if (!fs.existsSync(file)) {
+          err(`${label}: 写真 ${rel} が見つかりません（フォルダ名・ファイル名・拡張子の大文字小文字を確認）`);
+        } else {
+          const kb = fs.statSync(file).size / 1024;
+          const type = detectImageType(file);
+          const ext = s.photo.split('.').pop();
+          if (!type) err(`${label}: ${rel} は JPEG / PNG / WebP の画像ではありません（HEIC などは JPEG に変換してください）`);
+          else if (EXT_TYPE[ext] !== type) err(`${label}: ${rel} の中身は ${type} ですが拡張子が .${ext} です。拡張子を合わせてください`);
+          if (kb > CONFIG.photo_max_kb) err(`${label}: ${rel} が ${Math.round(kb)}KB あります。${CONFIG.photo_max_kb}KB 以下に縮小してください（横1080px・画質80程度が目安）`);
+          else if (kb > CONFIG.photo_warn_kb) warn(`${label}: ${rel} が ${Math.round(kb)}KB あります。${CONFIG.photo_warn_kb}KB 以下がおすすめです`);
+        }
+      }
+    });
+    const folder = path.join(photoDir, post.id);
+    if (fs.existsSync(folder)) {
+      for (const f of fs.readdirSync(folder)) {
+        if (f.startsWith('.')) continue;
+        if (!usedPhotos.has(f)) warn(`photos/${post.id}/${f} はどのスポットの photo にも書かれていません（不要なら削除してください）`);
+      }
+    }
     post.spots.forEach((s, i) => {
       const label = `spots[${i}] ${s.name}`;
       if (seen.has(s.spot_id)) err(`${label}: spot_id "${s.spot_id}" がこの特集の中で重複しています`);
@@ -145,6 +193,13 @@ export function validateAll(entries, { now = new Date(), staleDays = CONFIG.stal
       if (prev && prev.name !== s.name) warn(`${label}: spot_id "${s.spot_id}" は ${prev.file} で「${prev.name}」という名前です。同じスポットなら名前を揃え、別のスポットなら spot_id を変えてください`);
       else if (!prev) spotNames.set(s.spot_id, { name: s.name, file });
     });
+  }
+  if (fs.existsSync(photoDir)) {
+    for (const d of fs.readdirSync(photoDir, { withFileTypes: true })) {
+      if (d.isDirectory() && !postIds.has(d.name)) {
+        warnings.push(`photos/${d.name}/: 同じ id の特集ファイル data/posts/${d.name}.json がありません（フォルダ名を確認してください）`);
+      }
+    }
   }
   return { errors, warnings };
 }

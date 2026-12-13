@@ -20,6 +20,7 @@
       "hours": "24時間",
       "closed": "なし",
       "point": "夕方は海に沈む夕日がきれい",
+      "photo": "01.jpg",
       "official_url": "https://example.com/",
       "checked_at": "2026-12-12"
     },
@@ -32,6 +33,7 @@
       "hours": "10:00〜18:00",
       "closed": "水曜",
       "point": "窓際のソファ席がおすすめ",
+      "photo": "02.jpg",
       "address": "福岡市中央区〇〇1-2-3",
       "official_url": null,
       "checked_at": "2026-12-12"
@@ -45,6 +47,7 @@
       "hours": "9:30〜17:30（入館は17:00まで）",
       "closed": "月曜（祝日の場合は翌平日）",
       "point": "雨の日でもゆっくり過ごせる",
+      "photo": "03.jpg",
       "official_url": "https://example.com/",
       "checked_at": "2026-12-12"
     },
@@ -57,6 +60,7 @@
       "hours": "9:30〜22:00",
       "closed": "なし（臨時休業あり）",
       "point": "日没30分前に行くと昼と夜の両方が見られる",
+      "photo": "04.jpg",
       "official_url": null,
       "map_query": "サンプル展望台 福岡市早良区",
       "note": "季節によって営業時間が変わります",
@@ -71,6 +75,7 @@
       "hours": "9:00〜17:00",
       "closed": "月曜",
       "point": "抹茶とお菓子のセットが楽しめる",
+      "photo": "05.jpg",
       "official_url": "https://example.com/",
       "checked_at": "2026-12-12"
     },
@@ -83,6 +88,7 @@
       "hours": "店舗により異なる",
       "closed": "店舗により異なる",
       "point": "食べ歩きで色々つまめる",
+      "photo": "06.jpg",
       "official_url": null,
       "checked_at": "2026-12-12"
     },
@@ -95,6 +101,7 @@
       "hours": "境内自由（授与所 9:00〜17:00）",
       "closed": "なし",
       "point": "縁結びのお守りが人気",
+      "photo": "07.jpg",
       "official_url": "https://example.com/",
       "checked_at": "2026-12-12"
     }

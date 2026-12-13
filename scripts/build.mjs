@@ -6,7 +6,7 @@
 //   BUILD_NOW  この日時として公開判定する（テスト用。例: 2026-12-20T00:00:00+09:00）
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, CONFIG, loadPosts, validateAll, visiblePosts } from './lib.mjs';
+import { ROOT, CONFIG, PHOTO_DIR, loadPosts, validateAll, visiblePosts } from './lib.mjs';
 
 const preview = process.argv.includes('--preview');
 const now = process.env.BUILD_NOW ? new Date(process.env.BUILD_NOW) : new Date();
@@ -37,10 +37,13 @@ const ymdJa = (ymd) => {
   const [y, m, d] = ymd.split('-').map(Number);
   return `${y}年${m}月${d}日`;
 };
+const photoPath = (post, s) => `/photos/${post.id}/${s.photo}`;
+const firstPhoto = (post) => post.spots.find((s) => s.photo);
+const NOTICE = CONFIG.photo_notice;
 const mapUrl = (s) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map_query || `${s.name} 福岡`)}`;
 
-function layout({ title, description, pathName, body, ogType = 'website' }) {
+function layout({ title, description, pathName, body, ogType = 'website', ogImage = '' }) {
   const fullTitle = title ? `${title}｜${CONFIG.site_name}` : `${CONFIG.site_name}｜${CONFIG.tagline}`;
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -54,7 +57,8 @@ function layout({ title, description, pathName, body, ogType = 'website' }) {
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${esc(abs(pathName))}">
 <meta property="og:site_name" content="${esc(CONFIG.site_name)}">
-<meta name="twitter:card" content="summary">
+${ogImage ? `<meta property="og:image" content="${esc(abs(ogImage))}">` : ''}
+<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}">
 ${SITE_URL ? `<link rel="canonical" href="${esc(abs(pathName))}">` : ''}
 ${preview ? '<meta name="robots" content="noindex">' : ''}
 <link rel="stylesheet" href="${url('/assets/style.css')}">
@@ -103,8 +107,17 @@ function snsButtons(post) {
   </div>`;
 }
 
-function spotCard(s, i) {
-  return `<li class="spot" id="spot-${i + 1}">
+function photoFigure(post, s, i) {
+  if (!s.photo) return '';
+  return `<figure class="spot-photo">
+    <img src="${url(photoPath(post, s))}" alt="${esc(s.name)}のイメージ写真" ${i > 0 ? 'loading="lazy" ' : ''}decoding="async">
+    <span class="photo-badge">${esc(NOTICE)}</span>
+  </figure>`;
+}
+
+function spotCard(post, s, i) {
+  return `<li class="spot${s.photo ? ' has-photo' : ''}" id="spot-${i + 1}">
+  ${photoFigure(post, s, i)}
   <div class="spot-head">
     <span class="spot-num">${i + 1}</span>
     <div>
@@ -140,17 +153,19 @@ function postPage(post) {
   ${post.lead ? `<p class="lead">${esc(post.lead)}</p>` : ''}
   ${snsButtons(post)}
   <ol class="spots">
-    ${post.spots.map(spotCard).join('\n')}
+    ${post.spots.map((s, i) => spotCard(post, s, i)).join('\n')}
   </ol>
   ${post.question ? `<section class="question">
     <p class="question-text">${esc(post.question)}</p>
     <p>動画のコメント欄で、番号だけでも教えてください！</p>
     ${snsButtons(post)}
   </section>` : ''}
+  ${firstPhoto(post) ? `<p class="disclaimer">${esc(NOTICE)}。実際の様子とは異なる場合があります。</p>` : ''}
   <p class="disclaimer">掲載情報は各スポットの情報確認日時点のものです。料金・営業時間・定休日は変更されることがあるため、お出かけ前に公式サイト等で最新情報をご確認ください。</p>
   <p class="back"><a href="${url('/')}">← 特集一覧へ</a></p>
 </article>`;
-  return layout({ title: post.title, description, pathName: postPath(post), body, ogType: 'article' });
+  const og = firstPhoto(post);
+  return layout({ title: post.title, description, pathName: postPath(post), body, ogType: 'article', ogImage: og ? photoPath(post, og) : '' });
 }
 
 function indexPage() {
@@ -158,10 +173,13 @@ function indexPage() {
     ? `<ul class="post-list">
 ${posts
   .map(
-    (p) => `  <li><a href="${url(postPath(p))}">
+    (p) => `  <li><a href="${url(postPath(p))}"${firstPhoto(p) ? ' class="has-thumb"' : ''}>
+    ${firstPhoto(p) ? `<span class="thumb"><img src="${url(photoPath(p, firstPhoto(p)))}" alt="" loading="lazy" decoding="async"><span class="photo-badge">${esc(NOTICE)}</span></span>` : ''}
+    <span class="post-list-body">
     <span class="post-theme">${esc(THEME[p.theme])}</span>
     <span class="post-list-title">${esc(p.title)}</span>
     <span class="post-list-meta">${jstDate(p.publish_at)} ・ ${esc([...new Set(p.spots.map((s) => s.area.split('・')[0]))].slice(0, 3).join('／'))}</span>
+    </span>
   </a></li>`,
   )
   .join('\n')}
@@ -185,7 +203,8 @@ function aboutPage() {
   <p>「${esc(CONFIG.site_name)}」は、福岡のデート・おでかけスポットを紹介するTikTok・Instagramアカウント（${esc(CONFIG.handle)}）の公式まとめサイトです。動画で紹介したスポットの料金目安・営業時間・定休日・地図をまとめています。</p>
   <h2>掲載情報について</h2>
   <p>掲載情報は各スポットに記載の「情報確認日」時点のものです。料金・営業時間・定休日は変更されることがあります。お出かけ前に公式サイト等で最新の情報をご確認ください。</p>
-  <p>動画内の写真にはイメージ画像を含む場合があります。実際の様子は各スポットの公式情報をご確認ください。</p>
+  <h2>写真について</h2>
+  <p>動画およびこのサイトに掲載している写真はイメージです（AI生成画像を含みます）。実際の様子とは異なる場合がありますので、各スポットの公式情報もあわせてご確認ください。</p>
   <h2>掲載内容の修正・掲載のご相談</h2>
   <p>情報の誤りのご指摘や掲載に関するご相談は、TikTokまたはInstagramのDMからご連絡ください。</p>
   ${followBox()}
@@ -212,7 +231,15 @@ fs.cpSync(path.join(ROOT, 'site'), OUT, { recursive: true });
 write('index.html', indexPage());
 write('about/index.html', aboutPage());
 write('404.html', notFoundPage());
-for (const p of posts) write(`p/${slugOf(p)}/index.html`, postPage(p));
+for (const p of posts) {
+  write(`p/${slugOf(p)}/index.html`, postPage(p));
+  for (const s of p.spots) {
+    if (!s.photo) continue;
+    const dest = path.join(OUT, 'photos', p.id, s.photo);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(PHOTO_DIR, p.id, s.photo), dest);
+  }
+}
 write('.nojekyll', '');
 if (SITE_URL && !preview) {
   const urls = ['/', '/about/', ...posts.map(postPath)];

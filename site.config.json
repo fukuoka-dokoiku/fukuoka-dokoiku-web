@@ -5,5 +5,8 @@
   "tiktok_profile": "https://www.tiktok.com/@fukuoka_dokoiku",
   "instagram_profile": "https://www.instagram.com/fukuoka_dokoiku/",
   "handle": "@fukuoka_dokoiku",
-  "stale_days": 90
+  "stale_days": 90,
+  "photo_max_kb": 500,
+  "photo_warn_kb": 300,
+  "photo_notice": "※写真はイメージです"
 }

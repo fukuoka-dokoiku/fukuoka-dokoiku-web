@@ -2,7 +2,8 @@
 
 TikTok / Instagram「福岡どこいく？」（@fukuoka_dokoiku）で紹介したスポットの料金・営業時間・定休日・地図をまとめるウェブサイトです。
 
-- **データ**：`data/posts/*.json`（1投稿＝1ファイル）。SNS投稿担当のMuseがPull Requestで追加します。
+- **データ**：`data/posts/*.json`（1投稿＝1ファイル）と `photos/<id>/01.jpg〜07.jpg`（スポット写真）。SNS投稿担当のMuseが1つのPull Requestで追加します。
+- **写真**：投稿で使ったイメージ写真を各スポットに表示し、必ず「※写真はイメージです」を重ねて表示します。
 - **サイト**：上のデータから静的ページを生成し、GitHub Pagesで公開します。外部ライブラリは使っていません（Node.js のみ）。
 - **公開タイミング**：`publish_at`（SNSの予約時刻）を過ぎた特集だけがサイトに出ます。
 
@@ -15,8 +16,9 @@ TikTok / Instagram「福岡どこいく？」（@fukuoka_dokoiku）で紹介し�
 
 ```
 data/posts/          特集データ（Museが追加）
+photos/<id>/         スポット写真 01.jpg〜07.jpg（Museが追加）
 data/schema/         データ形式の定義
-docs/                Muse向けガイド・お手本
+docs/                Muse向けガイド・お手本（docs/examples/photos は見本写真）
 scripts/validate.mjs データチェック
 scripts/build.mjs    サイト生成（dist/ に出力）
 scripts/serve.mjs    手元確認用サーバー
@@ -31,14 +33,14 @@ tests/               チェック処理のテスト
 | URL | 内容 |
 |---|---|
 | `/` | 特集一覧（プロフィールのリンク先） |
-| `/p/<idの日付より後ろ>/` | 特集ページ（7スポットの情報、Googleマップ・公式サイトへのリンク、SNS投稿へのボタン、情報確認日） |
+| `/p/<idの日付より後ろ>/` | 特集ページ（7スポットの写真と情報、Googleマップ・公式サイトへのリンク、SNS投稿へのボタン、情報確認日） |
 | `/about/` | このサイトについて（運営・掲載情報の注意書き） |
 
 ## 運用フロー
 
 | タイミング | 担当 | やること |
 |---|---|---|
-| 毎日・制作時 | Muse | 投稿制作と同時に特集JSONのPRを作る（`status: approved`） |
+| 毎日・制作時 | Muse | 投稿制作と同時に、特集JSONと写真7枚を1つのPRで出す（`status: approved`） |
 | 毎日・承認時 | 本人 | 投稿内容を承認し、PRのチェックが✓ならマージ |
 | 毎日・予約時 | Muse | Metricoolで予約投稿 |
 | 自動 | GitHub Actions | マージ時と毎日 10:05 / 10:40 / 19:05 / 19:40（日本時間）にサイトを再生成・公開 |
@@ -59,6 +61,8 @@ tests/               チェック処理のテスト
    - TikTok：`https://<ユーザー名>.github.io/fukuoka-dokoiku-web/?utm_source=tiktok`
    - Instagram：`https://<ユーザー名>.github.io/fukuoka-dokoiku-web/?utm_source=instagram`
 
+> 写真の容量：写真は1枚300KB以下（上限500KB）とし、PRのチェックで超過を検出します。1日7枚・1枚300KBで、1年あたり約770MB増えます。GitHub Pagesのサイト容量の上限は1GBなので、1年をめどに、古い特集の写真の縮小か、外部の画像置き場への移行を検討します（`du -sh photos` で確認できます）。
+
 > 注意：GitHubは、公開リポジトリに60日間コミットがないと、定期実行（毎日の自動公開）を止めます。毎日特集を追加していれば問題ありません。
 
 ## 手元での確認
@@ -74,5 +78,5 @@ npm run preview    # 下書き・予約前も含めて生成し http://localhost
 お手本データで試すには、次のようにします。
 
 ```bash
-DATA_DIR=docs/examples npm run preview
+DATA_DIR=docs/examples PHOTO_DIR=docs/examples/photos npm run preview
 ```
