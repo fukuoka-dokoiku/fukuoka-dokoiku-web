@@ -1,0 +1,102 @@
+{
+  "id": "2026-12-20-sample-date",
+  "title": "（サンプル）雨でも晴れでも楽しい福岡デート7選",
+  "lead": "これは書き方のお手本です。スポット名や情報は架空のものです。",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-20T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "question": "行きたいのは何番？",
+  "spots": [
+    {
+      "spot_id": "sample-park-a",
+      "name": "サンプル海浜公園",
+      "area": "東区・〇〇",
+      "genre": "公園",
+      "price": "無料",
+      "hours": "24時間",
+      "closed": "なし",
+      "point": "夕方は海に沈む夕日がきれい",
+      "official_url": "https://example.com/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "spot_id": "sample-cafe-b",
+      "name": "サンプル珈琲店",
+      "area": "中央区・〇〇",
+      "genre": "カフェ",
+      "price": "1人 800円〜",
+      "hours": "10:00〜18:00",
+      "closed": "水曜",
+      "point": "窓際のソファ席がおすすめ",
+      "address": "福岡市中央区〇〇1-2-3",
+      "official_url": null,
+      "checked_at": "2026-12-12"
+    },
+    {
+      "spot_id": "sample-museum-c",
+      "name": "サンプル美術館",
+      "area": "早良区・〇〇",
+      "genre": "ミュージアム",
+      "price": "一般 500円",
+      "hours": "9:30〜17:30（入館は17:00まで）",
+      "closed": "月曜（祝日の場合は翌平日）",
+      "point": "雨の日でもゆっくり過ごせる",
+      "official_url": "https://example.com/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "spot_id": "sample-tower-d",
+      "name": "サンプル展望台",
+      "area": "早良区・〇〇",
+      "genre": "夜景",
+      "price": "大人 800円",
+      "hours": "9:30〜22:00",
+      "closed": "なし（臨時休業あり）",
+      "point": "日没30分前に行くと昼と夜の両方が見られる",
+      "official_url": null,
+      "map_query": "サンプル展望台 福岡市早良区",
+      "note": "季節によって営業時間が変わります",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "spot_id": "sample-garden-e",
+      "name": "サンプル庭園",
+      "area": "中央区・〇〇",
+      "genre": "庭園",
+      "price": "大人 250円",
+      "hours": "9:00〜17:00",
+      "closed": "月曜",
+      "point": "抹茶とお菓子のセットが楽しめる",
+      "official_url": "https://example.com/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "spot_id": "sample-street-f",
+      "name": "サンプル商店街",
+      "area": "博多区・〇〇",
+      "genre": "食べ歩き",
+      "price": "1人 1,000円前後",
+      "hours": "店舗により異なる",
+      "closed": "店舗により異なる",
+      "point": "食べ歩きで色々つまめる",
+      "official_url": null,
+      "checked_at": "2026-12-12"
+    },
+    {
+      "spot_id": "sample-shrine-g",
+      "name": "サンプル神社",
+      "area": "博多区・〇〇",
+      "genre": "神社",
+      "price": "無料",
+      "hours": "境内自由（授与所 9:00〜17:00）",
+      "closed": "なし",
+      "point": "縁結びのお守りが人気",
+      "official_url": "https://example.com/",
+      "checked_at": "2026-12-12"
+    }
+  ]
+}

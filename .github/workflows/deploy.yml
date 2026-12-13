@@ -1,0 +1,55 @@
+# main に変更が入ったとき、および毎日の予約投稿時刻の直後にサイトを再生成して GitHub Pages に公開する。
+# 予約時刻（publish_at）を過ぎた特集だけがサイトに出る。
+name: サイト公開
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # GitHub の時刻は UTC。日本時間 = UTC + 9時間。
+    # 混雑時は数十分遅れることがあるため、各投稿枠の直後と30分後の2回動かす。
+    - cron: "5 1 * * *"    # 10:05 JST
+    - cron: "40 1 * * *"   # 10:40 JST
+    - cron: "5 10 * * *"   # 19:05 JST
+    - cron: "40 10 * * *"  # 19:40 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: データの形式をチェック
+        run: node scripts/validate.mjs
+      - name: サイトを生成
+        run: node scripts/build.mjs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

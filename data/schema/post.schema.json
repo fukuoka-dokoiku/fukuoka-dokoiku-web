@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fukuoka-dokoiku-web/data/schema/post.schema.json",
+  "title": "福岡どこいく？ 特集データ（1投稿＝1ファイル）",
+  "description": "data/posts/<id>.json の形式。詳しい書き方は docs/MUSE_GUIDE.md を参照。scripts/validate.mjs が同じルールでチェックする。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "theme", "status", "publish_at", "sns", "spots"],
+  "properties": {
+    "id": {
+      "description": "投稿日-スラッグ。ファイル名（.json を除く）と完全に一致させる。日付は publish_at の日付と同じ。",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+    },
+    "title": {
+      "description": "特集タイトル。動画の表紙と同じ文言。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "lead": {
+      "description": "特集ページ冒頭の説明文（任意）。",
+      "type": "string",
+      "maxLength": 200
+    },
+    "theme": {
+      "description": "date=デート / spot=おでかけスポット / seasonal=季節・期間限定 / other=その他",
+      "enum": ["date", "spot", "seasonal", "other"]
+    },
+    "status": {
+      "description": "approved=承認済み（publish_at を過ぎたらサイトに公開） / published=SNS公開済み（URL記入済み） / draft=下書き（サイトに出ない）",
+      "enum": ["draft", "approved", "published"]
+    },
+    "publish_at": {
+      "description": "SNSの予約投稿時刻。日本時間（+09:00）で秒まで書く。",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+09:00$"
+    },
+    "sns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tiktok_url", "instagram_url"],
+      "properties": {
+        "tiktok_url": {
+          "description": "TikTok投稿のURL。公開前は null。",
+          "type": ["string", "null"],
+          "pattern": "^https://(www\\.|vm\\.|vt\\.)?tiktok\\.com/\\S+$"
+        },
+        "instagram_url": {
+          "description": "Instagram投稿のURL。公開前は null。",
+          "type": ["string", "null"],
+          "pattern": "^https://(www\\.)?instagram\\.com/\\S+$"
+        }
+      }
+    },
+    "question": {
+      "description": "コメントを促す質問（任意）。動画の最終ページと同じ文言。",
+      "type": "string",
+      "maxLength": 60
+    },
+    "spots": {
+      "description": "紹介スポット。動画の順番どおりに7件。",
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": { "$ref": "#/$defs/spot" }
+    }
+  },
+  "$defs": {
+    "spot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spot_id", "name", "area", "genre", "price", "hours", "closed", "point", "checked_at"],
+      "properties": {
+        "spot_id": {
+          "description": "スポット固有のID（英小文字・数字・ハイフン）。同じスポットは別の特集でも必ず同じIDにする。",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 60
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "area": { "description": "例: 中央区・天神", "type": "string", "minLength": 1, "maxLength": 30 },
+        "genre": { "description": "例: カフェ / 公園 / 夜景 / ミュージアム", "type": "string", "minLength": 1, "maxLength": 20 },
+        "price": { "description": "料金目安。無料なら「無料」。", "type": "string", "minLength": 1, "maxLength": 60 },
+        "hours": { "description": "営業時間。不定なら「公式サイトで確認」。", "type": "string", "minLength": 1, "maxLength": 60 },
+        "closed": { "description": "定休日。なければ「なし」。", "type": "string", "minLength": 1, "maxLength": 60 },
+        "point": { "description": "ポイント一言（「ポイント：」は付けない）。", "type": "string", "minLength": 1, "maxLength": 60 },
+        "address": { "description": "住所（任意）。", "type": "string", "maxLength": 100 },
+        "official_url": {
+          "description": "公式サイトのURL。なければ null。",
+          "type": ["string", "null"],
+          "pattern": "^https?://\\S+$"
+        },
+        "map_query": {
+          "description": "Googleマップ検索に使う語（任意）。省略時は「スポット名 + 福岡」。",
+          "type": "string",
+          "maxLength": 100
+        },
+        "note": { "description": "補足（任意）。例: 季節によって営業時間が変わります", "type": "string", "maxLength": 100 },
+        "checked_at": {
+          "description": "情報を確認した日（YYYY-MM-DD）。",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    }
+  }
+}
