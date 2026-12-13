@@ -175,17 +175,22 @@ function topPage() {
   const ending = endingSoon();
   const popular = (CONFIG.popular || []).map((id) => posts.find((p) => p.id === id)).filter(Boolean);
   const rankList = popular.length ? popular : posts.slice(0, 5);
-  const body = `<section class="hero" style="--hero-img: url('${url('/assets/hero-fukuoka.jpg')}')">
-  <p class="eyebrow eyebrow-light">Weekend in Fukuoka</p>
-  <h1 class="hero-title">今週末、福岡どこいく？</h1>
-  <p class="hero-sub">${esc(CONFIG.title_keywords)}</p>
-  <form class="search" action="${url(LIST_PATH)}" method="get" role="search">
-    <label for="q" class="visually-hidden">スポット名・エリアで探す</label>
-    ${icon.search(18)}
-    <input id="q" name="q" type="search" placeholder="スポット名・エリアで探す" autocomplete="off">
-  </form>
-  <div class="hero-chips">
-    ${CHIPS.map((c) => `<a href="${url(LIST_PATH)}?tag=${encodeURIComponent(c)}" class="chip-outline">${esc(c)}</a>`).join('\n    ')}
+  const body = `<section class="hero">
+  <div class="hero-photo">
+    <img src="${url('/assets/hero-fukuoka.jpg')}" alt="福岡の街と博多湾を空から見た景色" width="1600" height="1067" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-body">
+    <p class="eyebrow eyebrow-light">Weekend in Fukuoka</p>
+    <h1 class="hero-title">今週末、福岡どこいく？</h1>
+    <p class="hero-sub">${esc(CONFIG.title_keywords)}</p>
+    <form class="search" action="${url(LIST_PATH)}" method="get" role="search">
+      <label for="q" class="visually-hidden">スポット名・エリアで探す</label>
+      ${icon.search(18)}
+      <input id="q" name="q" type="search" placeholder="スポット名・エリアで探す" autocomplete="off">
+    </form>
+    <div class="hero-chips">
+      ${CHIPS.map((c) => `<a href="${url(LIST_PATH)}?tag=${encodeURIComponent(c)}" class="chip-outline">${esc(c)}</a>`).join('\n      ')}
+    </div>
   </div>
 </section>
 

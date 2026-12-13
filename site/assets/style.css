@@ -84,25 +84,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .prose .sec-title { margin: 26px 0 8px; }
 
 /* ---------- トップ：ヒーロー（福岡の航空写真） ----------
-   写真の上部（空）に見出し、中央にタワーとドーム、下部に検索。
-   上と下だけ暗くして文字を読みやすくし、中央は写真をそのまま見せる。 */
-.hero {
-  position: relative; color: #fff; padding: 22px 0 20px 20px; min-height: 560px;
-  display: flex; flex-direction: column;
-  background-color: #10232e;
-  background-image:
-    linear-gradient(180deg,
-      rgba(8, 26, 38, 0.8) 0%, rgba(8, 26, 38, 0.5) 18%, rgba(8, 26, 38, 0) 30%,
-      rgba(8, 26, 38, 0) 74%, rgba(8, 26, 38, 0.65) 86%, rgba(8, 26, 38, 0.88) 100%),
-    var(--hero-img, none);
-  background-size: cover; background-position: 72% center;
-}
-.hero > :not(.hero-chips) { margin-right: 20px; }
-.hero .search { margin-top: auto; }
-.hero .eyebrow, .hero-title, .hero-sub { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55); }
-.hero-title { font-size: 28px; }
-.hero-title { font-size: 26px; line-height: 1.45; letter-spacing: 0.04em; margin-top: 6px; }
-.hero-sub { font-size: 13px; margin: 2px 0 16px; font-weight: 500; }
+   写真は切り取らず全体を見せ、文字は写真に重ねない。
+   スマホ：写真の下に紺のパネル（見出し・検索）／PC：写真（左）と文字（右）を横並び。 */
+.hero { background: #10232e; color: #fff; }
+.hero-photo { background: #10232e; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1067; object-fit: cover; }
+.hero-body { padding: 20px 0 24px 20px; }
+.hero-body > :not(.hero-chips) { margin-right: 20px; }
+.hero-title { font-size: 26px; line-height: 1.45; letter-spacing: 0.04em; margin-top: 4px; }
+.hero-sub { font-size: 13px; margin: 2px 0 16px; color: #c9dbe3; }
 .search {
   display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px;
   background: #fff; border-radius: 999px; color: var(--sub);
@@ -112,8 +102,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-chips { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; padding-right: 20px; }
 .hero-chips::-webkit-scrollbar { display: none; }
 .chip-outline {
-  flex: 0 0 auto; white-space: nowrap; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.75); background: rgba(8, 26, 38, 0.35);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  flex: 0 0 auto; white-space: nowrap; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.6);
   color: #fff; font-size: 12.5px; line-height: 1.4; text-decoration: none;
 }
 .chip-outline:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
@@ -370,9 +359,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- 広い画面 ---------- */
 @media (min-width: 720px) {
-  .hero { border-radius: 0 0 24px 24px; }
+  .hero { overflow: hidden; border-radius: 0 0 24px 24px; }
   .cards-tile { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .post-hero { height: 360px; border-radius: 0 0 18px 18px; }
+}
+
+/* PC：ヒーローを本文より広く取り、写真（左）と文字（右）を横並びに */
+@media (min-width: 960px) {
+  .hero {
+    width: min(1180px, calc(100vw - 48px)); margin: 24px 0 28px 50%; transform: translateX(-50%);
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); border-radius: 24px;
+  }
+  .hero-body { padding: 36px 0 36px 32px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .hero-body > :not(.hero-chips) { margin-right: 32px; }
+  .hero-title { font-size: 32px; }
+  .hero-chips { flex-wrap: wrap; overflow: visible; padding-right: 32px; }
 }
 
 /* ---------- 動画ページ ---------- */
