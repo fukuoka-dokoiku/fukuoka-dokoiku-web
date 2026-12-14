@@ -2,10 +2,10 @@
   "id": "2026-12-14-view-spots",
   "title": "福岡展望スポット7選",
   "theme": "spot",
-  "status": "approved",
+  "status": "published",
   "publish_at": "2026-12-14T17:00:00+09:00",
   "sns": {
-    "tiktok_url": null,
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719138901171965205",
     "instagram_url": null
   },
   "cover_photo": "cover.jpg",
