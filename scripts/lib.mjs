@@ -254,3 +254,47 @@ export const tiktokVideoId = (u) => {
   const m = /^https:\/\/(?:www\.)?tiktok\.com\/@[^/]+\/video\/(\d{5,25})(?:[/?#]|$)/.exec(u || '');
   return m ? m[1] : null;
 };
+
+// ---------- スポット個別ページ用の集約 ----------
+/** 特集をまたいで変わらない情報。最新の記録に無いときだけ、古い記録の値で補う */
+const STABLE_FIELDS = ['official_url', 'address', 'access', 'map_query'];
+
+/**
+ * 公開中の特集から spot_id ごとにスポットをまとめる。
+ * - 表示する情報は、checked_at が最も新しい記録（同じ日なら新しい特集）を使う
+ *   （料金・営業時間・定休日・ポイント・終了日・タグ・写真なども、すべて最新の記録から）
+ * - STABLE_FIELDS だけは、最新の記録に無ければ次に新しい記録から補う
+ * - appearances：そのスポットが登場する特集（新しい順）と、特集内の番号
+ */
+export function aggregateSpots(posts) {
+  const groups = new Map();
+  for (const post of posts) {
+    post.spots.forEach((s, i) => {
+      if (!groups.has(s.spot_id)) groups.set(s.spot_id, []);
+      groups.get(s.spot_id).push({ post, spot: s, index: i });
+    });
+  }
+  const out = [];
+  for (const [id, recs] of groups) {
+    const byFresh = [...recs].sort(
+      (a, b) => b.spot.checked_at.localeCompare(a.spot.checked_at) || Date.parse(b.post.publish_at) - Date.parse(a.post.publish_at),
+    );
+    const latest = byFresh[0];
+    const info = { ...latest.spot };
+    for (const f of STABLE_FIELDS) {
+      if (info[f] == null || info[f] === '') {
+        const r = byFresh.find((x) => x.spot[f] != null && x.spot[f] !== '');
+        if (r) info[f] = r.spot[f];
+      }
+    }
+    const photoRec = latest.spot.photo ? latest : byFresh.find((x) => x.spot.photo);
+    out.push({
+      id,
+      info,
+      source: latest,                      // 表示に使った記録
+      photo: photoRec ? { post: photoRec.post, file: photoRec.spot.photo } : null,
+      appearances: [...recs].sort((a, b) => Date.parse(b.post.publish_at) - Date.parse(a.post.publish_at)),
+    });
+  }
+  return out.sort((a, b) => a.info.name.localeCompare(b.info.name, 'ja'));
+}

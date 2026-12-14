@@ -239,3 +239,23 @@ test('cover_photo の確認と、TikTok の短縮URLへの注意', async () => {
   q.sns.tiktok_url = 'https://vt.tiktok.com/ZSabc/';
   assert.ok(run(entry(q)).warnings.some((w) => w.includes('動画のIDが読み取れない')));
 });
+
+test('スポットの集約：最新の checked_at を優先し、公式URLなど変わらない情報だけ古い記録で補う', async () => {
+  const { aggregateSpots } = await import('../scripts/lib.mjs');
+  const older = clone();
+  older.id = '2026-12-01-old'; older.publish_at = '2026-12-01T19:00:00+09:00';
+  Object.assign(older.spots[0], { hours: '古い営業時間', checked_at: '2026-11-30', official_url: 'https://example.com/official', end_date: '2026-12-25', address: '福岡市古い住所' });
+  const newer = clone();
+  newer.id = '2026-12-20-new';
+  Object.assign(newer.spots[0], { hours: '新しい営業時間', checked_at: '2026-12-18', official_url: null });
+  delete newer.spots[0].end_date; delete newer.spots[0].address;
+  const all = aggregateSpots([newer, older]);
+  const a = all.find((x) => x.id === newer.spots[0].spot_id);
+  assert.equal(a.info.hours, '新しい営業時間');                       // 最新の確認日を優先
+  assert.equal(a.info.checked_at, '2026-12-18');
+  assert.equal(a.info.official_url, 'https://example.com/official'); // 変わらない情報は補う
+  assert.equal(a.info.address, '福岡市古い住所');
+  assert.equal(a.info.end_date, undefined);                          // 期間（終了日）は引き継がない
+  assert.deepEqual(a.appearances.map((x) => x.post.id), ['2026-12-20-new', '2026-12-01-old']);
+  assert.equal(all.length, 7);
+});

@@ -70,7 +70,23 @@ test('お手本データでサイトを生成できる', () => {
     assert.ok(post.includes(title), title);
   }
   assert.match(list, /class="band-label band-label-blue"/);
-  for (const html of [top, list, post, video]) {
+  // スポット個別ページ・スポット一覧
+  const spotHtml = read('s/sample-cafe-b/index.html');
+  assert.match(spotHtml, /<title>サンプル珈琲店 福岡｜WKD FUKUOKA/);                      // SEOタイトル＝スポット名＋福岡
+  assert.match(spotHtml, /中央区・〇〇 ・ カフェ/);
+  assert.match(spotHtml, /地下鉄〇〇駅から徒歩5分/);
+  assert.match(spotHtml, /このスポットが登場する特集/);
+  assert.match(spotHtml, /href="\/fukuoka-dokoiku-web\/p\/sample-date\/#spot-2"/);    // 特集の該当スポットへ
+  assert.match(spotHtml, /href="\/fukuoka-dokoiku-web\/p\/sample-date\/video\/" class="video-card"/);
+  assert.match(spotHtml, /photos\/2026-12-20-sample-date\/02\.jpg/);
+  assert.match(post, /<h3 class="spot-name"><a href="\/fukuoka-dokoiku-web\/s\/sample-cafe-b\/">サンプル珈琲店<\/a>/); // 特集→スポット
+  const spotsHtml = read('spots/index.html');
+  assert.match(spotsHtml, /id="spot-count">7</);
+  assert.match(spotsHtml, /data-tags="屋内\|雨の日OK\|駅から近い"/);
+  assert.match(read('sitemap.xml'), /\/s\/sample-park-a\//);
+  assert.match(top, /href="\/fukuoka-dokoiku-web\/spots\/" class="header-link"/);
+
+  for (const html of [top, list, post, video, spotHtml, spotsHtml]) {
     assert.doesNotMatch(html, /undefined|\[object Object\]|NaN/);
   }
   fs.rmSync(dist, { recursive: true, force: true });

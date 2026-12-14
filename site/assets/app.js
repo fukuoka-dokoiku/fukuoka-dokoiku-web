@@ -19,6 +19,50 @@
     });
   });
 
+  // ---------- スポット一覧（キーワード・エリア・条件で絞り込み） ----------
+  var spotList = document.getElementById('spot-cards');
+  if (spotList) {
+    var items = Array.prototype.slice.call(spotList.children);
+    var sq = document.getElementById('spot-q');
+    var sa = document.getElementById('spot-area');
+    var tagBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tag]'));
+    var sp = new URLSearchParams(location.search);
+    var st = { q: sp.get('q') || '', area: sp.get('area') || '', tags: (sp.get('tag') || '').split(',').filter(Boolean) };
+    var runSpots = function () {
+      var words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var n = 0;
+      items.forEach(function (li) {
+        var d = li.dataset;
+        var tags = d.tags ? d.tags.split('|') : [];
+        var ok = (!st.area || d.ward === st.area) &&
+          st.tags.every(function (t) { return tags.indexOf(t) >= 0; }) &&
+          words.every(function (w) { return d.text.indexOf(w) >= 0; });
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      document.getElementById('spot-count').textContent = String(n);
+      document.getElementById('spot-none').hidden = n > 0;
+      tagBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(st.tags.indexOf(b.dataset.tag) >= 0)); });
+      var p = new URLSearchParams();
+      if (st.q) p.set('q', st.q);
+      if (st.area) p.set('area', st.area);
+      if (st.tags.length) p.set('tag', st.tags.join(','));
+      var qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+    };
+    sq.value = st.q; sa.value = st.area;
+    sq.addEventListener('input', function () { st.q = sq.value.trim(); runSpots(); });
+    sa.addEventListener('change', function () { st.area = sa.value; runSpots(); });
+    tagBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = st.tags.indexOf(b.dataset.tag);
+        if (i >= 0) st.tags.splice(i, 1); else st.tags.push(b.dataset.tag);
+        runSpots();
+      });
+    });
+    runSpots();
+  }
+
   // ---------- 特集一覧 ----------
   var list = document.getElementById('cards');
   if (!list) return;

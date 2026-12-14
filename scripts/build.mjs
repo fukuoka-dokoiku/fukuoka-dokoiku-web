@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   ROOT, CONFIG, PHOTO_DIR, loadPosts, validateAll, visiblePosts,
-  spotTags, isFree, wardOf, jstYmd, daysBetween, md, tiktokVideoId,
+  spotTags, isFree, wardOf, jstYmd, daysBetween, md, tiktokVideoId, aggregateSpots,
 } from './lib.mjs';
 import * as icon from './icons.mjs';
 
@@ -36,6 +36,8 @@ const abs = (p) => (SITE_URL ? `${SITE_URL}${p}` : url(p));
 const slugOf = (post) => post.id.slice(11);
 const postPath = (post) => `/p/${slugOf(post)}/`;
 const LIST_PATH = '/features/';
+const SPOTS_PATH = '/spots/';
+const spotPath = (id) => `/s/${id}/`;
 const THEME = { date: 'デート', spot: 'おでかけ', seasonal: '季節・期間限定', other: 'その他' };
 const dotDate = (iso) => jstYmd(new Date(iso)).replaceAll('-', '.');
 const ymdJa = (ymd) => {
@@ -91,7 +93,8 @@ function header(current) {
   return `<header class="site-header">
   <a class="brand-link" href="${url('/')}" aria-label="${esc(CONFIG.site_name)} トップへ">${brand(40, 'brand')}</a>
   <nav class="header-nav" aria-label="メニュー">
-    <a href="${url(LIST_PATH)}" class="header-link"${current === 'list' ? ' aria-current="page"' : ''}>特集一覧</a>
+    <a href="${url(LIST_PATH)}" class="header-link"${current === 'list' ? ' aria-current="page"' : ''}>特集</a>
+    <a href="${url(SPOTS_PATH)}" class="header-link"${current === 'spots' ? ' aria-current="page"' : ''}>スポット</a>
     <a href="${esc(CONFIG.tiktok_profile)}" ${ext} class="icon-link" aria-label="TikTok（${esc(CONFIG.sns_name)}）">${icon.tiktok(20)}</a>
     <a href="${esc(CONFIG.instagram_profile)}" ${ext} class="icon-link" aria-label="Instagram（${esc(CONFIG.sns_name)}）">${icon.instagram(20)}</a>
   </nav>
@@ -107,7 +110,7 @@ function footer(hasPhotos) {
     <a href="${esc(CONFIG.instagram_profile)}" ${ext} class="sns-circle" aria-label="Instagramをフォロー">${icon.instagram(24)}</a>
   </div>
   <p class="footer-handle">${esc(CONFIG.handle)}</p>
-  <p class="footer-links"><a href="${url(LIST_PATH)}">特集一覧</a><a href="${url('/about/')}">このサイトについて</a></p>
+  <p class="footer-links"><a href="${url(LIST_PATH)}">特集一覧</a><a href="${url(SPOTS_PATH)}">スポット一覧</a><a href="${url('/about/')}">このサイトについて</a></p>
   ${hasPhotos ? `<p class="footer-note">${esc(CONFIG.photo_notice)}。</p>` : ''}
   <p class="footer-copy">© ${esc(CONFIG.site_name)}</p>
 </footer>`;
@@ -315,6 +318,21 @@ function related(post) {
 }
 
 function spotCard(post, s, i) {
+  return `<article class="spot" id="spot-${i + 1}">
+  ${s.photo ? `<a href="${url(spotPath(s.spot_id))}" class="spot-photo-link" tabindex="-1" aria-hidden="true">${photo(post, s, 'spot-photo', { alt: '' })}</a>` : ''}
+  <div class="spot-body">
+    <div class="spot-head">
+      <span class="spot-num">${i + 1}</span>
+      <div><h3 class="spot-name"><a href="${url(spotPath(s.spot_id))}">${esc(s.name)}</a></h3><p class="spot-area">${esc(s.area)} ・ ${esc(s.genre)}</p></div>
+    </div>
+    ${spotDetails(s)}
+    <p class="spot-more"><a href="${url(spotPath(s.spot_id))}">${esc(s.name)}のページを見る${icon.arrow(14)}</a></p>
+  </div>
+</article>`;
+}
+
+/** スポットの詳細（ラベル・ポイント・料金などの表・地図／公式サイト・確認日）。特集ページとスポットページで共通 */
+function spotDetails(s) {
   const labels = spotTags(s).map((t) => `<span class="label${t === '無料' ? ' label-free' : ''}">${esc(t)}</span>`);
   if (s.end_date && s.end_date >= today) labels.push(`<span class="label label-end">${num(md(s.end_date))}まで</span>`);
   const rows = [
@@ -324,14 +342,7 @@ function spotCard(post, s, i) {
     s.access && ['アクセス', esc(s.access)],
     s.address && ['住所', esc(s.address)],
   ].filter(Boolean);
-  return `<article class="spot" id="spot-${i + 1}">
-  ${s.photo ? photo(post, s, 'spot-photo', { alt: `${s.name}のイメージ写真` }) : ''}
-  <div class="spot-body">
-    <div class="spot-head">
-      <span class="spot-num">${i + 1}</span>
-      <div><h3 class="spot-name">${esc(s.name)}</h3><p class="spot-area">${esc(s.area)} ・ ${esc(s.genre)}</p></div>
-    </div>
-    ${labels.length ? `<div class="labels">${labels.join('')}</div>` : ''}
+  return `${labels.length ? `<div class="labels">${labels.join('')}</div>` : ''}
     <p class="spot-point">${esc(s.point)}</p>
     <dl class="spot-info">
       ${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n      ')}
@@ -341,9 +352,7 @@ function spotCard(post, s, i) {
       <a href="${esc(mapUrl(s))}" ${ext} class="btn-outline">${icon.pin(15)}地図で開く</a>
       ${s.official_url ? `<a href="${esc(s.official_url)}" ${ext} class="btn-outline">公式サイト</a>` : ''}
     </div>
-    <p class="checked">情報確認日：${ymdJa(s.checked_at)}</p>
-  </div>
-</article>`;
+    <p class="checked">情報確認日：${ymdJa(s.checked_at)}</p>`;
 }
 
 function postPage(post) {
@@ -421,6 +430,120 @@ ${rel.length ? `<section class="band band-mint band-full" aria-labelledby="h-rel
   return layout({
     title: post.title, description, pathName: postPath(post), body, ogType: 'article',
     ogImage: hero ? photoPath(post, hero) : '',
+  });
+}
+
+// ---------- スポット個別ページ・スポット一覧 ----------
+const spots = aggregateSpots(posts);
+const spotPhoto = (sp, cls, opts) => (sp.photo ? photo(sp.photo.post, { photo: sp.photo.file }, cls, opts) : `<div class="${cls} ph" aria-hidden="true"></div>`);
+
+function spotPage(sp) {
+  const s = sp.info;
+  const ward = wardOf(s.area);
+  const nearby = spots.filter((o) => o.id !== sp.id && wardOf(o.info.area) === ward).slice(0, 8);
+  const videos = [...new Map(sp.appearances.map((a) => [a.post.id, a.post])).values()];
+  const description = `${s.name}（${s.area}）の料金目安・営業時間・定休日・地図。${s.point}。${CONFIG.site_name}で紹介した福岡のおでかけスポットです。`;
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(SPOTS_PATH)}">スポット一覧</a><span aria-hidden="true">›</span><span>${esc(s.name)}</span>`,
+    ic: icon.spot(14), label: 'Spot', title: esc(s.name),
+  })}
+<p class="spot-page-area">${esc(s.area)} ・ ${esc(s.genre)}</p>
+<section class="sec spot-page">
+  <article class="spot spot-single">
+    ${sp.photo ? spotPhoto(sp, 'spot-photo', { eager: true, alt: `${s.name}のイメージ写真` }) : ''}
+    <div class="spot-body">
+      ${spotDetails(s)}
+    </div>
+  </article>
+</section>
+
+<section class="band band-mint band-full" aria-labelledby="h-in-features">
+  ${bandHead({ ic: icon.book(14), label: 'Features', title: 'このスポットが登場する特集', id: 'h-in-features', desc: `${sp.appearances.length}件の特集で紹介しています` })}
+  <ul class="appear-list">
+    ${sp.appearances.map((a) => `<li><a href="${url(postPath(a.post))}#spot-${a.index + 1}" class="rank-item">
+      ${photo(a.post, coverOf(a.post), 'rank-photo appear-photo')}
+      <span class="rank-body"><span class="rank-title">${esc(a.post.title)}</span><span class="rank-meta">${a.index + 1}番目で紹介 ・ ${num(dotDate(a.post.publish_at))}</span></span>
+    </a></li>`).join('\n    ')}
+  </ul>
+</section>
+
+<section class="band band-navy" aria-labelledby="h-spot-videos">
+  ${bandHead({ ic: icon.film(14), label: 'Videos', title: '動画で見る', id: 'h-spot-videos', desc: 'このスポットを紹介した動画' })}
+  <div class="hscroll">
+    ${videos.map((p) => `<a href="${url(videoPath(p))}" class="video-card" aria-label="${esc(p.title)}の動画を見る">
+      <div class="video-photo-wrap">${photo(p, coverOf(p), 'video-photo')}<span class="play">${icon.play(14)}</span></div>
+      <p class="video-title">${esc(p.title)}</p>
+    </a>`).join('\n    ')}
+  </div>
+</section>
+
+${nearby.length ? `<section class="band band-blue" aria-labelledby="h-nearby">
+  ${bandHead({ ic: icon.pin(14), label: 'Nearby', title: `${esc(ward)}のほかのスポット`, id: 'h-nearby' })}
+  <div class="hscroll">
+    ${nearby.map((o) => spotTile(o)).join('\n    ')}
+  </div>
+</section>` : ''}
+
+<section class="sec notes">
+  <p class="notes-label">${icon.info(13)}ご利用にあたって</p>
+  ${sp.photo ? `<p>${esc(CONFIG.photo_notice)}。実際の様子とは異なる場合があります。</p>` : ''}
+  <p>掲載情報は情報確認日時点のものです（複数の特集で紹介したスポットは、確認日がいちばん新しい情報を表示しています）。料金・営業時間・定休日は変更されることがあるため、お出かけ前に公式サイト等で最新情報をご確認ください。</p>
+</section>`;
+  return layout({
+    title: `${s.name} 福岡`, description, pathName: spotPath(sp.id), body,
+    ogImage: sp.photo ? photoPath(sp.photo.post, { photo: sp.photo.file }) : '',
+  });
+}
+
+/** スポットの小さなカード（一覧・近くのスポットで共通） */
+function spotTile(sp) {
+  const s = sp.info;
+  return `<a href="${url(spotPath(sp.id))}" class="spot-tile">
+      ${spotPhoto(sp, 'spot-tile-photo', { alt: '' })}
+      <span class="spot-tile-name">${esc(s.name)}</span>
+      <span class="spot-tile-meta">${esc(wardOf(s.area))} ・ ${esc(s.genre)}</span>
+      <span class="spot-tile-price">${esc(s.price)}</span>
+    </a>`;
+}
+
+function spotsPage() {
+  const wards = [...new Set(spots.map((sp) => wardOf(sp.info.area)))].sort((a, b) => a.localeCompare(b, 'ja'));
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>スポット一覧</span>`,
+    ic: icon.spot(14), label: 'Spots', title: 'スポット一覧',
+    aside: `<span class="count"><span class="num count-num" id="spot-count">${spots.length}</span>件</span>`,
+  })}
+<section class="filters" aria-label="スポットを探す">
+  <form class="search search-line" role="search" onsubmit="return false">
+    <label for="spot-q" class="visually-hidden">スポット名・エリア・ジャンルで探す</label>
+    ${icon.search(18)}
+    <input id="spot-q" type="search" placeholder="スポット名・エリア・ジャンルで探す" autocomplete="off">
+  </form>
+  <div class="filter-row">
+    <label class="select-wrap"><span class="visually-hidden">エリア</span>
+      <select id="spot-area">
+        <option value="">エリア：すべて</option>
+        ${wards.map((w) => `<option value="${esc(w)}">${esc(w)}</option>`).join('\n        ')}
+      </select>${icon.chevron(14)}
+    </label>
+  </div>
+  <div class="tabs" role="group" aria-label="条件">
+    ${['無料', '屋内', '屋外', '雨の日OK', '夜遅くまでOK', '駅から近い'].map((t) => `<button type="button" class="tab" data-tag="${t}" aria-pressed="false">${t}</button>`).join('\n    ')}
+  </div>
+</section>
+<section class="cards-sec">
+  <ul class="spot-grid" id="spot-cards">
+    ${spots.map((sp) => {
+      const s = sp.info;
+      const text = [s.name, s.area, s.genre, s.point, ...sp.appearances.map((a) => a.post.title)].join(' ').toLowerCase();
+      return `<li data-ward="${esc(wardOf(s.area))}" data-tags="${esc(spotTags(s).join('|'))}" data-text="${esc(text)}">${spotTile(sp)}</li>`;
+    }).join('\n    ')}
+  </ul>
+  <p class="empty" id="spot-none" hidden>条件に合うスポットがありません。</p>
+</section>`;
+  return layout({
+    title: 'スポット一覧 福岡', description: `福岡のデート・おでかけスポット${spots.length}件の一覧。エリアや条件、キーワードで探せます。`,
+    pathName: SPOTS_PATH, body, current: 'spots', hasPhotos: spots.some((sp) => sp.photo),
   });
 }
 
@@ -506,6 +629,8 @@ if (fs.existsSync(path.join(ROOT, 'assets'))) fs.cpSync(path.join(ROOT, 'assets'
 write('assets/logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#167da7" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="45"/><path d="M11.5 28 L19.5 72 L27.5 36 L35.5 72 L44 28 V72 M44 56 L63 28 M50.5 46.5 L63 72 M63 28 V72 M63 28 H68 A21 22 0 0 1 68 72 H63"/></svg>\n`);
 write('index.html', topPage());
 write('features/index.html', listPage());
+write('spots/index.html', spotsPage());
+for (const sp of spots) write(`s/${sp.id}/index.html`, spotPage(sp));
 write('about/index.html', aboutPage());
 write('404.html', notFoundPage());
 for (const p of posts) {
@@ -520,7 +645,7 @@ for (const p of posts) {
 }
 write('.nojekyll', '');
 if (SITE_URL && !preview) {
-  const urls = ['/', LIST_PATH, '/about/', ...posts.flatMap((p) => (videoIdOf(p) ? [postPath(p), videoPath(p)] : [postPath(p)]))];
+  const urls = ['/', LIST_PATH, SPOTS_PATH, '/about/', ...posts.flatMap((p) => (videoIdOf(p) ? [postPath(p), videoPath(p)] : [postPath(p)])), ...spots.map((sp) => spotPath(sp.id))];
   write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -530,4 +655,4 @@ if (SITE_URL && !preview) {
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${abs('/sitemap.xml')}\n`);
 }
 
-console.log(`✓ dist/ に出力しました（特集 ${posts.length}件${preview ? '・プレビュー' : ''}、基準日 ${today}）`);
+console.log(`✓ dist/ に出力しました（特集 ${posts.length}件・スポット ${spots.length}件${preview ? '・プレビュー' : ''}、基準日 ${today}）`);
