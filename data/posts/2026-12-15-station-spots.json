@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-15-station-spots",
+  "title": "福岡駅近スポット7選",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-15T12:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "hakata-machiya",
+      "name": "博多町家ふるさと館",
+      "area": "祇園駅 徒歩5分",
+      "genre": "ミュージアム",
+      "price": "一般200円、小・中学生無料",
+      "hours": "10:00〜18:00（7〜9月9:30〜17:30）",
+      "closed": "第4月曜等",
+      "point": "博多の暮らしと伝統工芸の実演・体験",
+      "photo": "01.jpg",
+      "official_url": "https://www.hakatamachiya.com/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK",
+        "駅から近い"
+      ]
+    },
+    {
+      "spot_id": "fukuoka-prefectural-art-museum",
+      "name": "福岡県立美術館",
+      "area": "天神駅 徒歩10分",
+      "genre": "美術館",
+      "price": "コレクション展 一般210円",
+      "hours": "10:00〜18:00（入場17:30まで）",
+      "closed": "月曜・年末年始",
+      "point": "210円から気軽に美術鑑賞",
+      "photo": "02.jpg",
+      "official_url": "https://fukuoka-kenbi.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK",
+        "駅から近い"
+      ]
+    },
+    {
+      "spot_id": "fukuoka-city-library",
+      "name": "福岡市総合図書館",
+      "area": "西新駅 徒歩15分",
+      "genre": "図書館",
+      "price": "閲覧・貸出無料",
+      "hours": "平日・土10:00〜20:00／日祝10:00〜19:00",
+      "closed": "月曜・月末日・年末年始",
+      "point": "磯崎新設計の曲面屋根とレンガの建物",
+      "photo": "03.jpg",
+      "official_url": "https://toshokan.city.fukuoka.lg.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK",
+        "駅から近い"
+      ]
+    },
+    {
+      "spot_id": "kokura-castle",
+      "name": "小倉城",
+      "area": "小倉駅 徒歩約15分",
+      "genre": "城",
+      "price": "天守 一般500円",
+      "hours": "公式サイトで確認（季節で変動）",
+      "closed": "年中無休",
+      "point": "堀越しに見上げる白い天守と石垣",
+      "photo": "04.jpg",
+      "official_url": "https://kokura-castle.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ]
+    },
+    {
+      "spot_id": "ishibashi-bunka-center",
+      "name": "石橋文化センター",
+      "area": "西鉄久留米駅",
+      "genre": "文化施設",
+      "price": "庭園入園無料（美術館等は別料金）",
+      "hours": "9:00〜17:00（季節で延長あり）",
+      "closed": "月曜・年末年始等",
+      "point": "四季の花が彩る庭園と池",
+      "photo": "05.jpg",
+      "official_url": "https://www.ishibashi-bunka.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ]
+    },
+    {
+      "spot_id": "kanzeonji",
+      "name": "観世音寺",
+      "area": "西鉄五条駅",
+      "genre": "寺院",
+      "price": "境内無料（宝蔵は有料・公式サイトで確認）",
+      "hours": "参拝自由（宝蔵は公式サイトで確認）",
+      "closed": "なし",
+      "point": "国宝の梵鐘と重要文化財の仏像群",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ]
+    },
+    {
+      "spot_id": "fukuoka-gokoku-shrine",
+      "name": "福岡縣護国神社",
+      "area": "六本松駅・大濠公園駅",
+      "genre": "神社",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "木造の大鳥居から続く緑の参道",
+      "photo": "07.jpg",
+      "official_url": "https://www.fukuoka-gokoku.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ]
+    }
+  ]
+}
