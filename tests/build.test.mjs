@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { ROOT } from '../scripts/lib.mjs';
 
@@ -73,4 +74,28 @@ test('お手本データでサイトを生成できる', () => {
     assert.doesNotMatch(html, /undefined|\[object Object\]|NaN/);
   }
   fs.rmSync(dist, { recursive: true, force: true });
+});
+
+test('TikTok URL 未登録の特集も動画ページ（準備中・表紙つき）を作り、表紙はそこへリンクする', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'posts-'));
+  const sample = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/examples/2026-12-20-sample-date.json'), 'utf8'));
+  sample.sns.tiktok_url = null;
+  fs.writeFileSync(path.join(tmp, `${sample.id}.json`), JSON.stringify(sample));
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], {
+    env: { ...process.env, DATA_DIR: tmp, PHOTO_DIR: path.join(ROOT, 'docs/examples/photos'), BUILD_NOW: '2026-12-21T12:00:00+09:00', BASE_PATH: '', SITE_URL: 'https://example.github.io' },
+    stdio: 'pipe',
+  });
+  const top = read('index.html');
+  assert.match(top, /href="\/p\/sample-date\/video\/" class="video-card"/);   // アカウントではなく動画ページへ
+  assert.doesNotMatch(top, /class="video-card"[^>]*tiktok\.com/);
+  const video = read('p/sample-date/video/index.html');
+  assert.match(video, /動画は準備中です/);
+  assert.match(video, /cover\.jpg/);
+  assert.match(video, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(video, /<iframe/);
+  assert.doesNotMatch(read('sitemap.xml'), /sample-date\/video\//);           // 準備中ページはサイトマップに載せない
+  assert.match(read('features/index.html'), /<div class="card-photo"><img src="\/photos\/2026-12-20-sample-date\/cover\.jpg"/); // 一覧は動画の表紙
+  assert.match(read('p/sample-date/index.html'), /href="\/p\/sample-date\/video\/" class="btn-primary"/);
+  fs.rmSync(dist, { recursive: true, force: true });
+  fs.rmSync(tmp, { recursive: true, force: true });
 });
