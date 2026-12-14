@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-winter-view",
+  "title": "福岡の冬絶景スポット7選",
+  "theme": "seasonal",
+  "status": "published",
+  "publish_at": "2026-12-15T07:20:00+09:00",
+  "sns": {"tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719302085509975304", "instagram_url": null},
+  "lead": "冬ならではの澄んだ空気と景色が楽しめる福岡の絶景スポットをまとめました。防寒して出かけましょう。",
+  "spots": [
+    {"spot_id": "hikosan", "name": "英彦山", "area": "田川郡添田町", "genre": "山・絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "冬は霧氷が見られることもある福岡屈指の霊峰。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "homanzan", "name": "宝満山", "area": "太宰府市", "genre": "山・絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "山頂から福岡平野と博多湾を一望できる。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "aburayama", "name": "油山", "area": "早良区・城南区", "genre": "山・絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "市街地に近く、冬の澄んだ眺望が楽しめる。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "sarakurayama", "name": "皿倉山", "area": "北九州市八幡東区", "genre": "山・絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "冬の夜景と昼の絶景、どちらも楽しめる展望の山。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "hiraodai", "name": "平尾台", "area": "北九州市小倉南区", "genre": "自然・絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "石灰岩が広がるカルスト台地の冬景色。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "shikanoshima", "name": "志賀島", "area": "東区", "genre": "海・絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "冬の博多湾と玄界灘を眺めるドライブに最適。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "sakurai-futamigaura", "name": "桜井二見ヶ浦", "area": "糸島市", "genre": "海・絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "冬の海に立つ白い鳥居と夫婦岩の絶景。", "tags": ["屋外", "無料"], "checked_at": "2026-12-15"}
+  ],
+  "question": "冬絶景は山派？海派？",
+  "question_options": ["山", "海"]
+}
