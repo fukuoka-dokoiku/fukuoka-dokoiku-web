@@ -20,12 +20,12 @@
       "closed": "JR博多シティ休業日に準じる",
       "point": "駅屋上から博多湾まで一望",
       "photo": "01.jpg",
-      "official_url": null,
+      "official_url": "https://www.jrhakatacity.com/",
       "checked_at": "2026-12-14"
     },
     {
       "spot_id": "acros-fukuoka",
-      "name": "アクロス福岡ステップガーデン",
+      "name": "アクロス福岡",
       "area": "天神",
       "genre": "展望",
       "price": "入場無料",
@@ -33,7 +33,7 @@
       "closed": "12/31〜1/2・雨天時",
       "point": "都会の山を登る屋上庭園",
       "photo": "02.jpg",
-      "official_url": null,
+      "official_url": "http://www.acros.or.jp/",
       "checked_at": "2026-12-14"
     },
     {
@@ -46,7 +46,7 @@
       "closed": "なし",
       "point": "池の浮見堂と水辺の散歩道",
       "photo": "03.jpg",
-      "official_url": null,
+      "official_url": "https://www.ohorikouen.jp/",
       "checked_at": "2026-12-14"
     },
     {
@@ -59,7 +59,7 @@
       "closed": "なし",
       "point": "天守台から市街とドームを一望",
       "photo": "04.jpg",
-      "official_url": null,
+      "official_url": "https://fukuokajyo.com/",
       "checked_at": "2026-12-14"
     },
     {
@@ -72,7 +72,7 @@
       "closed": "なし",
       "point": "福岡タワーを眺める海辺散歩",
       "photo": "05.jpg",
-      "official_url": null,
+      "official_url": "https://www.marizon-kankyo.jp/park/",
       "checked_at": "2026-12-14"
     },
     {
@@ -85,7 +85,7 @@
       "closed": "なし",
       "point": "博多湾360度のパノラマ",
       "photo": "06.jpg",
-      "official_url": null,
+      "official_url": "https://www.city.fukuoka.lg.jp/kowan/miryoku/fu-kei/shiomipark.html",
       "checked_at": "2026-12-14"
     },
     {
@@ -98,7 +98,7 @@
       "closed": "なし",
       "point": "まっすぐ伸びる参道と大注連縄",
       "photo": "07.jpg",
-      "official_url": null,
+      "official_url": "http://www.miyajidake.or.jp/",
       "checked_at": "2026-12-14"
     }
   ],
