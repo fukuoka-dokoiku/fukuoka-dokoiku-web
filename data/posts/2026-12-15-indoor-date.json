@@ -1,0 +1,133 @@
+{
+  "id": "2026-12-15-indoor-date",
+  "title": "福岡室内デート7選",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-15T09:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "boss-ezo-fukuoka",
+      "name": "BOSS E・ZO FUKUOKA",
+      "area": "中央区・地行浜",
+      "genre": "複合施設",
+      "price": "入館無料（各コンテンツ有料）",
+      "hours": "施設により異なる",
+      "closed": "不定休",
+      "point": "体験型コンテンツが集まるエンタメビル",
+      "photo": "01.jpg",
+      "official_url": "https://e-zofukuoka.com/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ]
+    },
+    {
+      "spot_id": "kyushu-national-museum",
+      "name": "九州国立博物館",
+      "area": "太宰府",
+      "genre": "博物館",
+      "price": "文化交流展 一般700円",
+      "hours": "9:30〜17:00（入館16:30まで）",
+      "closed": "月曜・年末",
+      "point": "広いエントランスと文化交流展",
+      "photo": "02.jpg",
+      "official_url": "https://www.kyuhaku.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ]
+    },
+    {
+      "spot_id": "fukuoka-art-museum",
+      "name": "福岡市美術館",
+      "area": "中央区・大濠公園",
+      "genre": "美術館",
+      "price": "コレクション展 一般200円",
+      "hours": "9:30〜17:30（入館17:00まで）",
+      "closed": "月曜・年末年始",
+      "point": "大濠公園の水辺にある美術館",
+      "photo": "03.jpg",
+      "official_url": "https://www.fukuoka-art-museum.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ]
+    },
+    {
+      "spot_id": "kitakyushu-museum-natural-history",
+      "name": "いのちのたび博物館",
+      "area": "北九州・八幡東",
+      "genre": "博物館",
+      "price": "常設展 大人600円",
+      "hours": "9:00〜17:00（入館16:30まで）",
+      "closed": "年末年始等（公式サイトで確認）",
+      "point": "恐竜骨格が並ぶ広い展示ホール",
+      "photo": "04.jpg",
+      "official_url": "https://www.kmnh.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ]
+    },
+    {
+      "spot_id": "kitakyushu-manga-museum",
+      "name": "北九州市漫画ミュージアム",
+      "area": "北九州・小倉",
+      "genre": "ミュージアム",
+      "price": "常設展 一般480円",
+      "hours": "11:00〜19:00（入館18:30まで）",
+      "closed": "火曜・年末年始等",
+      "point": "漫画本棚に囲まれた閲覧スペース",
+      "photo": "05.jpg",
+      "official_url": "https://www.ktqmm.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ]
+    },
+    {
+      "spot_id": "fukuoka-kihinkan",
+      "name": "旧福岡県公会堂貴賓館",
+      "area": "天神・西中洲",
+      "genre": "歴史的建造物",
+      "price": "大人200円",
+      "hours": "9:00〜18:00（最終入館17:50）",
+      "closed": "月曜・年末年始",
+      "point": "明治期のフレンチルネサンス様式の洋館",
+      "photo": "06.jpg",
+      "official_url": "https://fukuokaken-kihinkan.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ]
+    },
+    {
+      "spot_id": "munakata-yurix-planetarium",
+      "name": "宗像ユリックスプラネタリウム",
+      "area": "宗像市・久原",
+      "genre": "プラネタリウム",
+      "price": "大人440円（プログラムにより異なる）",
+      "hours": "投影 平日15:00〜／土日祝13:00・15:00〜",
+      "closed": "月曜等（公式サイトで確認）",
+      "point": "ドームいっぱいの星空投影",
+      "photo": "07.jpg",
+      "official_url": "https://yurix.munakata.com/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ]
+    }
+  ]
+}

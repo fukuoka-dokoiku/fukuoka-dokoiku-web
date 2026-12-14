@@ -1,0 +1,126 @@
+{
+  "id": "2026-12-15-photo-spots",
+  "title": "福岡フォトスポット7選",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-15T11:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "spots": [
+    {
+      "spot_id": "jihangun",
+      "name": "ジハングン",
+      "area": "糸島半島・西浦",
+      "genre": "フォトスポット",
+      "price": "入場無料（駐車場有料・公式サイトで確認）",
+      "hours": "24時間（カフェは別途）",
+      "closed": "なし",
+      "point": "駐車場全体がアートのフォトスポット",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "tateishi-yama",
+      "name": "立石山",
+      "area": "糸島・芥屋",
+      "genre": "展望",
+      "price": "無料（駐車場は公式サイトで確認）",
+      "hours": "屋外・登山散策可",
+      "closed": "なし",
+      "point": "山頂から玄界灘と芥屋海岸を一望",
+      "photo": "02.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "akizuki-castle-ruins",
+      "name": "秋月城跡",
+      "area": "朝倉・秋月",
+      "genre": "城跡",
+      "price": "見学無料（駐車場 普通車400円）",
+      "hours": "常時散策可",
+      "closed": "なし",
+      "point": "黒門と杉の馬場が残る城下町",
+      "photo": "03.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "asakura-sanren-suisha",
+      "name": "朝倉三連水車",
+      "area": "朝倉・菱野",
+      "genre": "観光地",
+      "price": "無料",
+      "hours": "自由に見学可（稼働は6月中旬〜10月中旬）",
+      "closed": "稼働期間中はなし",
+      "point": "田園に三基並んで回る日本最古級の水車群",
+      "photo": "04.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "ukiha-shirakabe-dori",
+      "name": "浮羽白壁通り",
+      "area": "うきは・吉井町",
+      "genre": "町並み",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認（施設ごとに異なる）",
+      "closed": "公式サイトで確認",
+      "point": "白壁商家が連なる宿場町の町並み",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "ito-denemon-tei",
+      "name": "旧伊藤伝右衛門邸",
+      "area": "飯塚・幸袋",
+      "genre": "歴史的建造物",
+      "price": "大人310円／小・中学生100円",
+      "hours": "9:30〜17:00（入館16:30まで）",
+      "closed": "水曜・年末年始等",
+      "point": "炭鉱王の邸宅と国の名勝庭園",
+      "photo": "06.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "satsuki-matsubara-coast",
+      "name": "さつき松原海岸",
+      "area": "宗像市・江口",
+      "genre": "海",
+      "price": "無料（散策スポット）",
+      "hours": "散策自由（明るい時間帯がおすすめ）",
+      "closed": "なし（屋外・公式サイトで確認）",
+      "point": "白砂青松と玄界灘の景観",
+      "photo": "07.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    }
+  ]
+}
