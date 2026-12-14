@@ -2,10 +2,10 @@
   "id": "2026-12-15-station-spots",
   "title": "福岡駅近スポット7選",
   "theme": "spot",
-  "status": "approved",
-  "publish_at": "2026-12-15T12:00:00+09:00",
+  "status": "published",
+  "publish_at": "2026-12-15T06:20:00+09:00",
   "sns": {
-    "tiktok_url": null,
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719291232995921170",
     "instagram_url": null
   },
   "cover_photo": "cover.jpg",

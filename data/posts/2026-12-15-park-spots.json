@@ -1,0 +1,128 @@
+{
+  "id": "2026-12-15-park-spots",
+  "title": "福岡公園7選",
+  "theme": "spot",
+  "status": "published",
+  "publish_at": "2026-12-15T06:30:00+09:00",
+  "sns": {
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719291578660580626",
+    "instagram_url": null
+  },
+  "spots": [
+    {
+      "spot_id": "ohori-park",
+      "name": "大濠公園",
+      "area": "中央区・大濠",
+      "genre": "公園",
+      "price": "公園無料／日本庭園 一般250円",
+      "hours": "公園は常時開放／庭園9:00〜17:00頃",
+      "closed": "庭園は月曜休園",
+      "point": "池に映る浮見堂と水辺散歩",
+      "official_url": "https://www.ohorikouen.jp/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "無料",
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "uminonakamichi-park",
+      "name": "海の中道海浜公園",
+      "area": "東区・海の中道",
+      "genre": "公園",
+      "price": "入園 大人450円／中学生以下無料",
+      "hours": "9:30〜17:30（11〜2月は17:00まで）",
+      "closed": "火曜（期間により異なる）・12月31日・1月1日ほか",
+      "point": "花の丘と広い芝生でピクニック",
+      "official_url": "https://uminaka-park.jp/",
+      "checked_at": "2026-12-15",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "fukuoka-castle-maizuru",
+      "name": "福岡城跡・舞鶴公園",
+      "area": "中央区・城内",
+      "genre": "公園",
+      "price": "散策無料",
+      "hours": "終日（散策）",
+      "closed": "なし",
+      "point": "天守台から市街とドームを一望",
+      "official_url": "https://fukuokajyo.com/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "無料",
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "seaside-momochi",
+      "name": "シーサイドももち海浜公園",
+      "area": "早良区・百道浜",
+      "genre": "海浜公園",
+      "price": "公園・砂浜の利用無料",
+      "hours": "終日散策（駐車場7:00〜23:00）",
+      "closed": "なし",
+      "point": "福岡タワーを眺める砂浜散歩",
+      "official_url": "https://www.marizon-kankyo.jp/park/",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "無料",
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "nokonoshima-island-park",
+      "name": "のこのしまアイランドパーク",
+      "area": "西区・能古島",
+      "genre": "公園",
+      "price": "入園 大人1,500円",
+      "hours": "9:00〜17:30（日祝18:30・冬季17:30）",
+      "closed": "年中無休",
+      "point": "花畑の先に広がる博多湾",
+      "official_url": "http://nokonoshima.com",
+      "checked_at": "2026-12-14",
+      "tags": [
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "kayocho-park",
+      "name": "駕与丁公園",
+      "area": "粕屋町・駕与丁",
+      "genre": "公園",
+      "price": "入園無料",
+      "hours": "終日散策（駐車場6:00〜22:00）",
+      "closed": "なし",
+      "point": "駕与丁池とバラ園・桜の遊歩道",
+      "official_url": "https://www.town.kasuya.fukuoka.jp/s028/010/020/20191116203840.html",
+      "checked_at": "2026-12-15",
+      "tags": [
+        "無料",
+        "屋外"
+      ]
+    },
+    {
+      "spot_id": "kasuga-park",
+      "name": "春日公園",
+      "area": "春日市・原町",
+      "genre": "県営公園",
+      "price": "公園利用無料／スポーツ施設は有料",
+      "hours": "施設利用9:00〜21:00",
+      "closed": "有料施設は年末年始休館",
+      "point": "芝生広場と大噴水、スポーツ施設も充実",
+      "official_url": "https://kasugapark.com/",
+      "checked_at": "2026-12-15",
+      "tags": [
+        "無料",
+        "屋外"
+      ]
+    }
+  ],
+  "question": "街なか公園派？広々ピクニック派？",
+  "question_options": [
+    "街なか公園派",
+    "広々ピクニック派"
+  ]
+}
