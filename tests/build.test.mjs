@@ -115,3 +115,23 @@ test('TikTok URL 未登録の特集も動画ページ（準備中・表紙つき
   fs.rmSync(dist, { recursive: true, force: true });
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test('アクセス解析：コード設定時だけ GoatCounter を全ページに入れ、プレビュー・未設定では入れない', () => {
+  const run = (extraEnv, args = []) => execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs'), ...args], {
+    env: { ...process.env, DATA_DIR: path.join(ROOT, 'docs/examples'), PHOTO_DIR: path.join(ROOT, 'docs/examples/photos'), BUILD_NOW: '2026-12-21T12:00:00+09:00', BASE_PATH: '', SITE_URL: '', ...extraEnv },
+    stdio: 'pipe',
+  });
+  const tag = '<script data-goatcounter="https://wkd-test.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+  run({ GOATCOUNTER_CODE: 'wkd-test' });
+  for (const f of ['index.html', 'features/index.html', 'spots/index.html', 'p/sample-date/index.html', 's/sample-cafe-b/index.html', 'about/index.html']) {
+    assert.ok(read(f).includes(tag), f);
+  }
+  assert.match(read('about/index.html'), /アクセス解析について[\s\S]*Cookieは使用せず/);
+  run({ GOATCOUNTER_CODE: 'wkd-test' }, ['--preview']);
+  assert.ok(!read('index.html').includes('goatcounter'));
+  run({ GOATCOUNTER_CODE: '' });
+  assert.ok(!read('index.html').includes('goatcounter'));
+  assert.ok(!read('about/index.html').includes('アクセス解析について'));
+  assert.throws(() => run({ GOATCOUNTER_CODE: 'https://wkd.goatcounter.com' }));   // URL を書いたらビルドを止める
+  fs.rmSync(dist, { recursive: true, force: true });
+});

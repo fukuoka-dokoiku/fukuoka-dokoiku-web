@@ -18,6 +18,15 @@ const today = jstYmd(now);
 const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/+$/, '');
 const OUT = path.join(ROOT, 'dist');
+// アクセス解析（GoatCounter・Cookie不使用）。site.config.json の goatcounter_code が空なら読み込まない。プレビューでは読み込まない
+const GC = (process.env.GOATCOUNTER_CODE ?? CONFIG.goatcounter_code ?? '').trim(); // テスト用に環境変数でも指定可
+if (GC && !/^[a-z0-9][a-z0-9-]{1,48}$/.test(GC)) {
+  console.error(`✗ site.config.json の goatcounter_code "${GC}" が正しくありません（英小文字・数字・ハイフンのみ。URLではなくコードだけを書く）`);
+  process.exit(1);
+}
+const analyticsTag = GC && !preview
+  ? `<script data-goatcounter="https://${GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
+  : '';
 
 const entries = loadPosts();
 const { errors } = validateAll(entries, { now });
@@ -151,6 +160,7 @@ ${header(current)}
 ${body}
 </main>
 ${footer(hasPhotos)}
+${analyticsTag}
 </body>
 </html>
 `;
@@ -601,7 +611,9 @@ function aboutPage() {
   <p>掲載情報は各スポットに記載の「情報確認日」時点のものです。料金・営業時間・定休日は変更されることがあります。お出かけ前に公式サイト等で最新の情報をご確認ください。</p>
   <h2 class="sec-title sec-title-s">写真について</h2>
   <p>動画およびこのサイトに掲載している写真はイメージです（AI生成画像を含みます）。実際の様子とは異なる場合がありますので、各スポットの公式情報もあわせてご確認ください。</p>
-  <h2 class="sec-title sec-title-s">動画の再生について</h2>
+${GC ? `  <h2 class="sec-title sec-title-s">アクセス解析について</h2>
+  <p>サイトの改善のため、アクセス解析ツール「<a href="https://www.goatcounter.com/" ${ext}>GoatCounter</a>」で閲覧されたページ数や参照元（どのサイトから来たか）を集計しています。Cookieは使用せず、個人を特定する情報は収集しません。</p>
+` : ''}  <h2 class="sec-title sec-title-s">動画の再生について</h2>
   <p>動画ページでは、TikTokが提供する埋め込みプレーヤーで動画を再生しています。プレーヤーの利用には<a href="https://www.tiktok.com/legal/page/global/privacy-policy/ja" ${ext}>TikTokのプライバシーポリシー</a>が適用されます。</p>
   <h2 class="sec-title sec-title-s">掲載内容の修正・掲載のご相談</h2>
   <p>情報の誤りのご指摘や掲載に関するご相談は、TikTokまたはInstagramのDMからご連絡ください。</p>

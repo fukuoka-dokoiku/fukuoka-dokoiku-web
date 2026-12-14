@@ -10,6 +10,7 @@ TikTok / Instagram「福岡どこいく？」（@fukuoka_dokoiku）の公式ま�
 | ドキュメント | 内容 |
 |---|---|
 | [docs/MUSE_GUIDE.md](docs/MUSE_GUIDE.md) | データ作成ルール（Muse向け：JSONの書き方・PRの作り方・お手本） |
+| [docs/ANALYTICS.md](docs/ANALYTICS.md) | アクセス解析（GoatCounter・無料・Cookieなし）の登録手順と見方。`site.config.json` の `goatcounter_code` にコードを書くと全ページで計測開始 |
 | [data/schema/post.schema.json](data/schema/post.schema.json) | データ形式の定義（チェックはこの定義に従う） |
 
 ## 構成

@@ -12,5 +12,7 @@
   "photo_warn_kb": 300,
   "photo_notice": "※写真はイメージです",
   "popular": [],
-  "_popular_note": "popular: よく見られている特集の id を順に並べる（空ならトップに「新着の特集」を表示）"
+  "_popular_note": "popular: よく見られている特集の id を順に並べる（空ならトップに「新着の特集」を表示）",
+  "goatcounter_code": "",
+  "_goatcounter_note": "goatcounter_code: GoatCounter に登録したコード（例: wkd-fukuoka → https://wkd-fukuoka.goatcounter.com）。空ならアクセス解析を読み込まない"
 }
