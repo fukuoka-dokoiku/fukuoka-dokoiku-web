@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-16-waterfall",
+  "title": "福岡 滝・渓谷7選",
+  "lead": "マイナスイオンたっぷりの福岡の滝と渓谷を集めました。既出スポットと被らない7件です。",
+  "theme": "date",
+  "status": "published",
+  "publish_at": "2026-12-16T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719712046714998022",
+    "instagram_url": "https://www.instagram.com/reel/Dg_dZZRTSpk/"
+  },
+  "cover_photo": "cover.jpg",
+  "question": "有名どころ派？穴場の滝派？",
+  "question_options": [
+    "有名どころ派",
+    "穴場派"
+  ],
+  "spots": [
+    {
+      "spot_id": "chouon-no-taki",
+      "name": "調音の滝",
+      "area": "うきは市・浮羽町妹川",
+      "genre": "滝・渓谷",
+      "price": "無料",
+      "hours": "見学自由（日中推奨）",
+      "closed": "なし",
+      "point": "約27m、音を奏でるような滝音",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12720",
+      "access": "うきは市浮羽町妹川3184、駐車場あり",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "01.jpg",
+      "checked_at": "2026-12-16",
+      "note": "魚返りの滝・斧渕の滝は歩道老朽化で立入禁止（クロスロードふくおか）"
+    },
+    {
+      "spot_id": "senjuin-no-taki",
+      "name": "千寿院の滝",
+      "area": "糸島市・二丈満吉",
+      "genre": "滝・渓谷",
+      "price": "無料",
+      "hours": "見学自由（日中推奨）",
+      "closed": "なし",
+      "point": "平家落人伝説が残る穴場の滝",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/11704",
+      "access": "JR一貴山駅から車で約20分、駐車場から徒歩約8分",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "02.jpg",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "spot_id": "sugao-no-taki",
+      "name": "菅生の滝",
+      "area": "小倉南区・道原",
+      "genre": "滝・渓谷",
+      "price": "無料",
+      "hours": "見学自由（日中推奨）",
+      "closed": "なし",
+      "point": "北九州市内で落差最大、上段約30m",
+      "official_url": "https://www.city.kitakyushu.lg.jp/kokuraminami/file_0072.html",
+      "access": "おでかけ交通「道原」下車徒歩約50分、車が便利",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "03.jpg",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "spot_id": "karan-no-taki",
+      "name": "花乱の滝",
+      "area": "早良区・石釜",
+      "genre": "滝・渓谷",
+      "price": "無料",
+      "hours": "見学自由（日中推奨）",
+      "closed": "なし",
+      "point": "花びらが舞うような水しぶき",
+      "official_url": "https://yokanavi.com/spots/27062",
+      "access": "曲渕線乗合タクシー「水源池前」から徒歩約15分",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "04.jpg",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "spot_id": "ryuoukyo",
+      "name": "竜王峡",
+      "area": "直方市・上頓野",
+      "genre": "滝・渓谷",
+      "price": "無料（夏のキャンプ村は有料）",
+      "hours": "見学自由（日中推奨）",
+      "closed": "なし（キャンプ村は夏季のみ）",
+      "point": "3段に流れる竜王の滝と峡谷",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12961",
+      "access": "直方駅から車で約15分、コミュニティバス「竜王峡」徒歩約7〜10分",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "05.jpg",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "spot_id": "shiraito-no-taki-fukuchi",
+      "name": "白糸の滝（福智町）",
+      "area": "福智町・上野峡",
+      "genre": "滝・渓谷",
+      "price": "無料",
+      "hours": "見学自由（日中推奨）",
+      "closed": "なし",
+      "point": "上野峡に落ちる落差約25m",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/11505",
+      "access": "平成筑豊鉄道赤池駅から車で約10分、駐車場から徒歩約10分",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "06.jpg",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "spot_id": "goto-no-taki",
+      "name": "五塔ノ滝",
+      "area": "篠栗町・金出",
+      "genre": "滝・渓谷",
+      "price": "無料",
+      "hours": "見学自由（日中推奨）",
+      "closed": "なし",
+      "point": "五重の塔のような五段の流れ",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12477",
+      "access": "鳴淵ダムから車で約5分、筑前山手駅から徒歩約40分",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "07.jpg",
+      "checked_at": "2026-12-16"
+    }
+  ]
+}
