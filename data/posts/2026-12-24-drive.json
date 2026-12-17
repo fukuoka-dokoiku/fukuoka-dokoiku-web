@@ -1,0 +1,146 @@
+{
+  "id": "2026-12-24-drive",
+  "title": "福岡 ドライブスポット7選",
+  "lead": "車があるからこそ行ける、福岡の絶景ドライブスポットを集めました。既出スポットと被らない7件です。",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-24T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "山の絶景派？海の絶景派？",
+  "question_options": [
+    "山の絶景派",
+    "海の絶景派"
+  ],
+  "spots": [
+    {
+      "spot_id": "komenoyama-observatory",
+      "name": "米ノ山展望台",
+      "area": "篠栗町・若杉山",
+      "genre": "展望台",
+      "price": "無料",
+      "hours": "24時間（荒天・凍結時は通行止めあり）",
+      "closed": "なし",
+      "point": "車内から博多湾まで一望できる夜景",
+      "photo": "01.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-17",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "close_time": "24:00",
+      "access": "JR篠栗駅から車で約25分"
+    },
+    {
+      "spot_id": "gokayama-cross-base",
+      "name": "五ケ山クロスベース",
+      "area": "那珂川市・五ケ山",
+      "genre": "アウトドア施設",
+      "price": "入場無料（体験・飲食は別料金）",
+      "hours": "10:00〜19:00",
+      "closed": "公式サイトで確認",
+      "point": "ダム湖を望む展望デッキとモンベル",
+      "photo": "02.jpg",
+      "official_url": "https://gkymbase.com/",
+      "checked_at": "2026-12-17",
+      "tags": [
+        "屋外"
+      ],
+      "close_time": "19:00"
+    },
+    {
+      "spot_id": "mekari-park",
+      "name": "和布刈公園",
+      "area": "門司区・門司",
+      "genre": "公園",
+      "price": "無料",
+      "hours": "24時間",
+      "closed": "なし",
+      "point": "関門橋と海峡を望む展望デッキ",
+      "photo": "03.jpg",
+      "official_url": "https://www.city.kitakyushu.lg.jp/contents/924_00898.html",
+      "checked_at": "2026-12-17",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "close_time": "24:00"
+    },
+    {
+      "spot_id": "kawachi-reservoir",
+      "name": "河内貯水池",
+      "area": "八幡東区・大蔵",
+      "genre": "湖・橋",
+      "price": "無料",
+      "hours": "24時間",
+      "closed": "なし",
+      "point": "赤い南河内橋と湖畔ドライブ",
+      "photo": "04.jpg",
+      "official_url": "https://www.city.kitakyushu.lg.jp/contents/924_00707.html",
+      "checked_at": "2026-12-17",
+      "tags": [
+        "屋外"
+      ],
+      "close_time": "24:00",
+      "access": "大谷ランプから車で約15分"
+    },
+    {
+      "spot_id": "mino-skyline",
+      "name": "耳納スカイライン",
+      "area": "久留米市・高良内町ほか",
+      "genre": "ドライブコース",
+      "price": "無料",
+      "hours": "24時間",
+      "closed": "なし",
+      "point": "尾根を走って筑紫平野を一望",
+      "photo": "05.jpg",
+      "official_url": null,
+      "checked_at": "2026-12-17",
+      "tags": [
+        "屋外"
+      ],
+      "close_time": "24:00"
+    },
+    {
+      "spot_id": "cha-no-bunkakan",
+      "name": "茶の文化館",
+      "area": "八女市・星野村",
+      "genre": "文化施設",
+      "price": "入館無料（呈茶・体験は別料金）",
+      "hours": "10:00〜17:00",
+      "closed": "火曜（祝日・5月・夏休みは開館）",
+      "point": "八女伝統本玉露のしずく茶が味わえる",
+      "photo": "06.jpg",
+      "official_url": "https://www.hoshinofurusato.jp/tea/",
+      "checked_at": "2026-12-17",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ],
+      "close_time": "17:00"
+    },
+    {
+      "spot_id": "koishiwara-yaki-densan-kaikan",
+      "name": "小石原焼伝統産業会館",
+      "area": "東峰村・小石原",
+      "genre": "陶芸施設",
+      "price": "入館無料（陶芸体験は別料金）",
+      "hours": "9:30〜17:00",
+      "closed": "火曜（祝日の場合は翌日）",
+      "point": "約50軒の窯元の器と陶芸体験",
+      "photo": "07.jpg",
+      "official_url": "https://densan2266part1.jimdofree.com/",
+      "checked_at": "2026-12-17",
+      "tags": [
+        "屋内",
+        "雨の日OK"
+      ],
+      "close_time": "17:00",
+      "access": "杷木ICから車で約25分"
+    }
+  ]
+}
