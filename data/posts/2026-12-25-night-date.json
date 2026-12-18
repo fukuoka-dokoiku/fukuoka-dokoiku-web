@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-25-night-date",
+  "title": "福岡 夜デートスポット7選",
+  "lead": "夜景・星空・ライトアップなど、夜の福岡を二人で楽しめるスポットを集めました。ほぼ無料で回れる7件です。",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-25T19:00:00+09:00",
+  "sns": { "tiktok_url": null, "instagram_url": null },
+  "cover_photo": "cover.jpg",
+  "question": "夜景派？星空派？",
+  "question_options": ["夜景派", "星空派"],
+  "spots": [
+    { "spot_id": "fukuoka-airport-observation-deck", "name": "福岡空港 展望デッキ", "area": "博多区・福岡空港", "genre": "展望デッキ", "price": "無料", "hours": "7:00〜22:00", "closed": "なし（荒天時は閉鎖あり）", "close_time": "22:00", "access": "地下鉄福岡空港駅直結", "point": "滑走路の灯りと飛行機を間近で眺める", "photo": "01.jpg", "tags": ["屋外", "夜遅くまでOK", "駅から近い"], "official_url": "https://www.fukuoka-airport.jp/plaza_sougei.html", "checked_at": "2026-12-18" },
+    { "spot_id": "minami-park-west-observation-deck", "name": "南公園西展望台", "area": "中央区・南公園", "genre": "展望台", "price": "無料", "hours": "24時間（公園）", "closed": "なし", "close_time": "24:00", "point": "都心の夜景を360度見渡す穴場", "photo": "02.jpg", "tags": ["屋外", "夜遅くまでOK"], "official_url": "https://www.gofukuoka.jp/articles/detail/2bbeebf2-b1c1-4e99-a335-db2c2db4568d", "checked_at": "2026-12-18" },
+    { "spot_id": "hakata-sennenmon", "name": "博多千年門", "area": "博多区・承天寺通り", "genre": "門・旧市街", "price": "無料", "hours": "屋外・自由見学", "closed": "なし", "access": "地下鉄祇園駅から徒歩約5分", "point": "博多織文様の門と石畳の夜散歩", "photo": "03.jpg", "tags": ["屋外", "駅から近い"], "official_url": "https://gofukuoka.jp/plan/detail/1b704108-4a91-4bc7-aba2-2ca25129a548", "checked_at": "2026-12-18" },
+    { "spot_id": "hokuto-no-mizukumi-park", "name": "北斗の水くみ海浜公園", "area": "宗像市・神湊", "genre": "海浜公園・星空", "price": "無料", "hours": "24時間", "closed": "なし", "close_time": "24:00", "point": "幸せの鐘と海辺の星空を二人で", "photo": "04.jpg", "tags": ["屋外", "夜遅くまでOK"], "official_url": "https://www.city.munakata.lg.jp/kanko/kiji0032411/", "checked_at": "2026-12-18" },
+    { "spot_id": "takatoyama-observatory", "name": "高塔山展望台", "area": "若松区・高塔山", "genre": "展望台・夜景", "price": "無料", "hours": "公式サイトで確認（若戸大橋点灯18:00〜22:00）", "closed": "公式サイトで確認", "point": "赤い若戸大橋と工場夜景を一望", "photo": "05.jpg", "tags": ["屋外", "夜遅くまでOK"], "official_url": "https://www.city.kitakyushu.lg.jp/wakamatsu/file_0014.html", "checked_at": "2026-12-18" },
+    { "spot_id": "chikugo-river-lift-bridge", "name": "筑後川昇開橋", "area": "大川市・向島", "genre": "橋・ライトアップ", "price": "無料", "hours": "ライトアップ日没〜22:00（遊歩道は冬17:00まで）", "closed": "月曜（祝日の場合は翌日）・年末年始", "close_time": "22:00", "point": "水面に映る赤い鉄橋が幻想的", "photo": "06.jpg", "tags": ["屋外", "夜遅くまでOK"], "official_url": "https://www.shoukaikyou.com/", "checked_at": "2026-12-18" },
+    { "spot_id": "hoshi-no-bunkakan", "name": "星の文化館", "area": "八女市・星野村", "genre": "プラネタリウム・天文台", "price": "プラネタリウム大人500円〜", "hours": "10:30〜22:00（曜日で異なる）", "closed": "火曜（祝日・春夏休みは開館）", "close_time": "22:00", "point": "22時まで星空とプラネタリウム", "photo": "07.jpg", "tags": ["屋内", "雨の日OK", "夜遅くまでOK"], "official_url": "https://www.hoshinofurusato.jp/constellation/", "checked_at": "2026-12-18" }
+  ]
+}
