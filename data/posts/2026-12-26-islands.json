@@ -1,0 +1,139 @@
+{
+  "id": "2026-12-26-islands",
+  "title": "福岡 島めぐりスポット7選",
+  "lead": "船に乗って行く福岡の島を7つ集めました。猫の島から秘島感のある小呂島まで、帰りの船の時刻を先に決めるのが島旅のコツです。",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-26T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "猫の島派？秘島派？",
+  "question_options": [
+    "猫の島派",
+    "秘島派"
+  ],
+  "spots": [
+    {
+      "spot_id": "ainoshima-shingu",
+      "name": "相島（あいのしま）",
+      "area": "新宮町・相島",
+      "genre": "離島・猫の島",
+      "price": "渡船 大人片道480円",
+      "hours": "新宮漁港から船約17分・1日5〜6便",
+      "closed": "なし（荒天時は欠航あり）",
+      "access": "JR福工大前駅からバス約10分で新宮漁港、渡船約17分",
+      "point": "港で出迎える猫たちに癒される",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://ijuu-teijuu.pref.fukuoka.lg.jp/municipalities/island/05.html",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "spot_id": "shikanoshima",
+      "name": "志賀島",
+      "area": "東区・志賀島",
+      "genre": "離島・金印",
+      "price": "渡船 大人片道680円",
+      "hours": "博多ふ頭から船約30分（車でも行ける）",
+      "closed": "なし（荒天時は欠航あり）",
+      "access": "博多ふ頭から市営渡船約30分、または海の中道経由で車",
+      "point": "金印の島を海沿いにぐるっと一周",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.fukuoka.lg.jp/higashi/miryoku-ibento/courses01.html",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "spot_id": "jinoshima-munakata",
+      "name": "地島（じのしま）",
+      "area": "宗像市・地島",
+      "genre": "離島・漁港",
+      "price": "渡船 大人片道380円〜",
+      "hours": "神湊港から船約15分・1日6便",
+      "closed": "なし（荒天時は欠航あり）",
+      "access": "神湊港から宗像市営渡船で泊港まで約15分",
+      "point": "泊と白浜、二つの港を歩く静かな島時間",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/feature/ritou",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "spot_id": "genkaijima",
+      "name": "玄界島",
+      "area": "西区・玄界島",
+      "genre": "離島・集落",
+      "price": "渡船 大人片道870円",
+      "hours": "博多ふ頭から船約35分・1日7便",
+      "closed": "なし（荒天時は欠航あり）",
+      "access": "博多ふ頭から市営渡船約35分",
+      "point": "博多湾に浮かぶ緑の島と港の集落",
+      "photo": "04.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.fukuoka.lg.jp/kowan/kyakusen/hakata-port/hyo.html",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "spot_id": "himeshima-itoshima",
+      "name": "姫島（糸島）",
+      "area": "糸島市・姫島",
+      "genre": "離島・漁港",
+      "price": "渡船 大人片道470円",
+      "hours": "岐志港から船約16分・1日4便",
+      "closed": "なし（荒天時は欠航あり）",
+      "access": "岐志港から糸島市営渡船約16分",
+      "point": "糸島の沖に浮かぶ小さな漁師の島",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.itoshima.lg.jp/s006/010/020/020/090/tosenjikokuhyou.pdf",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "spot_id": "oroshima",
+      "name": "小呂島",
+      "area": "西区・小呂島",
+      "genre": "離島・秘島",
+      "price": "渡船 大人片道1,790円",
+      "hours": "姪浜から船約65分・1日1〜2便",
+      "closed": "なし（荒天時は欠航あり）",
+      "access": "姪浜旅客待合所から市営渡船約65分",
+      "point": "福岡最西端、泊まり前提の日もある秘島感",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.fukuoka.lg.jp/kowan/kyakusen/hakata-port/hyo.html",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "spot_id": "aijima-kitakyushu",
+      "name": "藍島（あいのしま）",
+      "area": "小倉北区・藍島",
+      "genre": "離島・猫の島",
+      "price": "渡船 大人片道600円",
+      "hours": "小倉から船約35〜40分・1日3便",
+      "closed": "なし（荒天時は欠航あり）",
+      "access": "小倉渡場から市営渡船、馬島経由で約35〜40分",
+      "point": "北九州にもある、もうひとつの猫の島",
+      "photo": "07.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.kitakyushu.lg.jp/contents/924_10236.html",
+      "checked_at": "2026-12-19"
+    }
+  ]
+}
