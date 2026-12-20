@@ -1,0 +1,149 @@
+{
+  "id": "2026-12-27-hatsumode",
+  "title": "福岡 初詣スポット7選",
+  "lead": "天神・博多の街なかから久留米・筑後・門司まで、来年の初詣に行きたい福岡の神社を集めました。",
+  "theme": "seasonal",
+  "status": "approved",
+  "publish_at": "2026-12-27T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "街なか派？絶景派？",
+  "question_options": [
+    "街なか派",
+    "絶景派"
+  ],
+  "spots": [
+    {
+      "spot_id": "kego-shrine",
+      "name": "警固神社",
+      "area": "中央区・天神",
+      "genre": "神社・厄除け",
+      "price": "参拝無料",
+      "hours": "開門6:00〜18:00（授与9:00〜16:30）",
+      "closed": "なし",
+      "close_time": "18:00",
+      "access": "西鉄福岡（天神）駅から徒歩1分",
+      "point": "天神ど真ん中で厄除け・開運",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ],
+      "official_url": "https://kegojinja.or.jp/",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "spot_id": "tooka-ebisu-shrine",
+      "name": "十日恵比須神社",
+      "area": "博多区・東公園",
+      "genre": "神社・商売繁昌",
+      "price": "参拝無料",
+      "hours": "授与所9:00〜17:00",
+      "closed": "なし",
+      "close_time": "17:00",
+      "access": "JR吉塚駅・地下鉄千代県庁口駅から徒歩約5分",
+      "point": "商売繁昌のえびす様とだいこく様",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ],
+      "official_url": "http://www.tooka-ebisu.or.jp/",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "spot_id": "umi-hachimangu",
+      "name": "宇美八幡宮",
+      "area": "宇美町・宇美",
+      "genre": "神社・安産",
+      "price": "参拝無料",
+      "hours": "祈願受付9:00〜17:00",
+      "closed": "なし",
+      "close_time": "17:00",
+      "access": "JR宇美駅から徒歩約5分",
+      "point": "安産・育児の「子安の杜」",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ],
+      "official_url": "http://www.umi-hachimangu.or.jp/",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "spot_id": "suitengu-kurume",
+      "name": "水天宮",
+      "area": "久留米市・瀬下町",
+      "genre": "神社・安産",
+      "price": "参拝無料",
+      "hours": "祈祷受付9:00〜16:00",
+      "closed": "なし",
+      "close_time": "16:00",
+      "access": "JR久留米駅水天宮口から徒歩約10分",
+      "point": "全国の水天宮の総本宮",
+      "photo": "04.jpg",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ],
+      "official_url": "http://suitengu.net/",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "spot_id": "kora-taisha",
+      "name": "高良大社",
+      "area": "久留米市・御井町",
+      "genre": "神社・絶景",
+      "price": "参拝無料",
+      "hours": "参拝6:00〜17:00",
+      "closed": "なし",
+      "close_time": "17:00",
+      "access": "久留米ICから車で約15分、無料駐車場あり",
+      "point": "筑後国一の宮、山上からの眺望",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "http://www.kourataisya.or.jp/",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "spot_id": "koinoki-shrine",
+      "name": "恋木神社（水田天満宮）",
+      "area": "筑後市・水田",
+      "genre": "神社・縁結び",
+      "price": "参拝無料",
+      "hours": "授与9:00〜17:00",
+      "closed": "なし",
+      "close_time": "17:00",
+      "access": "JR羽犬塚駅から車で約5分・徒歩約20分",
+      "point": "ハート尽くしの縁結び神社",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.mizuta-koinoki.jp/koinoki/",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "spot_id": "mekari-shrine",
+      "name": "和布刈神社",
+      "area": "門司区・門司",
+      "genre": "神社・絶景",
+      "price": "参拝無料",
+      "hours": "参拝自由",
+      "closed": "なし",
+      "access": "JR門司港駅から徒歩約25分、バス「和布刈神社前」下車",
+      "point": "関門橋の真下、海峡に面した鳥居",
+      "photo": "07.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.mekarijinja.com/",
+      "checked_at": "2026-12-20"
+    }
+  ]
+}
