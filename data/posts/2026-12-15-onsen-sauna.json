@@ -1,5 +1,6 @@
 {
     "id": "2026-12-15-onsen-sauna",
+    "cover_photo":"../2026-12-21-onsen-sauna/cover.jpg",
     "lead": "\u5bd2\u3044\u65e5\u306b\u884c\u304d\u305f\u3044\u3001\u9732\u5929\u98a8\u5442\u3068\u30b5\u30a6\u30ca\u3067\u3068\u3068\u306e\u3048\u308b\u798f\u5ca1\u306e\u6e29\u6d74\u30b9\u30dd\u30c3\u30c8\u3092\u96c6\u3081\u307e\u3057\u305f\u3002",
     "publish_at": "2026-12-15T07:30:00+09:00",
     "question": "\u9732\u5929\u98a8\u5442\u6d3e\uff1f\u30b5\u30a6\u30ca\u3067\u3068\u3068\u306e\u3046\u6d3e\uff1f",
@@ -42,6 +43,7 @@
             "point": "\u5185\u6e6f9\u7a2e\u30fb\u9732\u59298\u7a2e\u306e\u5927\u7a7a\u9593",
             "price": "\u5165\u6d741,090\u5186\u301c\uff08\u65e5\u4ed8\u533a\u5206\u3067\u5909\u52d5\uff09",
             "spot_id": "teruha-spa-resort",
+            "photo":"../2026-12-21-onsen-sauna/01.jpg",
             "tags": [
                 "\u5c4b\u5185",
                 "\u96e8\u306e\u65e5OK",
@@ -60,6 +62,7 @@
             "point": "\u9ad8\u53f0\u9732\u5929\u304b\u3089\u592a\u5bb0\u5e9c\u3092\u4e00\u671b",
             "price": "\u5927\u4eba1,090\u5186\u301c",
             "spot_id": "tenpai-no-sato",
+            "photo":"../2026-12-21-onsen-sauna/02.jpg",
             "tags": [
                 "\u5c4b\u5916",
                 "\u96e8\u306e\u65e5OK",
@@ -79,6 +82,7 @@
             "point": "\u68ee\u306e\u30b5\u30a6\u30ca\u3068\u5f37\u51b7\u6c34\u98a8\u5442",
             "price": "2\u6642\u9593 \u5e73\u65e52,000\u5186\uff0f\u571f\u65e5\u795d2,500\u5186",
             "spot_id": "wellbe-fukuoka",
+            "photo":"../2026-12-21-onsen-sauna/03.jpg",
             "tags": [
                 "\u5c4b\u5185",
                 "\u96e8\u306e\u65e5OK",
@@ -99,6 +103,7 @@
             "point": "\u6eb6\u5ca9\u30b5\u30a6\u30ca\u3068\u5c4b\u4e0a\u5916\u6c17\u6d74",
             "price": "\u5e73\u65e51,900\u5186\u301c\uff0f\u571f\u65e5\u795d2,100\u5186",
             "spot_id": "sauna-yogan-fukuoka-tenjin",
+            "photo":"../2026-12-21-onsen-sauna/04.jpg",
             "tags": [
                 "\u5c4b\u5185",
                 "\u96e8\u306e\u65e5OK",
@@ -117,6 +122,7 @@
             "point": "\u85aa\u30b9\u30c8\u30fc\u30d6\u306e\u6728\u9020\u30b5\u30a6\u30ca\u30cf\u30a6\u30b9",
             "price": "\u5e73\u65e51,320\u5186\uff0f\u4f11\u65e51,500\u5186",
             "spot_id": "the-vanish-nayuta",
+            "photo":"../2026-12-21-onsen-sauna/05.jpg",
             "tags": [
                 "\u5c4b\u5185",
                 "\u96e8\u306e\u65e5OK",
@@ -135,6 +141,7 @@
             "point": "\u6e90\u6cc9\u639b\u3051\u6d41\u3057\u3068\u9ad8\u6fc3\u5ea6\u70ad\u9178\u6cc9",
             "price": "\u5927\u4eba890\u5186\u301c\uff08\u516c\u5f0f\u60c5\u5831\u3092\u78ba\u8a8d\uff09",
             "spot_id": "kurume-yushin-no-yu",
+            "photo":"../2026-12-21-onsen-sauna/06.jpg",
             "tags": [
                 "\u5c4b\u5185",
                 "\u96e8\u306e\u65e5OK",
