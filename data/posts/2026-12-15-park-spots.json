@@ -8,9 +8,11 @@
     "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719291578660580626",
     "instagram_url": null
   },
+  "cover_photo":"cover.jpg",
   "spots": [
     {
       "spot_id": "ohori-park",
+      "photo":"01.jpg",
       "name": "大濠公園",
       "area": "中央区・大濠",
       "genre": "公園",
@@ -27,6 +29,7 @@
     },
     {
       "spot_id": "uminonakamichi-park",
+      "photo":"02.jpg",
       "name": "海の中道海浜公園",
       "area": "東区・海の中道",
       "genre": "公園",
@@ -43,6 +46,7 @@
     {
       "spot_id": "fukuoka-castle-maizuru",
       "name": "福岡城跡・舞鶴公園",
+      "photo":"03.jpg",
       "area": "中央区・城内",
       "genre": "公園",
       "price": "散策無料",
@@ -59,6 +63,7 @@
     {
       "spot_id": "seaside-momochi",
       "name": "シーサイドももち海浜公園",
+      "photo":"04.jpg",
       "area": "早良区・百道浜",
       "genre": "海浜公園",
       "price": "公園・砂浜の利用無料",
@@ -75,6 +80,7 @@
     {
       "spot_id": "nokonoshima-island-park",
       "name": "のこのしまアイランドパーク",
+      "photo":"05.jpg",
       "area": "西区・能古島",
       "genre": "公園",
       "price": "入園 大人1,500円",
@@ -91,6 +97,7 @@
       "spot_id": "kayocho-park",
       "name": "駕与丁公園",
       "area": "粕屋町・駕与丁",
+      "photo":"06.jpg",
       "genre": "公園",
       "price": "入園無料",
       "hours": "終日散策（駐車場6:00〜22:00）",
@@ -107,6 +114,7 @@
       "spot_id": "kasuga-park",
       "name": "春日公園",
       "area": "春日市・原町",
+      "photo":"07.jpg",
       "genre": "県営公園",
       "price": "公園利用無料／スポーツ施設は有料",
       "hours": "施設利用9:00〜21:00",
