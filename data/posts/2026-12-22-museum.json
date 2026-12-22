@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-22-museum",
+  "title": "福岡 美術館・博物館7選",
+  "lead": "寒い日も天気を気にせず楽しめる、福岡の美術館・博物館を集めました。既出スポットと被らない7件です。",
+  "theme": "spot",
+  "status": "published",
+  "publish_at": "2026-12-22T10:00:00+09:00",
+  "sns": { "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7721926859906190600", "instagram_url": null },
+  "cover_photo": "cover.jpg",
+  "question": "美術館でじっくり派？博物館で体験派？",
+  "question_options": ["美術館派", "博物館派"],
+  "spots": [
+    { "spot_id": "kitakyushu-municipal-museum-of-art", "name": "北九州市立美術館", "area": "戸畑区・西鞘ケ谷町", "genre": "美術館", "price": "コレクション展 一般300円", "hours": "9:30〜17:30（入館は17:00まで）", "closed": "月曜（祝日の場合は翌日）・年末年始", "point": "丘の上の双眼鏡と呼ばれる建物", "photo": "01.jpg", "official_url": "https://kmma.jp/", "checked_at": "2026-12-15", "tags": ["屋内", "雨の日OK"], "close_time": "17:30" },
+    { "spot_id": "kanmon-strait-museum", "name": "関門海峡ミュージアム", "area": "門司区・西海岸", "genre": "ミュージアム", "price": "有料展示 大人500円", "hours": "9:00〜17:00（入館は16:30まで）", "closed": "不定休（年5回程度、公式で確認）", "point": "海峡レトロ通りと展望デッキ", "photo": "02.jpg", "official_url": "https://mojiko-retoro9.jp/spot/kanmon_kaikyo_museum/", "checked_at": "2026-12-15", "tags": ["屋内", "雨の日OK", "駅から近い"], "close_time": "17:00", "access": "JR門司港駅から徒歩約9分" },
+    { "spot_id": "kyushu-railway-history-museum", "name": "九州鉄道記念館", "area": "門司区・清滝", "genre": "ミュージアム", "price": "大人500円", "hours": "9:00〜17:00（入館は16:30まで）", "closed": "不定休（年10日程度）", "point": "赤レンガ車両展示場とSL", "photo": "03.jpg", "official_url": "https://www.k-rhm.jp/", "checked_at": "2026-12-15", "tags": ["屋内", "雨の日OK", "駅から近い"], "close_time": "17:00", "access": "JR門司港駅から徒歩約3分" },
+    { "spot_id": "fukuoka-toy-museum", "name": "福岡おもちゃ美術館", "area": "博多区・那珂", "genre": "ミュージアム", "price": "大人1,700円（オンライン1,600円）", "hours": "10:00〜17:00", "closed": "ららぽーと福岡休館日・年末年始等", "point": "木のおもちゃで遊べる屋内空間", "photo": "04.jpg", "official_url": "https://art-play.or.jp/ftm/", "checked_at": "2026-12-15", "tags": ["屋内", "雨の日OK", "駅から近い"], "close_time": "17:00", "access": "JR竹下駅から徒歩9分" },
+    { "spot_id": "umi-no-michi-munakata-kan", "name": "海の道むなかた館", "area": "宗像市・深田", "genre": "ミュージアム", "price": "無料", "hours": "9:00〜18:00", "closed": "月曜（祝日の場合は翌平日）・年末年始", "point": "世界遺産・沖ノ島を学べる無料施設", "photo": "05.jpg", "official_url": "https://searoad.city.munakata.lg.jp/u002/030/access.html", "checked_at": "2026-12-15", "tags": ["屋内", "雨の日OK"], "close_time": "18:00", "access": "JR東郷駅前からバス約20分、宗像大社前下車" },
+    { "spot_id": "tagawa-coal-history-museum", "name": "田川市石炭・歴史博物館", "area": "田川市・伊田", "genre": "博物館", "price": "一般400円", "hours": "9:30〜17:30（入館は17:00まで）", "closed": "月曜（祝日の場合は翌日）・年末年始", "point": "二本煙突と赤い竪坑櫓が目印", "photo": "06.jpg", "official_url": "https://www.joho.tagawa.fukuoka.jp/list00784.html", "checked_at": "2026-12-15", "tags": ["屋内", "雨の日OK"], "close_time": "17:30", "access": "田川伊田駅から約500m" },
+    { "spot_id": "fukuoka-youth-science-museum", "name": "福岡県青少年科学館", "area": "久留米市・東櫛原町", "genre": "科学館", "price": "展示 一般410円（コスモシアター別）", "hours": "平日9:30〜16:30／土日祝9:30〜17:00", "closed": "月曜（祝日の場合は翌日）・年末年始等", "point": "プラネタリウム「コスモシアター」", "photo": "07.jpg", "official_url": "http://www.science.pref.fukuoka.jp/", "checked_at": "2026-12-15", "tags": ["屋内", "雨の日OK"] }
+  ]
+}
