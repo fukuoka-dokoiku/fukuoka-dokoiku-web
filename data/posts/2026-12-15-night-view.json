@@ -4,18 +4,122 @@
   "theme": "spot",
   "status": "published",
   "publish_at": "2026-12-15T06:50:00+09:00",
-  "sns": {"tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719301052670987528", "instagram_url": null},
+  "sns": {
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719301052670987528",
+    "instagram_url": null
+  },
   "lead": "冬の澄んだ空気でいっそう輝く福岡の夜景をまとめました。デートにもドライブにもおすすめです。",
   "cover_photo": "cover.jpg",
   "spots": [
-    {"spot_id": "fukuoka-tower", "name": "福岡タワー", "area": "早良区", "genre": "展望台", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "海辺にそびえるタワーから博多湾と街並みを一望できる。", "official_url": "https://www.fukuokatower.co.jp/", "tags": ["屋内", "夜遅くまでOK"], "checked_at": "2026-12-15", "photo": "01.jpg"},
-    {"spot_id": "aburayama-katae-observatory", "name": "油山片江展望台", "area": "城南区", "genre": "展望台", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "福岡市街の夜景を広く見渡せる定番展望台。", "tags": ["屋外", "無料"], "checked_at": "2026-12-15", "photo": "02.jpg"},
-    {"spot_id": "atago-shrine", "name": "愛宕神社", "area": "西区", "genre": "神社・展望", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "高台の境内から博多湾と福岡タワーを望める。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "03.jpg"},
-    {"spot_id": "nakasu-nakagawa", "name": "中洲・那珂川沿い", "area": "博多区・中央区", "genre": "夜景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "川面に映るネオンと屋台の灯りが福岡らしい夜景。", "tags": ["屋外", "無料", "駅から近い"], "checked_at": "2026-12-15", "photo": "04.jpg"},
-    {"spot_id": "fukuoka-castle-maizuru-park", "name": "福岡城・舞鶴公園", "area": "中央区", "genre": "公園・展望", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "天守台から都心の灯りを見下ろせる穴場スポット。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "05.jpg"},
-    {"spot_id": "sarakurayama", "name": "皿倉山", "area": "北九州市八幡東区", "genre": "展望台", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "北九州の工場夜景と街の灯りが広がる絶景。", "tags": ["屋外", "夜遅くまでOK"], "checked_at": "2026-12-15", "photo": "06.jpg"},
-    {"spot_id": "mojiko-retro", "name": "門司港レトロ", "area": "北九州市門司区", "genre": "夜景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "レトロな建物と港の灯りがロマンチックな港町。", "tags": ["屋外", "駅から近い"], "checked_at": "2026-12-15", "photo": "07.jpg"}
+    {
+      "spot_id": "fukuoka-tower",
+      "name": "福岡タワー",
+      "area": "早良区",
+      "genre": "展望台",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "海辺にそびえるタワーから博多湾と街並みを一望できる。",
+      "official_url": "https://www.fukuokatower.co.jp/",
+      "tags": [
+        "屋内",
+        "夜遅くまでOK"
+      ],
+      "checked_at": "2026-12-15"
+    },
+    {
+      "spot_id": "aburayama-katae-observatory",
+      "name": "油山片江展望台",
+      "area": "城南区",
+      "genre": "展望台",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "福岡市街の夜景を広く見渡せる定番展望台。",
+      "tags": [
+        "屋外",
+        "無料"
+      ],
+      "checked_at": "2026-12-15"
+    },
+    {
+      "spot_id": "atago-shrine",
+      "name": "愛宕神社",
+      "area": "西区",
+      "genre": "神社・展望",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "高台の境内から博多湾と福岡タワーを望める。",
+      "tags": [
+        "屋外"
+      ],
+      "checked_at": "2026-12-15"
+    },
+    {
+      "spot_id": "nakasu-nakagawa",
+      "name": "中洲・那珂川沿い",
+      "area": "博多区・中央区",
+      "genre": "夜景",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "川面に映るネオンと屋台の灯りが福岡らしい夜景。",
+      "tags": [
+        "屋外",
+        "無料",
+        "駅から近い"
+      ],
+      "checked_at": "2026-12-15"
+    },
+    {
+      "spot_id": "fukuoka-castle-maizuru-park",
+      "name": "福岡城・舞鶴公園",
+      "area": "中央区",
+      "genre": "公園・展望",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "天守台から都心の灯りを見下ろせる穴場スポット。",
+      "tags": [
+        "屋外"
+      ],
+      "checked_at": "2026-12-15"
+    },
+    {
+      "spot_id": "sarakurayama",
+      "name": "皿倉山",
+      "area": "北九州市八幡東区",
+      "genre": "展望台",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "北九州の工場夜景と街の灯りが広がる絶景。",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "checked_at": "2026-12-15"
+    },
+    {
+      "spot_id": "mojiko-retro",
+      "name": "門司港レトロ",
+      "area": "北九州市門司区",
+      "genre": "夜景",
+      "price": "公式サイトで確認",
+      "hours": "公式サイトで確認",
+      "closed": "公式サイトで確認",
+      "point": "レトロな建物と港の灯りがロマンチックな港町。",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ],
+      "checked_at": "2026-12-15"
+    }
   ],
   "question": "夜景デートはタワー派？高台派？",
-  "question_options": ["タワー", "高台"]
+  "question_options": [
+    "タワー",
+    "高台"
+  ]
 }

@@ -1,58 +1,175 @@
-// WKD FUKUOKA — 特集一覧の絞り込み・表示切替・ページ送り、特集ページの共有
+// WKD FUKUOKA — 特集一覧・スポット一覧の絞り込み（キーワード・エリア階層・ジャンル・条件）、表示切替、ページ送り、共有
 (function () {
   'use strict';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var split = function (v) { return v ? v.split('|') : []; };
 
   // ---------- 共有ボタン ----------
-  document.querySelectorAll('[data-share]').forEach(function (btn) {
+  $$('[data-share]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var data = { title: document.title, url: location.href };
-      if (navigator.share) {
-        navigator.share(data).catch(function () {});
-        return;
-      }
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
       if (navigator.clipboard) {
         navigator.clipboard.writeText(location.href).then(function () {
-          var done = document.querySelector('.share-done');
+          var done = $('.share-done');
           if (done) { done.hidden = false; setTimeout(function () { done.hidden = true; }, 2500); }
         });
       }
     });
   });
 
-  // ---------- スポット一覧（キーワード・エリア・条件で絞り込み） ----------
-  var spotList = document.getElementById('spot-cards');
+  // ---------- 絞り込みパネル（エリア：県→市町村→区、ジャンル：大分類→小分類） ----------
+  // place は1つだけ選ぶ（"" = 福岡県すべて、"福岡市"、"福岡市/東区"）。cats は複数選べる（どれかに当てはまれば表示）
+  function FilterPanel(params, onChange) {
+    var panel = $('#fpanel');
+    if (!panel) return null;
+    var st = { place: params.get('place') || '', cats: (params.get('cat') || '').split(',').filter(Boolean) };
+    var placeBtns = $$('[data-place]', panel);
+    var smallBoxes = $$('[data-cat]', panel);
+    var bigBoxes = $$('[data-cat-big]', panel);
+
+    var api = {
+      state: st,
+      matchPlace: function (d, place) { var p = place === undefined ? st.place : place; return !p || split(d.places).indexOf(p) >= 0; },
+      matchCats: function (d, cats) {
+        var c = cats || st.cats;
+        if (!c.length) return true;
+        var mine = split(d.cats);
+        return c.some(function (k) { return mine.indexOf(k) >= 0; });
+      },
+      // base：パネル以外の条件（キーワード・テーマなど）に合うか。件数はそれに合わせて数え直す
+      updateCounts: function (items, base) {
+        var pool = items.filter(function (el) { return base(el.dataset); });
+        $$('[data-count-place]', panel).forEach(function (el) {
+          var key = el.getAttribute('data-count-place');
+          var n = pool.filter(function (it) { return api.matchPlace(it.dataset, key) && api.matchCats(it.dataset); }).length;
+          el.textContent = String(n);
+          el.parentNode.classList.toggle('is-zero', n === 0);
+        });
+        $$('[data-count-cat]', panel).forEach(function (el) {
+          var key = el.getAttribute('data-count-cat');
+          var n = pool.filter(function (it) { return api.matchPlace(it.dataset) && split(it.dataset.cats).indexOf(key) >= 0; }).length;
+          el.textContent = String(n);
+          el.parentNode.classList.toggle('is-zero', n === 0);
+        });
+        $$('[data-count-big]', panel).forEach(function (el) {
+          var big = el.getAttribute('data-count-big') + '/';
+          var n = pool.filter(function (it) { return api.matchPlace(it.dataset) && split(it.dataset.cats).some(function (k) { return k.indexOf(big) === 0; }); }).length;
+          el.textContent = String(n);
+        });
+      },
+      sync: function (resultCount) {
+        placeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-place') === st.place)); });
+        if (st.place) { // 選んだ区がある市は開いておく
+          var city = st.place.split('/')[0];
+          var li = $('[data-place="' + city + '"]', panel);
+          if (li && li.closest('.fp-has-sub') && st.place.indexOf('/') > 0) open(li.closest('.fp-has-sub'), true);
+        }
+        smallBoxes.forEach(function (c) { c.checked = st.cats.indexOf(c.getAttribute('data-cat')) >= 0; });
+        bigBoxes.forEach(function (b) {
+          var mine = smallBoxes.filter(function (c) { return c.getAttribute('data-cat').indexOf(b.getAttribute('data-cat-big') + '/') === 0; });
+          var on = mine.filter(function (c) { return c.checked; }).length;
+          b.checked = on > 0 && on === mine.length;
+          b.indeterminate = on > 0 && on < mine.length;
+        });
+        var chosen = [];
+        if (st.place) chosen.push(st.place.replace('/', ' '));
+        if (st.cats.length) chosen.push('ジャンル' + st.cats.length);
+        $('#fp-chosen').textContent = chosen.join('・');
+        $('#fp-result').textContent = String(resultCount);
+      },
+      write: function (p) {
+        if (st.place) p.set('place', st.place);
+        if (st.cats.length) p.set('cat', st.cats.join(','));
+      },
+      clear: function () { st.place = ''; st.cats = []; },
+      active: function () { return !!st.place || st.cats.length > 0; },
+    };
+    function open(li, yes) {
+      var t = $('.fp-toggle', li);
+      var sub = $('.fp-sub', li);
+      t.setAttribute('aria-expanded', String(yes));
+      sub.hidden = !yes;
+      li.classList.toggle('is-open', yes);
+    }
+    placeBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        st.place = b.getAttribute('data-place');
+        var li = b.closest('.fp-has-sub');
+        if (li && st.place.indexOf('/') < 0) open(li, true); // 市を選んだら区を開く
+        onChange();
+      });
+    });
+    $$('.fp-toggle', panel).forEach(function (t) {
+      t.addEventListener('click', function () { var li = t.closest('.fp-has-sub'); open(li, t.getAttribute('aria-expanded') !== 'true'); });
+    });
+    smallBoxes.forEach(function (c) {
+      c.addEventListener('change', function () {
+        var k = c.getAttribute('data-cat');
+        st.cats = st.cats.filter(function (x) { return x !== k; });
+        if (c.checked) st.cats.push(k);
+        onChange();
+      });
+    });
+    bigBoxes.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var big = b.getAttribute('data-cat-big') + '/';
+        st.cats = st.cats.filter(function (x) { return x.indexOf(big) !== 0; });
+        if (b.checked) smallBoxes.forEach(function (c) { if (c.getAttribute('data-cat').indexOf(big) === 0) st.cats.push(c.getAttribute('data-cat')); });
+        onChange();
+      });
+    });
+    $('#fp-clear').addEventListener('click', function () { api.clear(); onChange(); });
+    $('#fp-close').addEventListener('click', function () {
+      panel.open = false;
+      var target = $('#cards') || $('#spot-cards');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (api.active()) panel.open = true;
+    return api;
+  }
+
+  function writeUrl(p) {
+    var qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+  }
+
+  // ---------- スポット一覧 ----------
+  var spotList = $('#spot-cards');
   if (spotList) {
     var items = Array.prototype.slice.call(spotList.children);
-    var sq = document.getElementById('spot-q');
-    var sa = document.getElementById('spot-area');
-    var tagBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tag]'));
+    var sq = $('#spot-q');
+    var tagBtns = $$('[data-tag]');
     var sp = new URLSearchParams(location.search);
-    var st = { q: sp.get('q') || '', area: sp.get('area') || '', tags: (sp.get('tag') || '').split(',').filter(Boolean) };
-    var runSpots = function () {
+    var st = { q: sp.get('q') || '', tags: (sp.get('tag') || '').split(',').filter(Boolean) };
+    var fp;
+    var base = function (d) {
       var words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var tags = split(d.tags);
+      return st.tags.every(function (t) { return tags.indexOf(t) >= 0; }) && words.every(function (w) { return d.text.indexOf(w) >= 0; });
+    };
+    var runSpots = function () {
       var n = 0;
       items.forEach(function (li) {
         var d = li.dataset;
-        var tags = d.tags ? d.tags.split('|') : [];
-        var ok = (!st.area || d.ward === st.area) &&
-          st.tags.every(function (t) { return tags.indexOf(t) >= 0; }) &&
-          words.every(function (w) { return d.text.indexOf(w) >= 0; });
+        var ok = base(d) && (!fp || (fp.matchPlace(d) && fp.matchCats(d)));
         li.hidden = !ok;
         if (ok) n++;
       });
-      document.getElementById('spot-count').textContent = String(n);
-      document.getElementById('spot-none').hidden = n > 0;
+      $('#spot-count').textContent = String(n);
+      $('#spot-none').hidden = n > 0;
       tagBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(st.tags.indexOf(b.dataset.tag) >= 0)); });
+      if (fp) { fp.updateCounts(items, base); fp.sync(n); }
       var p = new URLSearchParams();
       if (st.q) p.set('q', st.q);
-      if (st.area) p.set('area', st.area);
+      if (fp) fp.write(p);
       if (st.tags.length) p.set('tag', st.tags.join(','));
-      var qs = p.toString();
-      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+      writeUrl(p);
     };
-    sq.value = st.q; sa.value = st.area;
+    fp = FilterPanel(sp, runSpots);
+    sq.value = st.q;
     sq.addEventListener('input', function () { st.q = sq.value.trim(); runSpots(); });
-    sa.addEventListener('change', function () { st.area = sa.value; runSpots(); });
     tagBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         var i = st.tags.indexOf(b.dataset.tag);
@@ -64,32 +181,43 @@
   }
 
   // ---------- 特集一覧 ----------
-  var list = document.getElementById('cards');
+  var list = $('#cards');
   if (!list) return;
   var PER_PAGE = 12;
-  var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var area = document.getElementById('area');
-  var free = document.getElementById('free');
-  var count = document.getElementById('result-count');
-  var none = document.getElementById('no-result');
-  var pager = document.getElementById('pager');
-  var active = document.getElementById('active-filter');
-  var viewBtns = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var cards = $$('.card', list);
+  var tabs = $$('.tab[data-theme]');
+  var free = $('#free');
+  var count = $('#result-count');
+  var none = $('#no-result');
+  var pager = $('#pager');
+  var active = $('#active-filter');
+  var viewBtns = $$('[data-view]');
 
   var params = new URLSearchParams(location.search);
   var state = {
     theme: params.get('theme') || '',
-    area: params.get('area') || '',
     free: params.get('free') === '1',
     tag: params.get('tag') || '',
     q: (params.get('q') || '').trim(),
     page: 1,
   };
+  var panel;
+
+  function base(d) {
+    if (state.theme && d.theme !== state.theme) return false;
+    var tags = split(d.tags);
+    if (state.free && tags.indexOf('無料') < 0) return false;
+    if (state.tag && tags.indexOf(state.tag) < 0) return false;
+    if (state.q) {
+      var words = state.q.toLowerCase().split(/\s+/);
+      for (var i = 0; i < words.length; i++) if (d.text.indexOf(words[i]) < 0) return false;
+    }
+    return true;
+  }
+  function matches(card) { var d = card.dataset; return base(d) && (!panel || (panel.matchPlace(d) && panel.matchCats(d))); }
 
   function syncControls() {
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.theme === state.theme)); });
-    if (area) area.value = state.area;
     if (free) free.checked = state.free;
     var parts = [];
     if (state.q) parts.push('「' + state.q + '」');
@@ -106,32 +234,6 @@
       active.hidden = true;
       active.textContent = '';
     }
-  }
-
-  function matches(card) {
-    var d = card.dataset;
-    if (state.theme && d.theme !== state.theme) return false;
-    if (state.area && d.wards.split('|').indexOf(state.area) < 0) return false;
-    var tags = d.tags ? d.tags.split('|') : [];
-    if (state.free && tags.indexOf('無料') < 0) return false;
-    if (state.tag && tags.indexOf(state.tag) < 0) return false;
-    if (state.q) {
-      var words = state.q.toLowerCase().split(/\s+/);
-      for (var i = 0; i < words.length; i++) if (d.text.indexOf(words[i]) < 0) return false;
-    }
-    return true;
-  }
-
-  function writeUrl() {
-    var p = new URLSearchParams();
-    if (state.theme) p.set('theme', state.theme);
-    if (state.area) p.set('area', state.area);
-    if (state.free) p.set('free', '1');
-    if (state.tag) p.set('tag', state.tag);
-    if (state.q) p.set('q', state.q);
-    if (state.page > 1) p.set('page', String(state.page));
-    var qs = p.toString();
-    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }
 
   function renderPager(pages) {
@@ -151,7 +253,7 @@
   }
 
   function update(keepPage) {
-    if (!keepPage) state.page = 1;
+    if (keepPage !== true) state.page = 1;
     var hits = cards.filter(matches);
     var pages = Math.max(1, Math.ceil(hits.length / PER_PAGE));
     if (state.page > pages) state.page = pages;
@@ -162,13 +264,19 @@
     none.hidden = hits.length > 0;
     renderPager(hits.length ? pages : 0);
     syncControls();
-    writeUrl();
+    if (panel) { panel.updateCounts(cards, base); panel.sync(hits.length); }
+    var p = new URLSearchParams();
+    if (state.theme) p.set('theme', state.theme);
+    if (panel) panel.write(p);
+    if (state.free) p.set('free', '1');
+    if (state.tag) p.set('tag', state.tag);
+    if (state.q) p.set('q', state.q);
+    if (state.page > 1) p.set('page', String(state.page));
+    writeUrl(p);
   }
 
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { state.theme = t.dataset.theme; update(); });
-  });
-  if (area) area.addEventListener('change', function () { state.area = area.value; update(); });
+  panel = FilterPanel(params, update);
+  tabs.forEach(function (t) { t.addEventListener('click', function () { state.theme = t.dataset.theme; update(); }); });
   if (free) free.addEventListener('change', function () { state.free = free.checked; update(); });
 
   function setView(view) {

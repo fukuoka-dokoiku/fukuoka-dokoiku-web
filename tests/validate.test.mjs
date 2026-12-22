@@ -259,3 +259,38 @@ test('スポットの集約：最新の checked_at を優先し、公式URLな�
   assert.deepEqual(a.appearances.map((x) => x.post.id), ['2026-12-20-new', '2026-12-01-old']);
   assert.equal(all.length, 7);
 });
+
+test('場所（県→市町村→区）とジャンル（大分類→小分類）の判定', async () => {
+  const { placeKeys, categoryKey } = await import('../scripts/lib.mjs');
+  assert.deepEqual(placeKeys({ area: '城南区・片江' }), ['福岡市', '福岡市/城南区']);        // 「南区」と取り違えない
+  assert.deepEqual(placeKeys({ area: '北九州市八幡東区' }), ['北九州市', '北九州市/八幡東区']); // 「東区」と取り違えない
+  assert.deepEqual(placeKeys({ area: '小倉南区・道原' }), ['北九州市', '北九州市/小倉南区']);
+  assert.deepEqual(placeKeys({ area: '天神駅 徒歩10分' }), ['福岡市', '福岡市/中央区']);
+  assert.deepEqual(placeKeys({ area: '百道浜' }), ['福岡市', '福岡市/早良区']);
+  assert.deepEqual(placeKeys({ area: '糸島市・志摩芥屋' }), ['糸島市']);
+  assert.deepEqual(placeKeys({ area: '西鉄五条駅' }), ['太宰府市']);
+  assert.deepEqual(placeKeys({ area: 'どこか', city: '福岡市', ward: '西区' }), ['福岡市', '福岡市/西区']); // 書いてあれば優先
+  assert.deepEqual(placeKeys({ area: 'どこか' }), ['その他']);
+  assert.equal(categoryKey({ genre: '海浜公園' }), '自然・風景/海・ビーチ');
+  assert.equal(categoryKey({ genre: 'ミュージアム' }), '観光施設/美術館・博物館');
+  assert.equal(categoryKey({ genre: '神社・展望' }), '歴史・文化/神社');
+  assert.equal(categoryKey({ genre: 'プラネタリウム・天文台' }), '観光施設/科学館・プラネタリウム');
+  assert.equal(categoryKey({ genre: 'なにか', category: '寺院' }), '歴史・文化/寺院');
+  assert.equal(categoryKey({ genre: 'なにか' }), 'その他/その他');
+});
+
+test('ward は city とセット（福岡市・北九州市の区のみ）、判定できない area / genre は注意', () => {
+  const p = clone();
+  p.spots[0].ward = '中央区';
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('ward')));
+  p.spots[0].city = '福岡市';
+  assert.deepEqual(run(entry(p)).errors, []);
+  p.spots[0].ward = '小倉北区';
+  assert.ok(run(entry(p)).errors.some((e) => e.includes('ward')));
+  const q = clone();
+  q.spots[1].area = 'どこか';
+  q.spots[1].genre = 'なにか';
+  const w = run(entry(q)).warnings;
+  assert.ok(w.some((x) => x.includes('市町村を判定できません')));
+  assert.ok(w.some((x) => x.includes('ジャンルを判定できません')));
+});

@@ -35,7 +35,13 @@ test('お手本データでサイトを生成できる', () => {
 
   const list = read('features/index.html');
   assert.match(list, /data-tags="[^"]*雨の日OK/);
-  assert.match(list, /<option value="中央区">/);
+  // エリア（県→市町村→区）とジャンル（大分類→小分類）の絞り込みパネル
+  assert.match(list, /data-place="" aria-pressed="true">福岡県すべて/);
+  assert.match(list, /data-place="福岡市\/中央区"/);                         // 「中央区・〇〇」→ 福岡市 中央区
+  assert.match(list, /data-places="[^"]*福岡市\|[^"]*福岡市\/中央区/);
+  assert.match(list, /data-cat-big="観光施設"/);
+  assert.match(list, /data-cat="観光施設\/美術館・博物館"/);                   // genre「ミュージアム」→ 美術館・博物館
+  assert.match(list, /data-cats="[^"]*自然・風景\/公園/);
 
   const post = read('p/sample-date/index.html');
   assert.match(post, /スポットを比べる/);

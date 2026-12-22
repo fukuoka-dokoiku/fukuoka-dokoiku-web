@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PREF, WARDS, PLACE_KEYWORDS, CATEGORIES, GENRE_KEYWORDS } from './taxonomy.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA_DIR = process.env.DATA_DIR
@@ -197,6 +198,9 @@ export function validateAll(
         if (!isRealDate(s.end_date)) err(`${label}: end_date ${s.end_date} が存在しない日付です`);
         else if (s.end_date < post.publish_at.slice(0, 10)) warn(`${label}: end_date ${s.end_date} が公開日より前です。年を確認してください`);
       }
+      if (s.ward && !(WARDS[s.city] || []).includes(s.ward)) err(`${label}: ward "${s.ward}" は city "${s.city || '(未記入)'}" の区ではありません（区は福岡市・北九州市のみ。city とセットで書く）`);
+      if (placeOf(s).city === 'その他') warn(`${label}: area "${s.area}" から市町村を判定できません。city（例: 福岡市）と ward（例: 中央区）を書いてください`);
+      if (categoryOf(s).big === 'その他') warn(`${label}: genre "${s.genre}" からジャンルを判定できません。category を決まった言葉から書いてください`);
       if (s.tags && new Set(s.tags).size !== s.tags.length) err(`${label}: tags に同じタグが重複しています`);
       if (s.tags && s.tags.includes('屋内') && s.tags.includes('屋外')) warn(`${label}: tags に「屋内」と「屋外」の両方があります`);
       const prev = spotNames.get(s.spot_id);
@@ -298,3 +302,35 @@ export function aggregateSpots(posts) {
   }
   return out.sort((a, b) => a.info.name.localeCompare(b.info.name, 'ja'));
 }
+
+// ---------- 場所（県→市町村→区）とジャンル（大分類→小分類） ----------
+export { PREF, WARDS, CATEGORIES };
+export const CATEGORY_NAMES = CATEGORIES.flatMap(([, smalls]) => smalls);
+const BIG_OF = Object.fromEntries(CATEGORIES.flatMap(([big, smalls]) => smalls.map((s) => [s, big])));
+const firstMatch = (table, text) => {
+  for (const [kw, val] of table) if (text.includes(kw)) return val;
+  return null;
+};
+
+/** スポットの場所 { city, ward }。spot.city / spot.ward があれば優先し、なければ area から推定（不明なら city: 'その他'） */
+export function placeOf(s) {
+  if (s.city) return { city: s.city, ward: s.ward || null };
+  const m = firstMatch(PLACE_KEYWORDS, s.area || '');
+  return m ? { city: m[0], ward: m[1] } : { city: 'その他', ward: null };
+}
+/** 絞り込み用の場所キー（"福岡市" と "福岡市/東区"） */
+export const placeKeys = (s) => {
+  const { city, ward } = placeOf(s);
+  return ward ? [city, `${city}/${ward}`] : [city];
+};
+
+/** スポットのジャンル { big, small }。spot.category があれば優先し、なければ genre から推定（不明なら その他） */
+export function categoryOf(s) {
+  if (s.category && BIG_OF[s.category]) return { big: BIG_OF[s.category], small: s.category };
+  const m = firstMatch(GENRE_KEYWORDS, s.genre || '');
+  return m ? { big: m[0], small: m[1] } : { big: 'その他', small: 'その他' };
+}
+export const categoryKey = (s) => {
+  const { big, small } = categoryOf(s);
+  return `${big}/${small}`;
+};
