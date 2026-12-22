@@ -23,7 +23,7 @@
       "official_url": "https://www.fukuokatower.co.jp/",
       "city": "福岡市",
       "ward": "早良区",
-      "category": ["展望台・夜景"],
+      "category": ["タワー・展望施設", "夜景・イルミネーション"],
       "tags": ["屋内", "夜遅くまでOK"],
       "checked_at": "2026-12-22"
     },
@@ -39,7 +39,7 @@
       "official_url": "https://atagojinja.com/",
       "city": "福岡市",
       "ward": "西区",
-      "category": ["神社・寺院", "展望台・夜景"],
+      "category": ["神社", "夜景・イルミネーション"],
       "tags": ["屋外"],
       "checked_at": "2026-12-22"
     },
@@ -52,10 +52,10 @@
       "hours": "公式サイトで確認",
       "closed": "公式サイトで確認",
       "point": "福岡市街の夜景を広く見渡せる定番展望台。",
-      "official_url": "",
+      "official_url": null,
       "city": "福岡市",
       "ward": "城南区",
-      "category": ["展望台・夜景"],
+      "category": ["絶景・展望", "夜景・イルミネーション"],
       "tags": ["屋外"],
       "checked_at": "2026-12-22"
     },
@@ -71,7 +71,7 @@
       "official_url": "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/port_museum.html",
       "city": "福岡市",
       "ward": "博多区",
-      "category": ["展望台・夜景"],
+      "category": ["タワー・展望施設", "夜景・イルミネーション"],
       "tags": ["無料", "屋内"],
       "checked_at": "2026-12-22"
     },
@@ -87,7 +87,7 @@
       "official_url": "https://nishikouen.jp/",
       "city": "福岡市",
       "ward": "中央区",
-      "category": ["公園・自然", "展望台・夜景"],
+      "category": ["公園", "夜景・イルミネーション"],
       "tags": ["屋外"],
       "checked_at": "2026-12-22"
     },
@@ -100,10 +100,10 @@
       "hours": "公式サイトで確認",
       "closed": "公式サイトで確認",
       "point": "川面に映るネオンと屋台の灯りが福岡らしい夜景。",
-      "official_url": "",
+      "official_url": null,
       "city": "福岡市",
       "ward": "博多区",
-      "category": ["街歩き・グルメ", "展望台・夜景"],
+      "category": ["町並み・建造物", "夜景・イルミネーション"],
       "tags": ["屋外"],
       "checked_at": "2026-12-22"
     },
@@ -119,19 +119,11 @@
       "official_url": "https://www.marizon-kankyo.jp/",
       "city": "福岡市",
       "ward": "早良区",
-      "category": ["海・ビーチ", "公園・自然", "展望台・夜景"],
+      "category": ["海・ビーチ", "公園", "夜景・イルミネーション"],
       "tags": ["屋外"],
       "checked_at": "2026-12-22"
     }
   ],
-  "question": "夜景デート、どこに行きたい？",
-  "question_options": [
-    "福岡タワー",
-    "愛宕神社",
-    "油山片江展望台",
-    "博多ポートタワー",
-    "西公園",
-    "中洲リバーサイド",
-    "シーサイドももち"
-  ]
+  "question": "タワー派？高台派？",
+  "question_options": ["タワー派", "高台派"]
 }
