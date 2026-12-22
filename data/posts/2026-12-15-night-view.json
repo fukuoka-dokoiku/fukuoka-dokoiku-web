@@ -4,122 +4,18 @@
   "theme": "spot",
   "status": "published",
   "publish_at": "2026-12-15T06:50:00+09:00",
-  "sns": {
-    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719301052670987528",
-    "instagram_url": null
-  },
+  "sns": {"tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719301052670987528", "instagram_url": null},
   "lead": "冬の澄んだ空気でいっそう輝く福岡の夜景をまとめました。デートにもドライブにもおすすめです。",
   "cover_photo": "cover.jpg",
   "spots": [
-    {
-      "spot_id": "fukuoka-tower",
-      "name": "福岡タワー",
-      "area": "早良区",
-      "genre": "展望台",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "海辺にそびえるタワーから博多湾と街並みを一望できる。",
-      "official_url": "https://www.fukuokatower.co.jp/",
-      "tags": [
-        "屋内",
-        "夜遅くまでOK"
-      ],
-      "checked_at": "2026-12-15"
-    },
-    {
-      "spot_id": "aburayama-katae-observatory",
-      "name": "油山片江展望台",
-      "area": "城南区",
-      "genre": "展望台",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "福岡市街の夜景を広く見渡せる定番展望台。",
-      "tags": [
-        "屋外",
-        "無料"
-      ],
-      "checked_at": "2026-12-15"
-    },
-    {
-      "spot_id": "atago-shrine",
-      "name": "愛宕神社",
-      "area": "西区",
-      "genre": "神社・展望",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "高台の境内から博多湾と福岡タワーを望める。",
-      "tags": [
-        "屋外"
-      ],
-      "checked_at": "2026-12-15"
-    },
-    {
-      "spot_id": "nakasu-nakagawa",
-      "name": "中洲・那珂川沿い",
-      "area": "博多区・中央区",
-      "genre": "夜景",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "川面に映るネオンと屋台の灯りが福岡らしい夜景。",
-      "tags": [
-        "屋外",
-        "無料",
-        "駅から近い"
-      ],
-      "checked_at": "2026-12-15"
-    },
-    {
-      "spot_id": "fukuoka-castle-maizuru-park",
-      "name": "福岡城・舞鶴公園",
-      "area": "中央区",
-      "genre": "公園・展望",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "天守台から都心の灯りを見下ろせる穴場スポット。",
-      "tags": [
-        "屋外"
-      ],
-      "checked_at": "2026-12-15"
-    },
-    {
-      "spot_id": "sarakurayama",
-      "name": "皿倉山",
-      "area": "北九州市八幡東区",
-      "genre": "展望台",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "北九州の工場夜景と街の灯りが広がる絶景。",
-      "tags": [
-        "屋外",
-        "夜遅くまでOK"
-      ],
-      "checked_at": "2026-12-15"
-    },
-    {
-      "spot_id": "mojiko-retro",
-      "name": "門司港レトロ",
-      "area": "北九州市門司区",
-      "genre": "夜景",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "レトロな建物と港の灯りがロマンチックな港町。",
-      "tags": [
-        "屋外",
-        "駅から近い"
-      ],
-      "checked_at": "2026-12-15"
-    }
+    {"spot_id": "fukuoka-tower", "name": "福岡タワー", "area": "福岡市早良区百道浜", "genre": "展望台", "price": "大人1,000円", "hours": "9:30～22:00（入館21:30まで）", "closed": "2027年6月28日・29日（公式サイト掲載の休館日）", "point": "海辺にそびえるタワーから博多湾と街並みを一望できる。", "official_url": "https://www.fukuokatower.co.jp/", "city": "福岡市", "ward": "早良区", "category": "夜景・イルミネーション", "tags": ["屋内", "夜遅くまでOK"], "checked_at": "2026-12-22"},
+    {"spot_id": "atago-shrine", "name": "愛宕神社", "area": "福岡市西区愛宕", "genre": "神社・展望", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "高台の境内から博多湾と福岡タワーを望める。", "official_url": "https://atagojinja.com/", "city": "福岡市", "ward": "西区", "category": "夜景・イルミネーション", "tags": ["屋外"], "checked_at": "2026-12-22"},
+    {"spot_id": "aburayama-observatory", "name": "油山片江展望台", "area": "福岡市城南区片江", "genre": "展望台", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "福岡市街の夜景を広く見渡せる定番展望台。", "official_url": null, "city": "福岡市", "ward": "城南区", "category": "夜景・イルミネーション", "tags": ["屋外"], "checked_at": "2026-12-22"},
+    {"spot_id": "hakata-port-tower", "name": "博多ポートタワー", "area": "福岡市博多区築港本町", "genre": "展望台", "price": "無料", "hours": "10:00～20:00（入場19:40まで）", "closed": "水曜・年末年始（公式サイト参照）", "point": "博多湾とベイサイドエリアを望む、入場無料の展望タワー。", "official_url": "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/port_museum.html", "city": "福岡市", "ward": "博多区", "category": "夜景・イルミネーション", "tags": ["無料", "屋内"], "checked_at": "2026-12-22"},
+    {"spot_id": "nishi-park", "name": "西公園", "area": "福岡市中央区西公園", "genre": "公園・展望", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "高台の公園から市街地を望める。中央展望広場は再整備工事中で現在は利用できない（公式サイト）。", "official_url": "https://nishikouen.jp/", "city": "福岡市", "ward": "中央区", "category": "夜景・イルミネーション", "tags": ["屋外"], "checked_at": "2026-12-22"},
+    {"spot_id": "nakasu-nakagawa", "name": "中洲リバーサイド", "area": "福岡市博多区中洲", "genre": "夜景・川沿い散策", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "川面に映るネオンと屋台の灯りが福岡らしい夜景。", "official_url": null, "city": "福岡市", "ward": "博多区", "category": "夜景・イルミネーション", "tags": ["屋外"], "checked_at": "2026-12-22"},
+    {"spot_id": "seaside-momochi", "name": "シーサイドももち", "area": "福岡市早良区百道浜", "genre": "海浜公園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "博多湾に面した海浜公園で、福岡タワーや市街地の明かりを望める。", "official_url": "https://www.marizon-kankyo.jp/", "city": "福岡市", "ward": "早良区", "category": "夜景・イルミネーション", "tags": ["屋外"], "checked_at": "2026-12-22"}
   ],
-  "question": "夜景デートはタワー派？高台派？",
-  "question_options": [
-    "タワー",
-    "高台"
-  ]
+  "question": "タワー派？高台派？",
+  "question_options": ["タワー派", "高台派"]
 }
