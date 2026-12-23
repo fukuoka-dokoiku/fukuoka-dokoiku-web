@@ -11,10 +11,10 @@
     {"spot_id": "marine-world-uminonakamichi", "name": "マリンワールド海の中道", "area": "東区", "genre": "水族館", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "九州の海をテーマにした大水槽とイルカショーが見どころ。", "official_url": "https://marine-world.jp/", "tags": ["屋内", "雨の日OK"], "checked_at": "2026-12-15", "photo": "01.jpg"},
     {"spot_id": "fukuoka-zoo", "name": "福岡市動物園", "area": "中央区", "genre": "動物園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "都心に近い丘の上の動物園。植物園とあわせて回れる。", "official_url": "https://zoo.city.fukuoka.lg.jp/", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "02.jpg"},
     {"spot_id": "uminonakamichi-seaside-park", "name": "海の中道海浜公園 動物の森", "area": "東区", "genre": "動物園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "広い公園の中で小動物とふれあえるエリア。", "official_url": "https://uminaka-park.jp/", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "03.jpg"},
-    {"spot_id": "nokonoshima-island-park", "name": "のこのしまアイランドパーク", "area": "西区", "genre": "動物・公園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "島の自然の中で動物とふれあい、花畑も楽しめる。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "04.jpg"},
+    {"spot_id": "nokonoshima-island-park", "name": "のこのしまアイランドパーク", "area": "西区", "genre": "動物・公園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "島の自然の中で動物とふれあい、花畑も楽しめる。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "nokonoshima.jpg"},
     {"spot_id": "kurume-bird-center", "name": "久留米市鳥類センター", "area": "久留米市", "genre": "動物園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "珍しい鳥たちを間近で観察できる鳥専門の施設。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "05.jpg"},
-    {"spot_id": "omuta-zoo", "name": "大牟田市動物園", "area": "大牟田市", "genre": "動物園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "動物の行動展示とエンリッチメントで知られる動物園。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "06.jpg"},
-    {"spot_id": "itozu-zoo", "name": "到津の森公園", "area": "北九州市小倉北区", "genre": "動物園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "森の中で動物たちに出会える、北九州の人気動物園。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "07.jpg"}
+    {"spot_id": "omuta-zoo", "name": "大牟田市動物園", "area": "大牟田市", "genre": "動物園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "動物の行動展示とエンリッチメントで知られる動物園。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "itozu-zoo", "name": "到津の森公園", "area": "北九州市小倉北区", "genre": "動物園", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "森の中で動物たちに出会える、北九州の人気動物園。", "tags": ["屋外"], "checked_at": "2026-12-15"}
   ],
   "question": "次に行くなら水族館と動物園、どっち派？",
   "question_options": ["水族館", "動物園"]

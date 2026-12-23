@@ -4,122 +4,18 @@
   "theme": "spot",
   "status": "published",
   "publish_at": "2026-12-15T07:00:00+09:00",
-  "sns": {
-    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719301334834449682",
-    "instagram_url": null
-  },
+  "sns": {"tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7719301334834449682", "instagram_url": null},
   "lead": "海も山もグルメも楽しめる糸島の定番スポットをまとめました。冬の澄んだ海を眺めるドライブにどうぞ。",
   "cover_photo": "cover.jpg",
   "spots": [
-    {
-      "spot_id": "sakurai-futamigaura",
-      "name": "桜井二見ヶ浦",
-      "area": "糸島市",
-      "genre": "絶景",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "白い鳥居と夫婦岩が海に浮かぶ糸島の象徴的な景色。",
-      "tags": [
-        "屋外",
-        "無料"
-      ],
-      "checked_at": "2026-12-15",
-      "photo": "02.jpg"
-    },
-    {
-      "spot_id": "keya-beach",
-      "name": "芥屋海水浴場",
-      "area": "糸島市",
-      "genre": "海",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "芥屋の大門を望む、透明度の高い海と砂浜。",
-      "tags": [
-        "屋外"
-      ],
-      "checked_at": "2026-12-15"
-    },
-    {
-      "spot_id": "shiraito-falls",
-      "name": "白糸の滝",
-      "area": "糸島市",
-      "genre": "自然",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "山あいに落ちる滝と四季の自然に癒やされる。",
-      "tags": [
-        "屋外"
-      ],
-      "checked_at": "2026-12-15",
-      "photo": "05.jpg"
-    },
-    {
-      "spot_id": "nobinohama",
-      "name": "幣の浜",
-      "area": "糸島市",
-      "genre": "海",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "夕日スポットとして知られる穏やかな海岸。",
-      "tags": [
-        "屋外",
-        "無料"
-      ],
-      "checked_at": "2026-12-15",
-      "photo": "04.jpg"
-    },
-    {
-      "spot_id": "sakurai-shrine",
-      "name": "櫻井神社",
-      "area": "糸島市",
-      "genre": "神社",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "二見ヶ浦の鳥居とあわせて参拝したい由緒ある神社。",
-      "tags": [
-        "屋外"
-      ],
-      "checked_at": "2026-12-15",
-      "photo": "06.jpg"
-    },
-    {
-      "spot_id": "mataichi-salt",
-      "name": "またいちの塩 製塩所 工房とったん",
-      "area": "糸島市",
-      "genre": "グルメ・体験",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "海辺の製塩所で塩づくりと塩プリンを楽しめる。",
-      "tags": [
-        "屋外"
-      ],
-      "checked_at": "2026-12-15",
-      "photo": "01.jpg"
-    },
-    {
-      "spot_id": "kishi-fishing-port",
-      "name": "岐志漁港",
-      "area": "糸島市",
-      "genre": "グルメ",
-      "price": "公式サイトで確認",
-      "hours": "公式サイトで確認",
-      "closed": "公式サイトで確認",
-      "point": "冬は牡蠣小屋でにぎわう糸島の味覚スポット。",
-      "tags": [
-        "屋内"
-      ],
-      "checked_at": "2026-12-15"
-    }
+    {"spot_id": "sakurai-futamigaura", "name": "桜井二見ヶ浦", "area": "糸島市", "genre": "絶景", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "白い鳥居と夫婦岩が海に浮かぶ糸島の象徴的な景色。", "tags": ["屋外", "無料"], "checked_at": "2026-12-15", "photo": "02.jpg"},
+    {"spot_id": "keya-beach", "name": "芥屋海水浴場", "area": "糸島市", "genre": "海", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "芥屋の大門を望む、透明度の高い海と砂浜。", "tags": ["屋外"], "checked_at": "2026-12-15"},
+    {"spot_id": "shiraito-falls", "name": "白糸の滝", "area": "糸島市", "genre": "自然", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "山あいに落ちる滝と四季の自然に癒やされる。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "05.jpg"},
+    {"spot_id": "nobinohama", "name": "幣の浜", "area": "糸島市", "genre": "海", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "夕日スポットとして知られる穏やかな海岸。", "tags": ["屋外", "無料"], "checked_at": "2026-12-15", "photo": "04.jpg"},
+    {"spot_id": "sakurai-shrine", "name": "櫻井神社", "area": "糸島市", "genre": "神社", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "二見ヶ浦の鳥居とあわせて参拝したい由緒ある神社。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "06.jpg"},
+    {"spot_id": "mataichi-salt", "name": "またいちの塩 製塩所 工房とったん", "area": "糸島市", "genre": "グルメ・体験", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "海辺の製塩所で塩づくりと塩プリンを楽しめる。", "tags": ["屋外"], "checked_at": "2026-12-15", "photo": "01.jpg"},
+    {"spot_id": "kishi-fishing-port", "name": "岐志漁港", "area": "糸島市", "genre": "グルメ", "price": "公式サイトで確認", "hours": "公式サイトで確認", "closed": "公式サイトで確認", "point": "冬は牡蠣小屋でにぎわう糸島の味覚スポット。", "tags": ["屋内"], "checked_at": "2026-12-15"}
   ],
   "question": "糸島ドライブは海派？山派？",
-  "question_options": [
-    "海",
-    "山"
-  ]
+  "question_options": ["海", "山"]
 }
