@@ -1,0 +1,158 @@
+{
+  "id": "2026-12-25-retro",
+  "title": "福岡 レトロ街並み7選",
+  "lead": "白壁の町家、宿場町、レンガの洋館。タイムスリップ気分で歩ける福岡のレトロな街並みを集めました。",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2026-12-25T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "白壁の町並み派？レンガの洋館派？",
+  "question_options": [
+    "白壁の町並み派",
+    "レンガの洋館派"
+  ],
+  "spots": [
+    {
+      "spot_id": "yame-fukushima-shirakabe",
+      "name": "八女福島白壁の町並み",
+      "area": "八女市・福島",
+      "genre": "町並み・歴史",
+      "price": "散策無料（交流館も無料）",
+      "hours": "町並み散策自由（交流館10:00〜17:00）",
+      "closed": "交流館は月曜休館",
+      "access": "八女市本町周辺、八女ICから車で約10分",
+      "point": "土蔵造りの町家が約130軒並ぶ",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/en/articles/yame-town",
+      "checked_at": "2026-12-23",
+      "city": "八女市",
+      "category": "町並み・建造物"
+    },
+    {
+      "spot_id": "yame-kurogi-machinami",
+      "name": "黒木の町並み",
+      "area": "八女市・黒木町",
+      "genre": "町並み・歴史",
+      "price": "散策無料",
+      "hours": "町並み散策自由（交流館10:00〜17:00）",
+      "closed": "交流館は月曜休館",
+      "access": "八女市黒木町黒木、八女ICから車で約30分",
+      "point": "居蔵造りの町家と水路の風景",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "http://www.townkurogi-ta.jp/",
+      "checked_at": "2026-12-23",
+      "city": "八女市",
+      "category": "町並み・建造物"
+    },
+    {
+      "spot_id": "karatsu-kaido-akama-juku",
+      "name": "唐津街道 赤間宿",
+      "area": "宗像市・赤間",
+      "genre": "宿場町・町並み",
+      "price": "散策無料",
+      "hours": "町並み散策自由（赤馬館10:00〜17:00）",
+      "closed": "赤馬館は月曜休館",
+      "access": "宗像市赤間4丁目、JR教育大前駅近く",
+      "point": "江戸の宿場町、白壁の商家が残る",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.akamakan.info/",
+      "checked_at": "2026-12-23",
+      "city": "宗像市",
+      "category": "町並み・建造物"
+    },
+    {
+      "spot_id": "nagasaki-kaido-koyanose-juku",
+      "name": "長崎街道 木屋瀬宿",
+      "area": "北九州市八幡西区・木屋瀬",
+      "genre": "宿場町・町並み",
+      "price": "記念館 一般240円",
+      "hours": "記念館9:00〜17:30（入館17:00まで）",
+      "closed": "記念館は月曜休館",
+      "access": "北九州市八幡西区木屋瀬3-16-26",
+      "point": "本陣跡に建つ記念館と宿場の町並み",
+      "photo": "04.jpg",
+      "tags": [
+        "屋内"
+      ],
+      "official_url": "https://koyanose.jp/",
+      "checked_at": "2026-12-23",
+      "city": "北九州市",
+      "category": "町並み・建造物",
+      "ward": "八幡西区"
+    },
+    {
+      "spot_id": "nagasaki-kaido-uchino-juku",
+      "name": "長崎街道 内野宿",
+      "area": "飯塚市・内野",
+      "genre": "宿場町・町並み",
+      "price": "散策無料",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "飯塚市内野、冷水峠の麓",
+      "point": "江戸の面影が残る筑前六宿のひとつ",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-23",
+      "city": "飯塚市",
+      "category": "町並み・建造物"
+    },
+    {
+      "spot_id": "wakamatsu-minami-kaigan",
+      "name": "若松南海岸通り",
+      "area": "北九州市若松区・本町",
+      "genre": "近代建築・町並み",
+      "price": "旧古河鉱業若松ビル 入館無料",
+      "hours": "ビル9:00〜17:00（通りは散策自由）",
+      "closed": "ビルは火曜休館",
+      "access": "北九州市若松区本町1-11-18、JR若松駅から徒歩約5分",
+      "point": "大正のレンガ建築が並ぶ海岸通り",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外",
+        "駅から近い"
+      ],
+      "official_url": "https://www.city.kitakyushu.lg.jp/contents/27000095.html",
+      "checked_at": "2026-12-23",
+      "city": "北九州市",
+      "category": "町並み・建造物",
+      "ward": "若松区"
+    },
+    {
+      "spot_id": "fukuoka-akarenga-bunkakan",
+      "name": "福岡市赤煉瓦文化館",
+      "area": "福岡市中央区・天神",
+      "genre": "近代建築・レトロ",
+      "price": "入館無料",
+      "hours": "9:00〜22:00",
+      "closed": "毎月最終月曜（祝日の場合は翌平日）",
+      "access": "福岡市中央区天神1-15-30",
+      "point": "明治42年、辰野金吾設計の洋館",
+      "photo": "07.jpg",
+      "tags": [
+        "屋内",
+        "夜遅くまでOK"
+      ],
+      "official_url": "https://bunkazai.city.fukuoka.lg.jp/news/detail/233",
+      "checked_at": "2026-12-23",
+      "city": "福岡市",
+      "category": "町並み・建造物",
+      "ward": "中央区"
+    }
+  ]
+}
