@@ -9,7 +9,7 @@ import path from 'node:path';
 import {
   ROOT, CONFIG, PHOTO_DIR, loadPosts, validateAll, visiblePosts,
   spotTags, isFree, wardOf, jstYmd, daysBetween, md, tiktokVideoId, aggregateSpots,
-  placeKeys, placeOf, categoryKey, PREF, WARDS, CATEGORIES,
+  placeKeys, placeOf, categoryKey, categoryOf, PREF, WARDS, CATEGORIES, CITY_SLUGS, WARD_SLUGS,
 } from './lib.mjs';
 import * as icon from './icons.mjs';
 
@@ -80,19 +80,27 @@ function photo(post, s, cls, { eager = false, alt = '' } = {}) {
 }
 
 // ---------- 共通パーツ ----------
-/** セクション見出し（全ページ共通）：アイコン付き英字ラベル＋明朝の見出し＋ひと言 */
-function bandHead({ ic, label, title, id, desc = '', more = '', tag = 'h2' }) {
+/** 見出しの上の「問いかけ」（id ごとの既定。bandHead の lead で上書きできる） */
+const LEADS = {
+  'h-area': 'どこに行く？', 'h-genre': 'なにをする？', 'h-scene': 'いつ・どんなとき？', 'h-ending': '期間限定',
+  'h-videos': 'TikTokで見る', 'h-new': '新しく公開', 'h-toc': 'どこから見る？', 'h-compare': 'どれにする？',
+  'h-spots': 'くわしく見る', 'h-related': 'もっと見る', 'h-in-features': '紹介した特集', 'h-spot-videos': 'TikTokで見る',
+  'h-nearby': '近くも行く？', 'h-others': 'ほかの動画も', 'h-wards': 'どの区へ行く？', 'h-filter': 'なにをする？',
+  'h-area-features': '特集で探す', 'h-area-spots': 'スポットで探す', 'h-faq': 'よくある質問',
+};
+/** セクション見出し（全ページ共通）：丸いアイコン＋問いかけ＋丸ゴシックの見出し＋英字 */
+function bandHead({ ic, label, title, id, desc = '', more = '', tag = 'h2', lead }) {
+  const q = lead ?? LEADS[id] ?? '';
   return `<div class="band-head">
-    <div><p class="band-label">${ic}${esc(label)}</p><${tag} class="band-title" id="${id}">${title}</${tag}>${desc ? `<p class="band-desc">${desc}</p>` : ''}</div>
+    <div class="band-head-main"><span class="band-icon">${ic}</span><div>${q ? `<p class="band-lead">${esc(q)}</p>` : ''}<${tag} class="band-title" id="${id}">${title}<span class="band-en">${esc(label)}</span></${tag}>${desc ? `<p class="band-desc">${desc}</p>` : ''}</div></div>
     ${more}
   </div>`;
 }
-/** ページ見出し（特集一覧・このサイトについて・動画・404） */
-function pageHead({ crumbs, label, ic, title, aside = '' }) {
+/** ページ見出し（特集一覧・スポット一覧・このサイトについて・動画・404） */
+function pageHead({ crumbs, label, ic, title, aside = '', lead = '' }) {
   return `<div class="page-head">
   ${crumbs ? `<nav class="breadcrumb" aria-label="現在地">${crumbs}</nav>` : ''}
-  <p class="band-label band-label-blue">${ic}${esc(label)}</p>
-  <div class="title-row"><h1 class="page-title">${title}</h1>${aside}</div>
+  <div class="page-head-main"><span class="band-icon">${ic}</span><div class="page-head-text">${lead ? `<p class="band-lead">${esc(lead)}</p>` : ''}<h1 class="page-title">${title}<span class="band-en">${esc(label)}</span></h1></div>${aside}</div>
 </div>`;
 }
 function brand(size, cls) {
@@ -150,7 +158,7 @@ ${preview || noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${url('/assets/logo.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Nunito:wght@600;700;800&amp;family=Shippori+Mincho:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Nunito:wght@600;700;800&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
 <link rel="stylesheet" href="${url('/assets/style.css')}">
 <script src="${url('/assets/app.js')}" defer></script>
 </head>
@@ -166,6 +174,62 @@ ${analyticsTag}
 </html>
 `;
 }
+
+// ---------- エリア・ジャンル（トップ・エリア別ページで共通） ----------
+const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const crumbLd = (items) => jsonLd({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })),
+});
+
+const AREA_PATH = '/area/';
+const areaPath = (city) => `${AREA_PATH}${CITY_SLUGS[city]}/`;
+const spotsQuery = (q) => `${url(SPOTS_PATH)}?${new URLSearchParams(q).toString()}`;
+/** place キー（"福岡市" / "福岡市/東区"）ごとのスポット。多く紹介した順 */
+function spotsIn(key) {
+  return spots.filter((sp) => placeKeys(sp.info).includes(key))
+    .sort((a, b) => b.appearances.length - a.appearances.length || a.info.name.localeCompare(b.info.name, 'ja'));
+}
+/** 紹介しているスポットが多い市町村（その他を除く・URL のあるものだけ） */
+function citiesByCount() {
+  const m = new Map();
+  for (const sp of spots) {
+    const { city } = placeOf(sp.info);
+    if (city !== 'その他' && CITY_SLUGS[city]) m.set(city, (m.get(city) || 0) + 1);
+  }
+  return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja')).map(([city, n]) => ({ city, n }));
+}
+const wardsOf2 = (city) => (WARDS[city] || []).map((w) => ({ ward: w, n: spotsIn(`${city}/${w}`).length })).filter((x) => x.n > 0)
+  .sort((a, b) => b.n - a.n);
+/** エリア・ジャンルの写真：site.config.json で決めた写真 → なければ、そのエリアでいちばん多く紹介したスポットの写真 */
+function placePhoto(key, configKey = 'area_photos') {
+  const fixed = (CONFIG[configKey] || {})[key];
+  if (fixed && fs.existsSync(path.join(ROOT, fixed))) return url(`/${fixed}`);
+  const sp = spotsIn(key).find((x) => x.photo);
+  return sp ? url(photoPath(sp.photo.post, { photo: sp.photo.file })) : '';
+}
+function genrePhoto(big) {
+  const fixed = (CONFIG.genre_photos || {})[big];
+  if (fixed && fs.existsSync(path.join(ROOT, fixed))) return url(`/${fixed}`);
+  const sp = spots.find((x) => x.photo && categoryOf(x.info).big === big);
+  return sp ? url(photoPath(sp.photo.post, { photo: sp.photo.file })) : '';
+}
+const BIG_LIST = CATEGORIES.map(([big]) => big);
+const genreCount = (big, pool = spots) => pool.filter((sp) => categoryOf(sp.info).big === big).length;
+const genreQuery = (big, extra = {}) => spotsQuery({ ...extra, cat: (CATEGORIES.find(([b]) => b === big)?.[1] || []).map((s) => `${big}/${s}`).join(',') });
+const img = (src, alt = '', cls = '', lazy = true) =>
+  src ? `<img src="${src}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${lazy ? ' loading="lazy"' : ''} decoding="async">` : '';
+
+/** 写真の上にラベルを重ねたエリアのカード */
+function areaTile({ href, photoSrc, name, en, n, small = false }) {
+  return `<a href="${href}" class="area-tile${small ? ' area-tile-s' : ''}">
+      ${img(photoSrc, '', 'area-tile-img')}<span class="area-tile-shade" aria-hidden="true"></span>
+      ${en ? `<span class="area-tile-en">${esc(en)}</span>` : ''}
+      <span class="area-tile-label"><span class="area-tile-name">${esc(name)}</span><span class="area-tile-n">${n}</span></span>
+    </a>`;
+}
+const GENRE_COLORS = { '自然・風景': '#1f6e5f', '歴史・文化': '#8a3f0a', '観光施設': '#167da7', 'ショッピング・グルメ': '#9c3d22', '温泉・リラックス': '#6b3f8a', 'アウトドア・体験': '#4e6b1f' };
+const SCENES = [['雨の日OK', '雨の日'], ['夜遅くまでOK', '夜'], ['無料', '無料'], ['駅から近い', '駅近']];
 
 // ---------- トップページ（案B） ----------
 const CHIPS = ['無料', '夜遅くまでOK', '雨の日OK', '駅から近い'];
@@ -183,6 +247,47 @@ function endingSoon() {
     .sort((a, b) => a.days - b.days || Date.parse(b.p.publish_at) - Date.parse(a.p.publish_at))
     .filter((x) => (seen.has(x.s.spot_id) ? false : seen.add(x.s.spot_id)))
     .slice(0, 10);
+}
+
+/** トップ：エリアから探す・ジャンルから探す・シーンで探す */
+function topDiscover() {
+  const cities = citiesByCount();
+  const fk = wardsOf2('福岡市');
+  const area = `<section class="band band-blue band-full" aria-labelledby="h-area">
+  ${bandHead({ ic: icon.pin(20), label: 'Area', title: 'エリアから探す', id: 'h-area' })}
+  <div class="area-grid">
+    ${cities.slice(0, 6).map(({ city, n }) => areaTile({ href: url(areaPath(city)), photoSrc: placePhoto(city), name: city, en: CITY_SLUGS[city], n })).join('\n    ')}
+  </div>
+  ${fk.length ? `<p class="sub-head">福岡市の区から</p>
+  <div class="ward-chips">
+    ${fk.map(({ ward, n }) => `<a href="${spotsQuery({ place: `福岡市/${ward}` })}" class="ward-chip">${esc(ward)}<span class="num">${n}</span></a>`).join('\n    ')}
+  </div>` : ''}
+  <p class="band-link"><a href="${url(AREA_PATH)}" class="btn-band">すべてのエリアを見る${icon.arrow(14)}</a></p>
+</section>`;
+  const genres = BIG_LIST.map((big) => ({ big, n: genreCount(big) })).filter((g) => g.n > 0);
+  const genre = `<section class="band band-mustard band-full" aria-labelledby="h-genre">
+  ${bandHead({ ic: icon.grid(20), label: 'Genre', title: 'ジャンルから探す', id: 'h-genre' })}
+  <div class="genre-grid">
+    ${genres.map(({ big, n }) => `<a href="${genreQuery(big)}" class="genre-item">
+      <span class="genre-photo">${img(genrePhoto(big))}</span>
+      <span class="genre-name">${esc(big)}</span><span class="genre-n"><span class="num">${n}</span> spots</span>
+    </a>`).join('\n    ')}
+  </div>
+</section>`;
+  const scenes = SCENES.map(([tag, label]) => ({ tag, label, list: spots.filter((sp) => spotTags(sp.info).includes(tag)) })).filter((x) => x.list.length);
+  const scene = scenes.length ? `<section class="band band-scene" aria-labelledby="h-scene">
+  ${bandHead({ ic: icon.clock(20), label: 'Scene', title: 'シーンで探す', id: 'h-scene' })}
+  <div class="scene-tabs" role="tablist" aria-label="シーン">
+    ${scenes.map((x, i) => `<button type="button" role="tab" id="scene-tab-${i}" aria-controls="scene-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(x.label)}</button>`).join('\n    ')}
+  </div>
+  ${scenes.map((x, i) => `<div class="scene-panel" role="tabpanel" id="scene-panel-${i}" aria-labelledby="scene-tab-${i}"${i ? ' hidden' : ''}>
+    <div class="hscroll">
+      ${x.list.slice(0, 8).map((sp) => spotTile(sp)).join('\n      ')}
+    </div>
+    <p class="scene-more"><a href="${spotsQuery({ tag: x.tag })}">「${esc(x.tag)}」のスポットをすべて見る（${x.list.length}件）${icon.arrow(14)}</a></p>
+  </div>`).join('\n  ')}
+</section>` : '';
+  return area + '\n\n' + genre + '\n\n' + scene;
 }
 
 function topPage() {
@@ -209,6 +314,8 @@ function topPage() {
     </div>
   </div>
 </section>
+
+${topDiscover()}
 
 ${ending.length ? `<section class="band band-sand band-ending" aria-labelledby="h-ending">
   ${bandHead({ ic: icon.clock(14), label: 'Ending soon', title: 'もうすぐ終了', id: 'h-ending', desc: '期間限定のスポットを、終了日が近い順に' })}
@@ -315,7 +422,7 @@ const postFilterKeys = (p) => ({
   cats: [...new Set(p.spots.map(categoryKey))],
 });
 /** カードの短い場所表示（市町村、福岡市・北九州市は区） */
-const placeLabel = (s) => { const { city, ward } = placeOf(s); return ward || city; };
+const placeLabel = (s) => { const { city, ward } = placeOf(s); return ward || (city === 'その他' ? String(s.area).replace(/^福岡県/, '') : city); };
 
 function listPage() {
   const themes = Object.keys(THEME).filter((t) => posts.some((p) => p.theme === t));
@@ -565,45 +672,173 @@ ${nearby.length ? `<section class="band band-blue" aria-labelledby="h-nearby">
 /** スポットの小さなカード（一覧・近くのスポットで共通） */
 function spotTile(sp) {
   const s = sp.info;
+  const big = categoryOf(s).big;
   return `<a href="${url(spotPath(sp.id))}" class="spot-tile">
-      ${spotPhoto(sp, 'spot-tile-photo', { alt: '' })}
+      <span class="spot-tile-photo-wrap">${spotPhoto(sp, 'spot-tile-photo', { alt: '' })}<span class="spot-tile-cat" style="--dot: ${GENRE_COLORS[big] || '#5c6166'}">${esc(categoryOf(s).small || big)}</span></span>
       <span class="spot-tile-name">${esc(s.name)}</span>
-      <span class="spot-tile-meta">${esc(placeLabel(s))} ・ ${esc(s.genre)}</span>
-      <span class="spot-tile-price">${esc(s.price)}</span>
+      <span class="spot-tile-meta">${icon.pin(12)}${esc(placeLabel(s))}</span>
+      <span class="spot-tile-price${isFree(s) ? ' is-free' : ''}">${esc(s.price)}</span>
     </a>`;
 }
 
 function spotsPage() {
-  const body = `${pageHead({
-    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>スポット一覧</span>`,
-    ic: icon.spot(14), label: 'Spots', title: 'スポット一覧',
-    aside: `<span class="count"><span class="num count-num" id="spot-count">${spots.length}</span>件</span>`,
-  })}
-<section class="filters" aria-label="スポットを探す">
-  <form class="search search-line" role="search" onsubmit="return false">
-    <label for="spot-q" class="visually-hidden">スポット名・エリア・ジャンルで探す</label>
-    ${icon.search(18)}
-    <input id="spot-q" type="search" placeholder="スポット名・エリア・ジャンルで探す" autocomplete="off">
-  </form>
-  <div class="tabs" role="group" aria-label="条件">
-    ${['無料', '屋内', '屋外', '雨の日OK', '夜遅くまでOK', '駅から近い'].map((t) => `<button type="button" class="tab" data-tag="${t}" aria-pressed="false">${t}</button>`).join('\n    ')}
+  const latest = (sp) => Math.max(...sp.appearances.map((a) => Date.parse(a.post.publish_at)));
+  const TAGS = ['無料', '雨の日OK', '駅から近い', '夜遅くまでOK', '屋内', '屋外'];
+  const body = `<section class="spots-head">
+  <nav class="breadcrumb breadcrumb-light" aria-label="現在地"><a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>スポット一覧</span></nav>
+  <p class="spots-head-en">Spots</p>
+  <h1 class="spots-head-title">スポット一覧</h1>
+  <p class="spots-head-sub">TikTokで紹介した福岡のおでかけ先 <span class="num">${spots.length}</span>か所</p>
+</section>
+<section class="spots-search" aria-label="スポットを探す">
+  <div class="search-card">
+    <form class="search search-line" role="search" onsubmit="return false">
+      <label for="spot-q" class="visually-hidden">スポット名・エリア・ジャンルで探す</label>
+      ${icon.search(18)}
+      <input id="spot-q" type="search" placeholder="スポット名・キーワードで探す" autocomplete="off">
+    </form>
+    <div class="search-btns">
+      <button type="button" class="search-btn" data-open="area" aria-controls="fpanel">${icon.pin(18)}<span>エリア</span></button>
+      <button type="button" class="search-btn" data-open="genre" aria-controls="fpanel">${icon.grid(18)}<span>ジャンル</span></button>
+      <button type="button" class="search-btn" data-open="tags" aria-controls="spot-tags" aria-expanded="false">${icon.list(18)}<span>条件</span></button>
+    </div>
   </div>
+  <div class="tabs spot-tags" id="spot-tags" role="group" aria-label="条件" hidden>
+    ${TAGS.map((t) => `<button type="button" class="tab" data-tag="${t}" aria-pressed="false">${t}</button>`).join('\n    ')}
+  </div>
+  <div class="spots-filter">
   ${filterPanel(spots.map((sp) => ({ places: placeKeys(sp.info), cats: [categoryKey(sp.info)] })), 'スポット')}
+  </div>
+  <div class="chosen-chips" id="chosen-chips" aria-live="polite"></div>
+  <div class="list-bar">
+    <p class="list-count"><span class="num count-num" id="spot-count">${spots.length}</span>件</p>
+    <div class="sort" role="group" aria-label="並び替え">
+      <button type="button" data-sort="new" aria-pressed="true">新着</button>
+      <button type="button" data-sort="pop" aria-pressed="false">よく紹介</button>
+      <button type="button" data-sort="name" aria-pressed="false">名前</button>
+    </div>
+  </div>
 </section>
 <section class="cards-sec">
   <ul class="spot-grid" id="spot-cards">
     ${spots.map((sp) => {
       const s = sp.info;
       const text = [s.name, s.area, s.genre, s.point, ...sp.appearances.map((a) => a.post.title)].join(' ').toLowerCase();
-      return `<li data-places="${esc(placeKeys(s).join('|'))}" data-cats="${esc(categoryKey(s))}" data-tags="${esc(spotTags(s).join('|'))}" data-text="${esc(text)}">${spotTile(sp)}</li>`;
+      return `<li data-places="${esc(placeKeys(s).join('|'))}" data-cats="${esc(categoryKey(s))}" data-tags="${esc(spotTags(s).join('|'))}" data-text="${esc(text)}" data-new="${latest(sp)}" data-pop="${sp.appearances.length}" data-name="${esc(s.name)}">${spotTile(sp)}</li>`;
     }).join('\n    ')}
   </ul>
   <p class="empty" id="spot-none" hidden>条件に合うスポットがありません。</p>
-</section>`;
+  <div class="more" id="spot-more" hidden>
+    <div class="more-bar" aria-hidden="true"><span id="more-fill"></span></div>
+    <p class="more-count"><span class="num" id="more-shown">0</span> / <span class="num" id="more-total">0</span></p>
+    <button type="button" class="btn-band" id="more-btn">もっと見る</button>
+  </div>
+</section>
+${crumbLd([['トップ', '/'], ['スポット一覧', SPOTS_PATH]])}`;
   return layout({
     title: 'スポット一覧 福岡', description: `福岡のデート・おでかけスポット${spots.length}件の一覧。エリアや条件、キーワードで探せます。`,
     pathName: SPOTS_PATH, body, current: 'spots', hasPhotos: spots.some((sp) => sp.photo),
   });
+}
+
+// ---------- エリア別ページ（/area/<市町村>/）とエリア一覧（/area/） ----------
+const listNames = (arr, n = 3) => arr.slice(0, n).map((sp) => sp.info.name).join('、');
+
+function areaPage(city) {
+  const list = spotsIn(city);
+  const feats = posts.map((p) => ({ p, n: p.spots.filter((s) => placeKeys(s).includes(city)).length })).filter((x) => x.n)
+    .sort((a, b) => b.n - a.n || Date.parse(b.p.publish_at) - Date.parse(a.p.publish_at));
+  const free = list.filter((sp) => isFree(sp.info));
+  const wards = wardsOf2(city);
+  const hero = (CONFIG.area_hero || {})[city];
+  const heroSrc = hero && fs.existsSync(path.join(ROOT, hero)) ? url(`/${hero}`) : placePhoto(city);
+  const tagged = (t) => list.filter((sp) => spotTags(sp.info).includes(t));
+  const faqs = [
+    ['雨の日OK', `${city}で雨の日でも楽しめるスポットは？`, (l) => `${listNames(l)}など${l.length}か所。屋内で過ごせるスポットを紹介しています。`],
+    ['無料', `${city}で無料で楽しめるスポットは？`, (l) => `${listNames(l)}など${l.length}か所。`],
+    ['夜遅くまでOK', `${city}で夜遅くまで楽しめるスポットは？`, (l) => `${listNames(l)}など${l.length}か所。営業時間はスポットのページで確認できます。`],
+  ].map(([t, q, a]) => ({ t, q, l: tagged(t), a })).filter((x) => x.l.length).map((x) => ({ ...x, a: x.a(x.l) }));
+  const intro = `${wards.length ? `${wards.slice(0, 3).map((w) => w.ward).join('・')}など、` : ''}${city}内でTikTok「${CONFIG.sns_name}」が紹介した${list.length}か所のスポットをまとめました。${wards.length ? '区や' : ''}ジャンル、雨の日・無料などの条件から探せます。`;
+  const genres = BIG_LIST.map((big) => ({ big, n: genreCount(big, list) })).filter((g) => g.n);
+  const tags = ['無料', '雨の日OK', '駅から近い', '夜遅くまでOK', '屋内', '屋外'].map((t) => ({ t, n: tagged(t).length })).filter((x) => x.n);
+  const body = `<section class="area-hero">
+  ${img(heroSrc, `${city}の景色`, 'area-hero-img', false)}<span class="area-hero-shade" aria-hidden="true"></span>
+  <nav class="breadcrumb breadcrumb-light" aria-label="現在地"><a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(AREA_PATH)}">エリア</a><span aria-hidden="true">›</span><span>${esc(city)}</span></nav>
+  <div class="area-hero-text">
+    <p class="area-hero-en">Area ・ ${esc(CITY_SLUGS[city])}</p>
+    <h1 class="area-hero-title">${esc(city)}</h1>
+    <p class="area-hero-sub">デート・おでかけスポット</p>
+  </div>
+</section>
+<div class="area-stats">
+  <span><span class="num">${list.length}</span>スポット</span>
+  <span><span class="num">${feats.length}</span>特集</span>
+  <span class="area-stats-free"><span class="num">${free.length}</span>無料で楽しめる</span>
+</div>
+<p class="area-intro">${esc(intro)}</p>
+
+${wards.length ? `<section class="sec" aria-labelledby="h-wards">
+  ${bandHead({ ic: icon.pin(20), label: 'Ward', title: '区から探す', id: 'h-wards' })}
+  <div class="area-grid">
+    ${wards.map(({ ward, n }) => areaTile({ href: spotsQuery({ place: `${city}/${ward}` }), photoSrc: placePhoto(`${city}/${ward}`), name: ward, en: WARD_SLUGS[ward], n, small: true })).join('\n    ')}
+  </div>
+</section>` : ''}
+
+<section class="sec sec-mustard" aria-labelledby="h-filter">
+  ${bandHead({ ic: icon.list(20), label: 'Filter', title: 'ジャンル・条件で絞る', id: 'h-filter' })}
+  <div class="dot-chips">
+    ${genres.map(({ big, n }) => `<a href="${genreQuery(big, { place: city })}" class="dot-chip" style="--dot: ${GENRE_COLORS[big] || '#5c6166'}">${esc(big)}<span class="num">${n}</span></a>`).join('\n    ')}
+    ${tags.map(({ t, n }) => `<a href="${spotsQuery({ place: city, tag: t })}" class="dot-chip" style="--dot: ${t === '無料' ? '#1f6e5f' : '#167da7'}">${esc(t)}<span class="num">${n}</span></a>`).join('\n    ')}
+  </div>
+</section>
+
+<section class="band band-mint band-full" aria-labelledby="h-area-features">
+  ${bandHead({ ic: icon.book(20), label: 'Features', title: `${esc(city)}の特集`, id: 'h-area-features' })}
+  <ol class="rank-list">
+    ${feats.slice(0, 4).map(({ p, n }) => `<li><a href="${url(postPath(p))}" class="rank-item">
+      ${photo(p, coverOf(p), 'rank-photo appear-photo')}
+      <span class="rank-body"><span class="rank-title">${esc(p.title)}</span><span class="rank-meta">${esc(city)}のスポット ${n}件</span></span>
+    </a></li>`).join('\n    ')}
+  </ol>
+  ${feats.length > 4 ? `<p class="band-link"><a href="${url(LIST_PATH)}?place=${encodeURIComponent(city)}" class="btn-band">${esc(city)}の特集をすべて見る（${feats.length}件）${icon.arrow(14)}</a></p>` : ''}
+</section>
+
+<section class="sec" aria-labelledby="h-area-spots">
+  ${bandHead({ ic: icon.spot(20), label: 'Spots', title: `${esc(city)}のスポット`, id: 'h-area-spots' })}
+  <div class="spot-grid">
+    ${list.slice(0, 8).map((sp) => spotTile(sp)).join('\n    ')}
+  </div>
+  <p class="band-link"><a href="${spotsQuery({ place: city })}" class="btn-band">${esc(city)}のスポットをすべて見る（${list.length}件）${icon.arrow(14)}</a></p>
+</section>
+
+${faqs.length ? `<section class="band band-cream band-full" aria-labelledby="h-faq">
+  ${bandHead({ ic: icon.info(20), label: 'FAQ', title: 'よくある質問', id: 'h-faq' })}
+  <div class="faq">
+    ${faqs.map((f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)} <a href="${spotsQuery({ place: city, tag: f.t })}">一覧を見る</a></p></details>`).join('\n    ')}
+  </div>
+</section>` : ''}
+${crumbLd([['トップ', '/'], ['エリア', AREA_PATH], [city, areaPath(city)]])}
+${faqs.length ? jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) : ''}`;
+  return layout({
+    title: `${city}のデート・おでかけスポット`,
+    description: `${city}のデート・おでかけスポット${list.length}か所をまとめました。${listNames(list)}など。${free.length ? `無料で楽しめる${free.length}か所も。` : ''}`,
+    pathName: areaPath(city), body, ogImage: heroSrc ? heroSrc.replace(BASE, '') : '', hasPhotos: true,
+  });
+}
+
+function areasIndex() {
+  const cities = citiesByCount();
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>エリア</span>`,
+    ic: icon.pin(20), label: 'Area', title: 'エリアから探す', lead: 'どこに行く？',
+  })}
+<section class="sec">
+  <div class="area-grid">
+    ${cities.map(({ city, n }) => areaTile({ href: url(areaPath(city)), photoSrc: placePhoto(city), name: city, en: CITY_SLUGS[city], n, small: true })).join('\n    ')}
+  </div>
+</section>
+${crumbLd([['トップ', '/'], ['エリア', AREA_PATH]])}`;
+  return layout({ title: 'エリアから探す', description: `福岡県${cities.length}市町村のデート・おでかけスポットをエリア別に探せます。`, pathName: AREA_PATH, body, current: 'area', hasPhotos: true });
 }
 
 // ---------- 動画ページ（TikTok 埋め込みプレーヤー） ----------
@@ -691,6 +926,8 @@ write('assets/logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1
 write('index.html', topPage());
 write('features/index.html', listPage());
 write('spots/index.html', spotsPage());
+write('area/index.html', areasIndex());
+for (const { city } of citiesByCount()) write(`area/${CITY_SLUGS[city]}/index.html`, areaPage(city));
 for (const sp of spots) write(`s/${sp.id}/index.html`, spotPage(sp));
 write('about/index.html', aboutPage());
 write('404.html', notFoundPage());
@@ -706,7 +943,7 @@ for (const p of posts) {
 }
 write('.nojekyll', '');
 if (SITE_URL && !preview) {
-  const urls = ['/', LIST_PATH, SPOTS_PATH, '/about/', ...posts.flatMap((p) => (videoIdOf(p) ? [postPath(p), videoPath(p)] : [postPath(p)])), ...spots.map((sp) => spotPath(sp.id))];
+  const urls = ['/', LIST_PATH, SPOTS_PATH, AREA_PATH, ...citiesByCount().map(({ city }) => areaPath(city)), '/about/', ...posts.flatMap((p) => (videoIdOf(p) ? [postPath(p), videoPath(p)] : [postPath(p)])), ...spots.map((sp) => spotPath(sp.id))];
   write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

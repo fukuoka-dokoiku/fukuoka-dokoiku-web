@@ -19,6 +19,25 @@
     });
   });
 
+  // ---------- シーンで探す（トップのタブ） ----------
+  var sceneTabs = $$('.scene-tabs [role="tab"]');
+  var pickScene = function (t, focus) {
+    sceneTabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      $('#' + x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  sceneTabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pickScene(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pickScene(sceneTabs[(i + d + sceneTabs.length) % sceneTabs.length], true); }
+    });
+  });
+
   // ---------- 絞り込みパネル（エリア：県→市町村→区、ジャンル：大分類→小分類） ----------
   // place は1つだけ選ぶ（"" = 福岡県すべて、"福岡市"、"福岡市/東区"）。cats は複数選べる（どれかに当てはまれば表示）
   function FilterPanel(params, onChange) {
@@ -135,48 +154,98 @@
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }
 
-  // ---------- スポット一覧 ----------
+  // ---------- スポット一覧（検索カード・3つの絞り込み・並び替え・もっと見る） ----------
   var spotList = $('#spot-cards');
   if (spotList) {
+    var SPOT_STEP = 24;
     var items = Array.prototype.slice.call(spotList.children);
     var sq = $('#spot-q');
     var tagBtns = $$('[data-tag]');
+    var tagRow = $('#spot-tags');
+    var sortBtns = $$('[data-sort]');
     var sp = new URLSearchParams(location.search);
-    var st = { q: sp.get('q') || '', tags: (sp.get('tag') || '').split(',').filter(Boolean) };
+    var st = { q: sp.get('q') || '', tags: (sp.get('tag') || '').split(',').filter(Boolean), sort: sp.get('sort') || 'new', shown: SPOT_STEP };
     var fp;
     var base = function (d) {
       var words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
       var tags = split(d.tags);
       return st.tags.every(function (t) { return tags.indexOf(t) >= 0; }) && words.every(function (w) { return d.text.indexOf(w) >= 0; });
     };
+    var sorters = {
+      new: function (a, b) { return b.dataset.new - a.dataset.new; },
+      pop: function (a, b) { return b.dataset.pop - a.dataset.pop || b.dataset.new - a.dataset.new; },
+      name: function (a, b) { return a.dataset.name.localeCompare(b.dataset.name, 'ja'); },
+    };
+    if (!sorters[st.sort]) st.sort = 'new';
+    var chip = function (label, clear) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chosen-chip'; b.textContent = label; b.setAttribute('aria-label', label + ' の条件を外す');
+      b.addEventListener('click', function () { clear(); st.shown = SPOT_STEP; runSpots(); });
+      return b;
+    };
     var runSpots = function () {
-      var n = 0;
-      items.forEach(function (li) {
-        var d = li.dataset;
-        var ok = base(d) && (!fp || (fp.matchPlace(d) && fp.matchCats(d)));
-        li.hidden = !ok;
-        if (ok) n++;
-      });
+      items.sort(sorters[st.sort]).forEach(function (li) { spotList.appendChild(li); });
+      var hits = items.filter(function (li) { var d = li.dataset; return base(d) && (!fp || (fp.matchPlace(d) && fp.matchCats(d))); });
+      items.forEach(function (li) { li.hidden = true; });
+      hits.slice(0, st.shown).forEach(function (li) { li.hidden = false; });
+      var n = hits.length;
       $('#spot-count').textContent = String(n);
       $('#spot-none').hidden = n > 0;
+      var shown = Math.min(st.shown, n);
+      $('#spot-more').hidden = n <= SPOT_STEP;
+      $('#more-shown').textContent = String(shown);
+      $('#more-total').textContent = String(n);
+      $('#more-fill').style.width = (n ? (shown / n) * 100 : 0) + '%';
+      $('#more-btn').hidden = shown >= n;
       tagBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(st.tags.indexOf(b.dataset.tag) >= 0)); });
+      sortBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sort === st.sort)); });
       if (fp) { fp.updateCounts(items, base); fp.sync(n); }
+      // 選んでいる条件を「×」付きのチップで見せる
+      var box = $('#chosen-chips');
+      box.textContent = '';
+      if (fp && fp.state.place) box.appendChild(chip(fp.state.place.replace('/', ' '), function () { fp.state.place = ''; }));
+      if (fp) fp.state.cats.forEach(function (c) { box.appendChild(chip(c.split('/')[1], function () { fp.state.cats = fp.state.cats.filter(function (x) { return x !== c; }); })); });
+      st.tags.forEach(function (t) { box.appendChild(chip(t, function () { st.tags = st.tags.filter(function (x) { return x !== t; }); })); });
+      $$('.search-btn').forEach(function (b) {
+        var k = b.dataset.open;
+        var on = k === 'area' ? !!(fp && fp.state.place) : k === 'genre' ? !!(fp && fp.state.cats.length) : st.tags.length > 0;
+        b.classList.toggle('is-on', on);
+      });
       var p = new URLSearchParams();
       if (st.q) p.set('q', st.q);
       if (fp) fp.write(p);
       if (st.tags.length) p.set('tag', st.tags.join(','));
+      if (st.sort !== 'new') p.set('sort', st.sort);
       writeUrl(p);
     };
-    fp = FilterPanel(sp, runSpots);
+    var reset = function () { st.shown = SPOT_STEP; runSpots(); };
+    fp = FilterPanel(sp, reset);
     sq.value = st.q;
-    sq.addEventListener('input', function () { st.q = sq.value.trim(); runSpots(); });
+    sq.addEventListener('input', function () { st.q = sq.value.trim(); reset(); });
     tagBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         var i = st.tags.indexOf(b.dataset.tag);
         if (i >= 0) st.tags.splice(i, 1); else st.tags.push(b.dataset.tag);
-        runSpots();
+        reset();
       });
     });
+    sortBtns.forEach(function (b) { b.addEventListener('click', function () { st.sort = b.dataset.sort; reset(); }); });
+    $('#more-btn').addEventListener('click', function () { st.shown += SPOT_STEP; runSpots(); });
+    // エリア・ジャンル：絞り込みパネルを開いてその段へ。条件：条件のボタン列を出し入れ
+    $$('.search-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.open === 'tags') {
+          tagRow.hidden = !tagRow.hidden;
+          b.setAttribute('aria-expanded', String(!tagRow.hidden));
+          return;
+        }
+        var panel = $('#fpanel');
+        panel.open = true;
+        var sec = $('.fp-sec[aria-label="' + (b.dataset.open === 'area' ? 'エリア' : 'ジャンル') + '"]', panel);
+        (sec || panel).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    if (st.tags.length) { tagRow.hidden = false; $('[data-open="tags"]').setAttribute('aria-expanded', 'true'); }
     runSpots();
   }
 

@@ -75,7 +75,22 @@ test('お手本データでサイトを生成できる', () => {
     assert.match(post, new RegExp(`class="band ${cls}"`), cls);
     assert.ok(post.includes(title), title);
   }
-  assert.match(list, /class="band-label band-label-blue"/);
+  assert.match(list, /class="page-head-main"><span class="band-icon">/);   // 見出し：丸いアイコン＋丸ゴシック
+  assert.match(top, /class="band-lead">/);
+  // トップ：エリア（写真カード）・ジャンル（丸い写真）・シーン（タブ）の入口
+  assert.match(top, /aria-labelledby="h-area"/);
+  assert.match(top, /class="area-tile"/);
+  assert.match(top, /href="\/fukuoka-dokoiku-web\/area\/fukuoka\/" class="area-tile"/);
+  assert.match(top, /aria-labelledby="h-genre"/);
+  assert.match(top, /class="genre-item"/);
+  // エリア別ページ（/area/<市>/）：区から探す・特集・スポット・パンくずの構造化データ
+  const area = read('area/fukuoka/index.html');
+  assert.match(area, /<h1 class="area-hero-title">福岡市<\/h1>/);
+  assert.match(area, /class="area-stats"/);
+  assert.match(area, /aria-labelledby="h-wards"/);
+  assert.match(area, /"@type":"BreadcrumbList"/);
+  assert.match(read('area/index.html'), /href="\/fukuoka-dokoiku-web\/area\/fukuoka\/"/);
+  assert.match(read('sitemap.xml'), /\/area\/fukuoka\//);
   // スポット個別ページ・スポット一覧
   const spotHtml = read('s/sample-cafe-b/index.html');
   assert.match(spotHtml, /<title>サンプル珈琲店 福岡｜WKD FUKUOKA/);                      // SEOタイトル＝スポット名＋福岡

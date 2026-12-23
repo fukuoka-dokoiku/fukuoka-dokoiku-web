@@ -305,6 +305,7 @@ export function aggregateSpots(posts) {
 
 // ---------- 場所（県→市町村→区）とジャンル（大分類→小分類） ----------
 export { PREF, WARDS, CATEGORIES };
+export { CITY_SLUGS, WARD_SLUGS } from './taxonomy.mjs';
 export const CATEGORY_NAMES = CATEGORIES.flatMap(([, smalls]) => smalls);
 const BIG_OF = Object.fromEntries(CATEGORIES.flatMap(([big, smalls]) => smalls.map((s) => [s, big])));
 const firstMatch = (table, text) => {

@@ -14,5 +14,31 @@
   "popular": [],
   "_popular_note": "popular: よく見られている特集の id を順に並べる（空ならトップに「新着の特集」を表示）",
   "goatcounter_code": "wkd-fukuoka",
-  "_goatcounter_note": "goatcounter_code: GoatCounter に登録したコード（例: wkd-fukuoka → https://wkd-fukuoka.goatcounter.com）。空ならアクセス解析を読み込まない"
+  "_goatcounter_note": "goatcounter_code: GoatCounter に登録したコード（例: wkd-fukuoka → https://wkd-fukuoka.goatcounter.com）。空ならアクセス解析を読み込まない",
+  "area_photos": {
+    "福岡市": "assets/area/fukuoka.jpg",
+    "北九州市": "assets/area/kitakyushu.jpg",
+    "糸島市": "assets/area/itoshima.jpg",
+    "宗像市": "assets/area/munakata.jpg",
+    "太宰府市": "assets/area/dazaifu.jpg",
+    "久留米市": "assets/area/kurume.jpg",
+    "福岡市/中央区": "assets/area/fukuoka-chuo.jpg",
+    "福岡市/博多区": "assets/area/fukuoka-hakata.jpg",
+    "福岡市/東区": "assets/area/fukuoka-higashi.jpg",
+    "福岡市/早良区": "assets/area/fukuoka-sawara.jpg",
+    "福岡市/西区": "assets/area/fukuoka-nishi.jpg",
+    "福岡市/城南区": "assets/area/fukuoka-jonan.jpg"
+  },
+  "area_hero": {
+    "福岡市": "assets/hero-fukuoka.jpg"
+  },
+  "genre_photos": {
+    "自然・風景": "assets/genre/nature.jpg",
+    "歴史・文化": "assets/genre/history.jpg",
+    "観光施設": "assets/genre/facility.jpg",
+    "ショッピング・グルメ": "assets/genre/shopping.jpg",
+    "温泉・リラックス": "assets/genre/onsen.jpg",
+    "アウトドア・体験": "assets/genre/outdoor.jpg"
+  },
+  "_area_photos_note": "area_photos / genre_photos / area_hero: エリア・ジャンルのカードとエリア別ページの写真（リポジトリ内のパス）。書いていないエリアは、そのエリアでいちばん多く紹介したスポットの写真を使う"
 }
