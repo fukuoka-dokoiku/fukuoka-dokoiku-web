@@ -1,0 +1,147 @@
+{
+  "id": "2026-12-23-michinoeki",
+  "title": "福岡 道の駅スポット7選",
+  "lead": "ドライブの寄り道に強い、福岡県内の人気道の駅を7つ集めました。海の幸からフルーツ、冬のイルミネーションまで、目的で選べるラインナップです。",
+  "theme": "spot",
+  "status": "published",
+  "publish_at": "2026-12-23T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7722438094695320853",
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "海の幸派？フルーツ派？",
+  "question_options": [
+    "海の幸派",
+    "フルーツ派"
+  ],
+  "spots": [
+    {
+      "spot_id": "michinoeki-munakata",
+      "name": "道の駅むなかた",
+      "area": "宗像市・江口",
+      "genre": "道の駅・直売所",
+      "price": "入場無料（買い物・食事別）",
+      "hours": "直売所 9:00〜17:00",
+      "closed": "毎月第4月曜・年末年始ほか",
+      "close_time": "17:00",
+      "access": "国道495号沿い、宗像市江口1172",
+      "point": "玄界灘の海の幸がずらり、県内屈指の人気",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.michinoekimunakata.co.jp/",
+      "checked_at": "2026-12-21"
+    },
+    {
+      "spot_id": "michinoeki-ootou-sakurakaido",
+      "name": "道の駅おおとう桜街道",
+      "area": "大任町・今任原",
+      "genre": "道の駅・温泉・イルミ",
+      "price": "入場無料（温泉 大人700円）",
+      "hours": "物産 9:00〜18:30／温泉 10:00〜22:00",
+      "closed": "不定休（施設により異なる）",
+      "close_time": "22:00",
+      "access": "県道52号沿い、大任町今任原1339",
+      "point": "冬はイルミ、温泉も遊び場もある複合型",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "official_url": "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ootousakurakaidou/ootousakurakaidou.html",
+      "checked_at": "2026-12-21"
+    },
+    {
+      "spot_id": "michinoeki-ukiha",
+      "name": "道の駅うきは",
+      "area": "うきは市・浮羽町",
+      "genre": "道の駅・フルーツ",
+      "price": "入場無料（買い物・食事別）",
+      "hours": "9:00〜18:00（1〜2月は短縮あり）",
+      "closed": "毎月第2火曜（7〜9月除く）・年末年始",
+      "close_time": "18:00",
+      "access": "国道210号沿い、うきは市浮羽町山北729-2",
+      "point": "フルーツ王国の旬が集まる高台の駅",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://michinoeki-ukiha.com/",
+      "checked_at": "2026-12-21"
+    },
+    {
+      "spot_id": "michinoeki-chikuzen-minaminosato",
+      "name": "道の駅筑前みなみの里",
+      "area": "筑前町・三並",
+      "genre": "道の駅・直売所",
+      "price": "入場無料（買い物・食事別）",
+      "hours": "直売所 9:00〜17:00",
+      "closed": "毎月第3水曜・年末年始",
+      "close_time": "17:00",
+      "access": "県道77号沿い、筑前町三並866",
+      "point": "夕方には売り切れる直売所と筑膳ランチ",
+      "photo": "04.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/chikuzen/chikuzen.html",
+      "checked_at": "2026-12-21"
+    },
+    {
+      "spot_id": "michinoeki-harazuru-basaro",
+      "name": "道の駅原鶴 バサロ",
+      "area": "朝倉市・杷木",
+      "genre": "道の駅・直売所",
+      "price": "入場無料（買い物・食事別）",
+      "hours": "8:30〜17:30",
+      "closed": "年末年始（12/31〜1/3）",
+      "close_time": "17:30",
+      "access": "国道386号沿い、朝倉市杷木久喜宮1665-1",
+      "point": "筑後川沿い、旬の農産物と花の駅",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "http://fs-basaro.jp/",
+      "checked_at": "2026-12-21"
+    },
+    {
+      "spot_id": "michinoeki-tachibana",
+      "name": "道の駅たちばな",
+      "area": "八女市・立花町",
+      "genre": "道の駅・直売所",
+      "price": "入場無料（買い物・食事別）",
+      "hours": "直売所 9:00〜18:00",
+      "closed": "毎月第2水曜・年末年始",
+      "close_time": "18:00",
+      "access": "国道3号沿い、八女市立花町下辺春315-1",
+      "point": "緑に囲まれた福岡南の玄関口",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tachibana/tachibana.html",
+      "checked_at": "2026-12-21"
+    },
+    {
+      "spot_id": "michinoeki-kurume",
+      "name": "道の駅くるめ",
+      "area": "久留米市・善導寺町",
+      "genre": "道の駅・直売所",
+      "price": "入場無料（買い物・食事別）",
+      "hours": "直売館 9:00〜18:00",
+      "closed": "毎月第3水曜・年末年始",
+      "close_time": "18:00",
+      "access": "国道210号沿い、久留米市善導寺町木塚221-33",
+      "point": "耳納北麓の野菜が集まる「ほとめきの里」",
+      "photo": "07.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.michinoeki-kurume.com/",
+      "checked_at": "2026-12-21"
+    }
+  ]
+}
