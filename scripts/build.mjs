@@ -74,8 +74,15 @@ const ext = 'rel="noopener" target="_blank"';
 const num = (s) => `<span class="num">${esc(s)}</span>`;
 
 /** 写真（なければ色付きの枠）。cls で大きさを決める */
+/** 写真がないときのカード：ジャンルの色の地に WKD のロゴとスポット名 */
+function noImg(cls, s) {
+  const color = s ? GENRE_COLORS[categoryOf(s).big] || '#167da7' : '#167da7';
+  return `<div class="${cls} noimg" style="--dot: ${color}" aria-hidden="true">
+        <span class="noimg-logo">${icon.logo(34)}</span>${s ? `<span class="noimg-name">${esc(s.name)}</span>` : ''}<span class="noimg-note">Photo coming soon</span>
+      </div>`;
+}
 function photo(post, s, cls, { eager = false, alt = '' } = {}) {
-  if (!s || !s.photo) return `<div class="${cls} ph" aria-hidden="true"></div>`;
+  if (!s || !s.photo) return noImg(cls, s && s.name ? s : null);
   return `<div class="${cls}"><img src="${url(photoPath(post, s))}" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy" '}decoding="async"></div>`;
 }
 
@@ -608,7 +615,8 @@ ${rel.length ? `<section class="band band-mint band-full" aria-labelledby="h-rel
 
 // ---------- スポット個別ページ・スポット一覧 ----------
 const spots = aggregateSpots(posts);
-const spotPhoto = (sp, cls, opts) => (sp.photo ? photo(sp.photo.post, { photo: sp.photo.file }, cls, opts) : `<div class="${cls} ph" aria-hidden="true"></div>`);
+/** スポットの写真。写真がないときは、ジャンルの色の地に WKD のロゴとスポット名を置いたカード（灰色の空箱にしない） */
+const spotPhoto = (sp, cls, opts) => (sp.photo ? photo(sp.photo.post, { photo: sp.photo.file }, cls, opts) : noImg(cls, sp.info));
 
 function spotPage(sp) {
   const s = sp.info;
@@ -724,7 +732,7 @@ function spotsPage() {
     ${spots.map((sp) => {
       const s = sp.info;
       const text = [s.name, s.area, s.genre, s.point, ...sp.appearances.map((a) => a.post.title)].join(' ').toLowerCase();
-      return `<li data-places="${esc(placeKeys(s).join('|'))}" data-cats="${esc(categoryKey(s))}" data-tags="${esc(spotTags(s).join('|'))}" data-text="${esc(text)}" data-new="${latest(sp)}" data-pop="${sp.appearances.length}" data-name="${esc(s.name)}">${spotTile(sp)}</li>`;
+      return `<li data-places="${esc(placeKeys(s).join('|'))}" data-cats="${esc(categoryKey(s))}" data-tags="${esc(spotTags(s).join('|'))}" data-text="${esc(text)}" data-new="${latest(sp)}" data-pop="${sp.appearances.length}" data-img="${sp.photo ? 1 : 0}" data-name="${esc(s.name)}">${spotTile(sp)}</li>`;
     }).join('\n    ')}
   </ul>
   <p class="empty" id="spot-none" hidden>条件に合うスポットがありません。</p>

@@ -172,8 +172,9 @@
       return st.tags.every(function (t) { return tags.indexOf(t) >= 0; }) && words.every(function (w) { return d.text.indexOf(w) >= 0; });
     };
     var sorters = {
-      new: function (a, b) { return b.dataset.new - a.dataset.new; },
-      pop: function (a, b) { return b.dataset.pop - a.dataset.pop || b.dataset.new - a.dataset.new; },
+      // 写真のあるスポットを先に（名前順はそのまま）
+      new: function (a, b) { return b.dataset.img - a.dataset.img || b.dataset.new - a.dataset.new; },
+      pop: function (a, b) { return b.dataset.img - a.dataset.img || b.dataset.pop - a.dataset.pop || b.dataset.new - a.dataset.new; },
       name: function (a, b) { return a.dataset.name.localeCompare(b.dataset.name, 'ja'); },
     };
     if (!sorters[st.sort]) st.sort = 'new';

@@ -649,3 +649,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .area-hero { height: 420px; }
   .area-stats { max-width: 520px; margin-left: auto; margin-right: auto; }
 }
+
+/* 写真のないスポット：ジャンルの色のグラデーション＋ロゴ＋スポット名 */
+.noimg {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px;
+  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--dot) 22%, #fff), color-mix(in srgb, var(--dot) 55%, #fff) 70%, color-mix(in srgb, var(--dot) 75%, #fff));
+  color: #fff; text-align: center; overflow: hidden;
+}
+.noimg::after {
+  content: ""; position: absolute; right: -30%; bottom: -30%; width: 80%; aspect-ratio: 1; border-radius: 50%;
+  border: 14px solid rgba(255, 255, 255, 0.18);
+}
+.noimg-logo { color: #fff; opacity: 0.95; line-height: 0; }
+.noimg-logo svg { width: 34px; height: 34px; }
+.noimg-name {
+  position: relative; z-index: 1; font-family: var(--round); font-weight: 700; font-size: 15px; line-height: 1.4;
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--dot) 70%, #000);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.noimg-note { font-family: var(--latin); font-size: 9.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; }
+.toc-photo.noimg, .end-photo.noimg { gap: 4px; padding: 8px; }
+.toc-photo.noimg .noimg-name, .end-photo.noimg .noimg-name { font-size: 12px; }
+.toc-photo.noimg .noimg-note { display: none; }
+.toc-photo.noimg .noimg-logo svg { width: 26px; height: 26px; }
