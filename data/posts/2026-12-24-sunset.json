@@ -1,0 +1,141 @@
+{
+  "id": "2026-12-24-sunset",
+  "title": "福岡 夕日デート7選",
+  "lead": "糸島の海岸から茶畑、世界遺産の港まで。既出と被らない夕日スポットを7つ集めました。三池港「光の航路」は次回2027年1月20日〜26日の期間限定です。",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-24T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "海に沈む夕日派？茶畑の夕日派？",
+  "question_options": [
+    "海に沈む夕日派",
+    "茶畑の夕日派"
+  ],
+  "spots": [
+    {
+      "spot_id": "niginohama",
+      "name": "幣の浜",
+      "area": "糸島市・志摩",
+      "genre": "海岸・夕日",
+      "price": "無料",
+      "hours": "散策自由（日没前後がおすすめ）",
+      "closed": "なし",
+      "access": "糸島市志摩芥屋・小金丸・野北",
+      "point": "約6kmの白砂青松、サンセットロード沿い",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://kanko-itoshima.jp/",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "spot_id": "anegonohama",
+      "name": "姉子の浜",
+      "area": "糸島市・二丈鹿家",
+      "genre": "海岸・夕日",
+      "price": "無料",
+      "hours": "散策自由（駐車場は夜間閉鎖あり）",
+      "closed": "なし",
+      "access": "糸島市二丈鹿家、二丈パーキングエリア隣",
+      "point": "歩くとキュッと鳴る「鳴き砂」の浜",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://kanko-itoshima.jp/",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "spot_id": "marinatown-kaihin-park",
+      "name": "マリナタウン海浜公園",
+      "area": "福岡市西区・愛宕浜",
+      "genre": "公園・夕日",
+      "price": "入園無料（駐車場 最大600円）",
+      "hours": "駐車場 9:00〜21:00",
+      "closed": "なし",
+      "access": "福岡市西区愛宕浜4丁目",
+      "point": "ヤシと芝生の向こう、博多湾の夕日",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "spot_id": "koga-kaigan-yukei-clock",
+      "name": "古賀海岸・夕景時計",
+      "area": "古賀市・古賀海岸",
+      "genre": "海岸・夕日",
+      "price": "無料",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "古賀市古賀海岸（汐入橋近く）",
+      "point": "夕日の時刻と方角を示す時計モニュメント",
+      "photo": "04.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.koga.fukuoka.jp/guide/pdf/city_guide.pdf",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "spot_id": "iwaya-kaigan",
+      "name": "岩屋海岸",
+      "area": "北九州市若松区・有毛",
+      "genre": "海岸・夕日",
+      "price": "入場無料（駐車場は季節により有料）",
+      "hours": "散策自由",
+      "closed": "なし（海の家は夏季のみ）",
+      "access": "北九州市若松区大字有毛",
+      "point": "響灘に弓なりに伸びる白砂の海岸",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/feature/kaisuiyoku",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "spot_id": "yame-chuo-daichaen",
+      "name": "八女中央大茶園展望所",
+      "area": "八女市・本",
+      "genre": "展望・夕日",
+      "price": "無料",
+      "hours": "終日（展望所）",
+      "closed": "なし",
+      "access": "九州道・八女ICから車で約25分",
+      "point": "緑の絨毯の向こうに沈む夕日",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/en/spot/12916",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "spot_id": "miike-port-hikari-no-koro",
+      "name": "三池港「光の航路」",
+      "area": "大牟田市・新港町",
+      "genre": "港・夕日",
+      "price": "無料",
+      "hours": "光の航路開放 1月 16:45〜18:00",
+      "closed": "年2回（1月・11月）のみ",
+      "close_time": "18:00",
+      "end_date": "2027-01-26",
+      "access": "大牟田市新港町、三池港展望所駐車場",
+      "point": "航路に夕日が一直線、次回2027年1/20〜26",
+      "photo": "07.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://kazoku.pref.fukuoka.lg.jp/kazoku/events/detail/b33084e3-342f-4c85-bf3f-46529617683c",
+      "checked_at": "2026-12-22"
+    }
+  ]
+}
