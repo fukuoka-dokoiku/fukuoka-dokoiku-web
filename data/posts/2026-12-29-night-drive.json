@@ -1,0 +1,158 @@
+{
+  "id": "2026-12-29-night-drive",
+  "title": "福岡 夜ドライブ7選",
+  "lead": "海上の鳥居、赤い吊り橋、紫川のイルミに温泉街の灯り。車で巡りたい福岡の夜ドライブスポットを集めました。",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-29T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "海の夜景派？橋のライトアップ派？",
+  "question_options": [
+    "海の夜景派",
+    "橋のライトアップ派"
+  ],
+  "spots": [
+    {
+      "spot_id": "kashiihama-kita-park",
+      "name": "香椎浜北公園",
+      "area": "福岡市東区・香椎浜",
+      "genre": "公園・夜景",
+      "price": "散策無料（専用駐車場なし）",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "福岡市東区香椎浜、近隣駐車場を利用",
+      "point": "海上の鳥居とアイランドシティ夜景",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.fukuoka.lg.jp/higashi/miryoku-ibento/wajiro_ic_photo.html",
+      "checked_at": "2026-12-26",
+      "city": "福岡市",
+      "category": "絶景・展望",
+      "ward": "東区"
+    },
+    {
+      "spot_id": "odo-park-yacht-harbor",
+      "name": "小戸公園・ヨットハーバー",
+      "area": "福岡市西区・小戸",
+      "genre": "公園・海",
+      "price": "入園無料・駐車1時間100円",
+      "hours": "駐車場 11〜3月 8:00〜19:00",
+      "closed": "12/29〜1/3休園",
+      "access": "福岡市西区小戸2-6-1、駐車場195台",
+      "point": "ヨットのマストと夕景の水面反射",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-26",
+      "city": "福岡市",
+      "category": "海・ビーチ",
+      "ward": "西区"
+    },
+    {
+      "spot_id": "aoba-park-fukuoka",
+      "name": "青葉公園",
+      "area": "福岡市東区・青葉",
+      "genre": "公園・夜景",
+      "price": "入園無料",
+      "hours": "西駐車場 8:30〜21:00",
+      "closed": "12/29〜1/3休園",
+      "access": "福岡市東区青葉4丁目、駐車場あり",
+      "point": "高台の芝生広場から市街の灯り",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-26",
+      "city": "福岡市",
+      "category": "公園",
+      "ward": "東区"
+    },
+    {
+      "spot_id": "wakato-bridge",
+      "name": "若戸大橋",
+      "area": "北九州市戸畑区〜若松区",
+      "genre": "橋・夜景",
+      "price": "通行無料",
+      "hours": "ライトアップ 10〜3月 18:00〜22:00",
+      "closed": "なし",
+      "access": "北九州市戸畑区〜若松区、近隣駐車場を利用",
+      "point": "真っ赤な吊り橋が洞海湾に映る",
+      "photo": "04.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://ssl.city.kitakyushu.lg.jp/tobata/kw7100007.html",
+      "checked_at": "2026-12-26",
+      "city": "北九州市",
+      "category": "絶景・展望",
+      "ward": "戸畑区"
+    },
+    {
+      "spot_id": "kokura-illumination-murasaki-river",
+      "name": "小倉イルミネーション・紫川",
+      "area": "北九州市小倉北区・紫川",
+      "genre": "イルミネーション",
+      "price": "観覧無料",
+      "hours": "点灯 17:00〜23:00（紫川河畔）",
+      "closed": "2026/11/20〜2027/1/11開催",
+      "access": "北九州市小倉北区、JR小倉駅周辺〜紫川周辺",
+      "point": "紫川に映る約70万球のイルミ",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.kitakyushu.lg.jp/kokurakita/w2100044.html",
+      "checked_at": "2026-12-26",
+      "city": "北九州市",
+      "category": "絶景・展望",
+      "ward": "小倉北区"
+    },
+    {
+      "spot_id": "shin-kitakyushu-airport-bridge",
+      "name": "新北九州空港連絡橋",
+      "area": "苅田町〜北九州空港",
+      "genre": "橋・ドライブ",
+      "price": "通行無料",
+      "hours": "通行自由（展望所あり）",
+      "closed": "なし",
+      "access": "苅田町〜北九州空港、東九州道苅田北九州空港ICから",
+      "point": "全長2.1kmの海上橋を渡る爽快感",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-26",
+      "city": "苅田町",
+      "category": "絶景・展望"
+    },
+    {
+      "spot_id": "harazuru-onsen",
+      "name": "原鶴温泉",
+      "area": "朝倉市・杷木",
+      "genre": "温泉・夜景",
+      "price": "日帰り入浴 大人600円〜",
+      "hours": "施設により異なる（夜は宿の灯り）",
+      "closed": "施設により異なる",
+      "access": "朝倉市杷木、大分道杷木ICから車で約5分",
+      "point": "筑後川に映る旅館の灯りで締める",
+      "photo": "07.jpg",
+      "tags": [
+        "屋内"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-26",
+      "city": "朝倉市",
+      "category": "温泉・サウナ"
+    }
+  ]
+}
