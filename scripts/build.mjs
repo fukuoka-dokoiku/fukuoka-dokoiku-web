@@ -381,8 +381,15 @@ ${posts.length ? `<section class="band band-navy band-videos" aria-labelledby="h
   <p class="band-link"><a href="${url(LIST_PATH)}" class="btn-band">特集一覧を見る${icon.arrow(14)}</a></p>` : '<p class="empty">特集はまもなく公開します。TikTok・Instagramをフォローしてお待ちください。</p>'}
 </section>`;
   const og = posts[0] && firstPhoto(posts[0]);
+  const ld = jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: CONFIG.site_name, alternateName: CONFIG.sns_name, url: abs('/'), inLanguage: 'ja' },
+      { '@type': 'Organization', name: CONFIG.site_name, url: abs('/'), logo: abs('/assets/logo.svg'), sameAs: [CONFIG.tiktok_profile, CONFIG.instagram_profile] },
+    ],
+  });
   return layout({
-    title: '', description: CONFIG.description, pathName: '/', body,
+    title: '', description: CONFIG.description, pathName: '/', body: body + ld,
     ogImage: og ? photoPath(posts[0], og) : '', hasPhotos: false, // トップには「写真はイメージです」を出さない（運用者の指示）
   });
 }
@@ -842,7 +849,7 @@ function spotsPage() {
 </section>
 ${crumbLd([['トップ', '/'], ['スポット一覧', SPOTS_PATH]])}`;
   return layout({
-    title: 'スポット一覧 福岡', description: `福岡のデート・おでかけスポット${spots.length}件の一覧。エリアや条件、キーワードで探せます。`,
+    title: 'スポット一覧 福岡', description: `福岡のデート・おでかけスポット${spots.length}か所の一覧。福岡市・北九州市・糸島など${citiesByCount().length}市町村から、エリア・ジャンル・無料・雨の日OKなどの条件やキーワードで探せます。料金目安・営業時間・地図つき。`,
     pathName: SPOTS_PATH, body, current: 'spots', hasPhotos: spots.some((sp) => sp.photo),
   });
 }
@@ -944,7 +951,7 @@ function areasIndex() {
   </div>
 </section>
 ${crumbLd([['トップ', '/'], ['エリア', AREA_PATH]])}`;
-  return layout({ title: 'エリアから探す', description: `福岡県${cities.length}市町村のデート・おでかけスポットをエリア別に探せます。`, pathName: AREA_PATH, body, current: 'area', hasPhotos: true });
+  return layout({ title: 'エリアから探す', description: `福岡県${cities.length}市町村のデート・おでかけスポットをエリア別に探せます。${cities.slice(0, 4).map((c) => `${c.city}${c.n}か所`).join('、')}など、料金目安・営業時間・地図つきで紹介しています。`, pathName: AREA_PATH, body, current: 'area', hasPhotos: true });
 }
 
 // ---------- 動画ページ（TikTok 埋め込みプレーヤー） ----------
