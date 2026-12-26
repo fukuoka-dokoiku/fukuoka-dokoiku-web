@@ -35,6 +35,14 @@ jobs:
         uses: actions/configure-pages@v5
       - name: データの形式をチェック
         run: node scripts/validate.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 写真の小さい版（幅360・720px）を作る。ページが軽くなり、スマホでも速く開く
+      - name: 写真の小さい版を作る
+        run: |
+          pip install --quiet pillow
+          python scripts/thumbs.py
       - name: サイトを生成
         run: node scripts/build.mjs
         env:

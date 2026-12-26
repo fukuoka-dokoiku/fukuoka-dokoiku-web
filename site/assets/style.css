@@ -713,3 +713,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .band, .sec { break-inside: avoid; }
 }
 .work-contact-btns .btn-primary { min-height: 50px; font-size: 15px; }
+
+/* ---------- タップしやすさ（見た目はそのまま、押せる範囲を広げる） ---------- */
+.header-link { display: inline-flex; align-items: center; min-height: 44px; }
+.icon-link { min-width: 40px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.chip-outline { min-height: 32px; display: inline-flex; align-items: center; }
+.band-more { min-height: 40px; display: inline-flex; align-items: center; }
+.sort button { height: 34px; }

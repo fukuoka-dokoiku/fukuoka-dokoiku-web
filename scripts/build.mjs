@@ -55,6 +55,28 @@ const ymdJa = (ymd) => {
   return `${y}年${m}月${d}日`;
 };
 const photoPath = (post, s) => `/photos/${post.id}/${s.photo}`;
+// ---------- 写真の小さい版（scripts/thumbs.py が .thumbs/ に作る。無ければ元の写真だけ） ----------
+const THUMB_DIR = path.join(ROOT, '.thumbs');
+const THUMB_W = [360, 720];
+const usedThumbs = new Set();
+const THUMB_WIDTHS = fs.existsSync(path.join(THUMB_DIR, 'widths.json')) ? JSON.parse(fs.readFileSync(path.join(THUMB_DIR, 'widths.json'), 'utf8')) : {};
+/** 表示される大きさ（CSS の幅）。srcset から端末に合う大きさを選ばせる */
+const SIZES = {
+  'toc-photo': '110px', 'rank-photo': '56px', 'related-photo': '140px', 'end-photo': '150px', 'video-photo': '140px',
+  'genre-img': '96px', 'spot-tile-photo': '(min-width: 720px) 220px, 45vw', 'area-tile-img': '(min-width: 720px) 220px, 45vw',
+  'spot-photo': '(min-width: 720px) 640px, 100vw', 'post-hero': '100vw', 'area-hero-img': '100vw', 'hero': '100vw',
+};
+/** 元の写真のパス（サイト内の /photos/... /assets/...）から srcset を作る */
+function srcsetOf(sitePath, cls = '') {
+  const rel = sitePath.replace(/^\//, '').replace(/\.jpg$/, '');
+  const have = THUMB_W.filter((w) => fs.existsSync(path.join(THUMB_DIR, `${rel}-w${w}.jpg`)));
+  if (!have.length) return '';
+  have.forEach((w) => usedThumbs.add(`${rel}-w${w}.jpg`));
+  const key = Object.keys(SIZES).find((k) => cls.split(/\s+/).includes(k));
+  const orig = THUMB_WIDTHS[rel] || 1080;
+  const set = [...have.filter((w) => w < orig).map((w) => `${url(`/t/${rel}-w${w}.jpg`)} ${w}w`), `${url(sitePath)} ${orig}w`].join(', ');
+  return ` srcset="${set}" sizes="${SIZES[key] || '(min-width: 720px) 33vw, 50vw'}"`;
+}
 const firstPhoto = (post) => post.spots.find((s) => s.photo);
 const wardsOf = (post) => [...new Set(post.spots.map((s) => placeLabel(s)))]; // 区（福岡市・北九州市）または市町村
 const mapUrl = (s) =>
@@ -83,7 +105,7 @@ function noImg(cls, s) {
 }
 function photo(post, s, cls, { eager = false, alt = '' } = {}) {
   if (!s || !s.photo) return noImg(cls, s && s.name ? s : null);
-  return `<div class="${cls}"><img src="${url(photoPath(post, s))}" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy" '}decoding="async"></div>`;
+  return `<div class="${cls}"><img src="${url(photoPath(post, s))}"${srcsetOf(photoPath(post, s), cls)} alt="${esc(alt)}" ${eager ? '' : 'loading="lazy" '}decoding="async"></div>`;
 }
 
 // ---------- 共通パーツ ----------
@@ -227,7 +249,7 @@ const BIG_LIST = CATEGORIES.map(([big]) => big);
 const genreCount = (big, pool = spots) => pool.filter((sp) => categoryOf(sp.info).big === big).length;
 const genreQuery = (big, extra = {}) => spotsQuery({ ...extra, cat: (CATEGORIES.find(([b]) => b === big)?.[1] || []).map((s) => `${big}/${s}`).join(',') });
 const img = (src, alt = '', cls = '', lazy = true) =>
-  src ? `<img src="${src}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${lazy ? ' loading="lazy"' : ''} decoding="async">` : '';
+  src ? `<img src="${src}"${srcsetOf(src.slice(BASE.length), cls)} alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${lazy ? ' loading="lazy"' : ''} decoding="async">` : '';
 
 /** 写真の上にラベルを重ねたエリアのカード */
 function areaTile({ href, photoSrc, name, en, n, small = false }) {
@@ -278,7 +300,7 @@ function topDiscover() {
   ${bandHead({ ic: icon.grid(20), label: 'Genre', title: 'ジャンルから探す', id: 'h-genre' })}
   <div class="genre-grid">
     ${genres.map(({ big, n }) => `<a href="${genreQuery(big)}" class="genre-item">
-      <span class="genre-photo">${img(genrePhoto(big))}</span>
+      <span class="genre-photo">${img(genrePhoto(big), '', 'genre-img')}</span>
       <span class="genre-name">${esc(big)}</span><span class="genre-n"><span class="num">${n}</span> spots</span>
     </a>`).join('\n    ')}
   </div>
@@ -305,7 +327,7 @@ function topPage() {
   const rankList = popular.length ? popular : posts.slice(0, 5);
   const body = `<section class="hero">
   <div class="hero-photo">
-    <img src="${url('/assets/hero-fukuoka.jpg')}" alt="福岡の街と博多湾を空から見た景色" width="1600" height="1067" fetchpriority="high" decoding="async">
+    <img src="${url('/assets/hero-fukuoka.jpg')}"${srcsetOf('/assets/hero-fukuoka.jpg', 'hero')} alt="福岡の街と博多湾を空から見た景色" width="1600" height="1067" fetchpriority="high" decoding="async">
   </div>
   <div class="hero-text">
     <p class="eyebrow eyebrow-light">Weekend in Fukuoka</p>
@@ -1038,6 +1060,12 @@ for (const p of posts) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(PHOTO_DIR, p.id, s.photo), dest);
   }
+}
+// 使った小さい版だけを dist/t/ にコピーする
+for (const rel of usedThumbs) {
+  const dest = path.join(OUT, 't', rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(path.join(THUMB_DIR, rel), dest);
 }
 write('.nojekyll', '');
 if (SITE_URL && !preview) {
