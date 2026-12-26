@@ -19,6 +19,82 @@
     });
   });
 
+  // ---------- 保存（ハート）：この端末の localStorage にだけ保存する ----------
+  var SAVE_KEY = 'wkd-saved-spots';
+  var readSaved = function () { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || []; } catch (e) { return []; } };
+  var writeSaved = function (list) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); } catch (e) {} };
+  var paintSaved = function () {
+    var ids = readSaved().map(function (x) { return x.id; });
+    $$('[data-save]').forEach(function (b) {
+      var d; try { d = JSON.parse(b.getAttribute('data-save')); } catch (e) { return; }
+      var on = ids.indexOf(d.id) >= 0;
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', d.name + (on ? 'の保存を外す' : 'を保存'));
+      var label = $('[data-save-label]', b);
+      if (label) label.textContent = on ? '保存済み' : '保存';
+    });
+    $$('[data-saved-count]').forEach(function (el) { el.textContent = ids.length ? String(ids.length) : ''; });
+  };
+  var toast = function (text, href) {
+    var t = $('#save-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'save-toast'; t.className = 'save-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = '';
+    t.appendChild(document.createTextNode(text));
+    if (href) { var a = document.createElement('a'); a.href = href; a.textContent = '一覧を見る'; t.appendChild(a); }
+    t.classList.add('is-on');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-save]');
+    if (!b) return;
+    e.preventDefault();
+    var d; try { d = JSON.parse(b.getAttribute('data-save')); } catch (err) { return; }
+    var list = readSaved();
+    var i = list.findIndex(function (x) { return x.id === d.id; });
+    if (i >= 0) { list.splice(i, 1); toast('保存を外しました'); } else { list.unshift(d); toast('保存しました', (document.querySelector('link[rel=icon]').getAttribute('href') || '').replace(/assets\/logo\.svg$/, 'saved/')); }
+    writeSaved(list);
+    paintSaved();
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'save/' + d.id, title: d.name, event: true });
+  });
+  paintSaved();
+  // 保存したスポットのページ
+  var savedList = $('#saved-list');
+  if (savedList) {
+    var drawSaved = function () {
+      var list = readSaved();
+      savedList.textContent = '';
+      $('#saved-empty').hidden = list.length > 0;
+      list.forEach(function (d) {
+        var li = document.createElement('li');
+        var wrap = document.createElement('div'); wrap.className = 'spot-tile-wrap';
+        var a = document.createElement('a'); a.className = 'spot-tile'; a.href = d.url;
+        var ph = document.createElement('span'); ph.className = 'spot-tile-photo-wrap';
+        var box = document.createElement('div'); box.className = 'spot-tile-photo' + (d.img ? '' : ' noimg');
+        if (d.img) { var im = document.createElement('img'); im.src = d.img; im.alt = ''; im.loading = 'lazy'; box.appendChild(im); }
+        else { var nm = document.createElement('span'); nm.className = 'noimg-name'; nm.textContent = d.name; box.appendChild(nm); box.style.setProperty('--dot', '#167da7'); }
+        ph.appendChild(box); a.appendChild(ph);
+        var n = document.createElement('span'); n.className = 'spot-tile-name'; n.textContent = d.name; a.appendChild(n);
+        var m = document.createElement('span'); m.className = 'spot-tile-meta'; m.textContent = d.place; a.appendChild(m);
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'heart'; btn.setAttribute('data-save', JSON.stringify(d)); btn.setAttribute('aria-pressed', 'true');
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+        wrap.appendChild(a); wrap.appendChild(btn); li.appendChild(wrap); savedList.appendChild(li);
+      });
+    };
+    drawSaved();
+    savedList.addEventListener('click', function () { setTimeout(drawSaved, 0); });
+  }
+
+  // ---------- 地図：タップしてから読み込む（ページを重くしない） ----------
+  $$('.map-box').forEach(function (box) {
+    var b = $('.map-load', box);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-map'); f.title = '地図'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.textContent = ''; box.appendChild(f); box.classList.add('is-loaded');
+    });
+  });
+
   // ---------- 特集ページ：いま見ているスポットの番号を光らせる ----------
   var navLinks = $$('[data-spot-nav]');
   if (navLinks.length && 'IntersectionObserver' in window) {

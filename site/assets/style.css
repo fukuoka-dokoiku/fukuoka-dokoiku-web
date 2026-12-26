@@ -769,3 +769,54 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .spot-more-info .checked { margin-top: 6px; }
 .spot .spot-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .spot .spot-links .btn-outline { justify-content: center; padding: 0 6px; font-size: 13px; gap: 4px; }
+
+/* ---------- 保存（ハート） ---------- */
+.spot-tile-wrap { position: relative; }
+.hscroll .spot-tile-wrap { width: 150px; flex: 0 0 auto; }
+.hscroll .spot-tile-wrap .spot-tile { width: auto; }
+.heart {
+  position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, 0.94); color: #5c6166; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+.heart[aria-pressed="true"], .btn-action[aria-pressed="true"] { color: #d6336c; }
+.heart[aria-pressed="true"] svg, .btn-action[aria-pressed="true"] svg { fill: currentColor; }
+.save-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 999px; background: #10232e; color: #fff;
+  font-family: var(--round); font-size: 13.5px; font-weight: 700; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.save-toast.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.save-toast a { color: #9fd8ee; }
+.spots-saved-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16); color: #fff; font-family: var(--round); font-size: 12.5px; font-weight: 700; text-decoration: none;
+}
+.spots-saved-link .num:not(:empty) { padding: 0 7px; border-radius: 999px; background: #fff; color: var(--blue); font-size: 11px; }
+.saved-note { font-size: 13px; line-height: 1.8; color: var(--sub); margin-bottom: 16px; }
+.saved-note svg { vertical-align: -2px; color: #d6336c; }
+.saved-empty { text-align: center; padding: 24px 0; color: var(--sub); font-size: 14px; }
+
+/* ---------- スポットページ ---------- */
+.spot-page-area { display: flex; align-items: center; gap: 4px; padding: 6px 20px 0; font-size: 13px; color: var(--sub); }
+.spot-page-area svg { color: var(--blue); }
+.spot-single .spot-photo { aspect-ratio: 4 / 3; max-height: 420px; }
+.spot-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 0; }
+.btn-action {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 0 8px; border: 1px solid var(--line); border-radius: 14px;
+  background: #fff; color: #0f5f80; font-family: var(--round); font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.btn-action:hover { border-color: var(--blue); color: #0f5f80; }
+.spot-single + .share-done, .spot-single .share-done { padding: 6px 16px 0; }
+.map-box { margin-top: 16px; border-radius: 18px; overflow: hidden; background: #eaf4f8; aspect-ratio: 4 / 3; max-height: 360px; }
+.map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-load {
+  width: 100%; height: 100%; border: 0; background: repeating-linear-gradient(45deg, #eaf4f8, #eaf4f8 12px, #e1eff5 12px, #e1eff5 24px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #0f5f80; cursor: pointer;
+  font-family: var(--round); font-size: 14px; font-weight: 700;
+}
+.map-load small { font-size: 11px; font-weight: 500; color: var(--sub); }
+.spot-single .spot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spot-single .spot-links .btn-outline { white-space: nowrap; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+.footer-links a { white-space: nowrap; margin: 0 !important; }

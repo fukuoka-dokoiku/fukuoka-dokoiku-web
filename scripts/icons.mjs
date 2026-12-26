@@ -26,6 +26,7 @@ const line = (size, body, sw = 2) =>
   svg(size, '0 0 24 24', body, ` fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`);
 export const search = (size = 18) => line(size, '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>');
 export const pin = (size = 15) => line(size, '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>');
+export const heart = (size = 18) => line(size, '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>');
 export const share = (size = 18) => line(size, '<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/>');
 export const grid = (size = 16) => line(size, '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>');
 export const list = (size = 16) => line(size, '<path d="M5 6h14M5 12h14M5 18h14"/>');

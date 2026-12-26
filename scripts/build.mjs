@@ -157,7 +157,7 @@ function footer(hasPhotos, hasAd = false) {
     <a href="${esc(CONFIG.instagram_profile)}" ${ext} class="sns-circle" aria-label="Instagramをフォロー">${icon.instagram(24)}</a>
   </div>
   <p class="footer-handle">${esc(CONFIG.handle)}</p>
-  <p class="footer-links"><a href="${url(LIST_PATH)}">特集一覧</a><a href="${url(SPOTS_PATH)}">スポット一覧</a><a href="${url('/about/')}">このサイトについて</a><a href="${url(WORK_PATH)}">お仕事のご依頼</a></p>
+  <p class="footer-links"><a href="${url(LIST_PATH)}">特集一覧</a><a href="${url(SPOTS_PATH)}">スポット一覧</a><a href="${url('/about/')}">このサイトについて</a><a href="${url(SAVED_PATH)}">保存したスポット</a><a href="${url(WORK_PATH)}">お仕事のご依頼</a></p>
   ${hasPhotos ? `<p class="footer-note">${esc(CONFIG.photo_notice)}。</p>` : ''}
   ${hasAd ? '<p class="footer-note">※このページには広告（アフィリエイトリンク・PR）を含みます。</p>' : ''}
   <p class="footer-copy">© ${esc(CONFIG.site_name)}</p>
@@ -687,19 +687,32 @@ function spotPage(sp) {
   const nearKey = placeKeys(s).at(-1);
   const nearby = spots.filter((o) => o.id !== sp.id && placeKeys(o.info).includes(nearKey)).slice(0, 8);
   const videos = [...new Map(sp.appearances.map((a) => [a.post.id, a.post])).values()];
+  const myCat = categoryKey(s);
+  const sameGenre = spots.filter((o) => o.id !== sp.id && categoryKey(o.info) === myCat && !nearby.includes(o))
+    .sort((a, b) => Number(!!b.photo) - Number(!!a.photo)).slice(0, 8);
+  const imgPath = sp.photo ? photoPath(sp.photo.post, { photo: sp.photo.file }) : '';
   const description = `${s.name}（${s.area}）の料金目安・営業時間・定休日・地図。${s.point}。${CONFIG.site_name}で紹介した福岡のおでかけスポットです。`;
   const body = `${pageHead({
     crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(SPOTS_PATH)}">スポット一覧</a><span aria-hidden="true">›</span><span>${esc(s.name)}</span>`,
     ic: icon.spot(14), label: 'Spot', title: esc(s.name),
   })}
-<p class="spot-page-area">${esc(s.area)} ・ ${esc(s.genre)}</p>
+<p class="spot-page-area">${icon.pin(13)}${esc(s.area)} ・ ${esc(s.genre)}</p>
 <section class="sec spot-page">
   <article class="spot spot-single">
-    ${sp.photo ? spotPhoto(sp, 'spot-photo', { eager: true, alt: `${s.name}のイメージ写真` }) : ''}
+    ${spotPhoto(sp, 'spot-photo', { eager: true, alt: `${s.name}のイメージ写真` })}
+    <div class="spot-actions">
+      ${saveButton(sp, 'btn-action')}
+      <button type="button" class="btn-action" data-share>${icon.share(18)}<span>共有</span></button>
+      <a href="${esc(mapUrl(s))}" ${ext} class="btn-action">${icon.pin(18)}<span>地図アプリ</span></a>
+    </div>
+    <p class="share-done" role="status" hidden>URLをコピーしました</p>
     <div class="spot-body">
       ${spotDetails(s)}
     </div>
   </article>
+  <div class="map-box" data-map="${esc(`https://maps.google.com/maps?q=${encodeURIComponent(s.map_query || s.name)}&output=embed&hl=ja`)}">
+    <button type="button" class="map-load">${icon.pin(18)}<span>タップして地図を表示</span><small>Googleマップを読み込みます</small></button>
+  </div>
 </section>
 
 <section class="band band-mint band-full" aria-labelledby="h-in-features">
@@ -722,6 +735,13 @@ function spotPage(sp) {
   </div>
 </section>
 
+${sameGenre.length ? `<section class="band band-mustard" aria-labelledby="h-same-genre">
+  ${bandHead({ ic: icon.grid(14), label: 'Same genre', title: `ほかの「${esc(categoryOf(s).small || categoryOf(s).big)}」`, id: 'h-same-genre', lead: '似たところも行く？' })}
+  <div class="hscroll">
+    ${sameGenre.map((o) => spotTile(o)).join('\n    ')}
+  </div>
+</section>` : ''}
+
 ${nearby.length ? `<section class="band band-blue" aria-labelledby="h-nearby">
   ${bandHead({ ic: icon.pin(14), label: 'Nearby', title: `${esc(ward)}のほかのスポット`, id: 'h-nearby' })}
   <div class="hscroll">
@@ -733,23 +753,37 @@ ${nearby.length ? `<section class="band band-blue" aria-labelledby="h-nearby">
   <p class="notes-label">${icon.info(13)}ご利用にあたって</p>
   ${sp.photo ? `<p>${esc(CONFIG.photo_notice)}。実際の様子とは異なる場合があります。</p>` : ''}
   <p>掲載情報は情報確認日時点のものです（複数の特集で紹介したスポットは、確認日がいちばん新しい情報を表示しています）。料金・営業時間・定休日は変更されることがあるため、お出かけ前に公式サイト等で最新情報をご確認ください。</p>
-</section>`;
+</section>
+${crumbLd([['トップ', '/'], ['スポット一覧', SPOTS_PATH], [s.name, spotPath(sp.id)]])}
+${jsonLd({
+    '@context': 'https://schema.org', '@type': 'TouristAttraction', name: s.name, description: s.point, url: abs(spotPath(sp.id)),
+    ...(imgPath ? { image: abs(imgPath) } : {}),
+    address: { '@type': 'PostalAddress', addressRegion: '福岡県', addressLocality: String(s.area).replace(/^福岡県/, ''), addressCountry: 'JP' },
+    isAccessibleForFree: isFree(s),
+    ...(s.official_url ? { sameAs: [s.official_url] } : {}),
+  })}`;
   return layout({
     title: `${s.name} 福岡`, description, pathName: spotPath(sp.id), body,
     ogImage: sp.photo ? photoPath(sp.photo.post, { photo: sp.photo.file }) : '',
   });
 }
 
+/** 保存（ハート）ボタン。保存先はその端末のブラウザだけ（localStorage）。ログイン不要 */
+function saveButton(sp, cls = 'heart') {
+  const img = sp.photo ? url(photoPath(sp.photo.post, { photo: sp.photo.file })) : '';
+  const data = { id: sp.id, name: sp.info.name, place: placeLabel(sp.info), url: url(spotPath(sp.id)), img };
+  return `<button type="button" class="${cls}" data-save='${esc(JSON.stringify(data))}' aria-pressed="false" aria-label="${esc(sp.info.name)}を保存">${icon.heart(18)}${cls === 'heart' ? '' : '<span data-save-label>保存</span>'}</button>`;
+}
 /** スポットの小さなカード（一覧・近くのスポットで共通） */
 function spotTile(sp) {
   const s = sp.info;
   const big = categoryOf(s).big;
-  return `<a href="${url(spotPath(sp.id))}" class="spot-tile">
+  return `<div class="spot-tile-wrap"><a href="${url(spotPath(sp.id))}" class="spot-tile">
       <span class="spot-tile-photo-wrap">${spotPhoto(sp, 'spot-tile-photo', { alt: '' })}<span class="spot-tile-cat" style="--dot: ${GENRE_COLORS[big] || '#5c6166'}">${esc(categoryOf(s).small || big)}</span></span>
       <span class="spot-tile-name">${esc(s.name)}</span>
       <span class="spot-tile-meta">${icon.pin(12)}${esc(placeLabel(s))}</span>
       <span class="spot-tile-price${isFree(s) ? ' is-free' : ''}">${esc(s.price)}</span>
-    </a>`;
+    </a>${saveButton(sp)}</div>`;
 }
 
 function spotsPage() {
@@ -760,6 +794,7 @@ function spotsPage() {
   <p class="spots-head-en">Spots</p>
   <h1 class="spots-head-title">スポット一覧</h1>
   <p class="spots-head-sub">TikTokで紹介した福岡のおでかけ先 <span class="num">${spots.length}</span>か所</p>
+  <a href="${url(SAVED_PATH)}" class="spots-saved-link">${icon.heart(15)}保存したスポット<span class="num" data-saved-count></span></a>
 </section>
 <section class="spots-search" aria-label="スポットを探す">
   <div class="search-card">
@@ -978,6 +1013,24 @@ ${GC ? `  <h2 class="sec-title sec-title-s">アクセス解析について</h2>
   return layout({ title: 'このサイトについて', description: CONFIG.description, pathName: '/about/', body });
 }
 
+// ---------- 保存したスポット（その端末に保存。中身は app.js が localStorage から描く） ----------
+const SAVED_PATH = '/saved/';
+function savedPage() {
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>保存したスポット</span>`,
+    ic: icon.heart(20), label: 'Saved', title: '保存したスポット', lead: '行きたいところリスト',
+  })}
+<section class="sec">
+  <p class="saved-note">スポットの${icon.heart(14)}を押すと、ここに保存されます。保存はこの端末のブラウザの中だけで、ログインは要りません。</p>
+  <ul class="spot-grid" id="saved-list"></ul>
+  <div class="saved-empty" id="saved-empty" hidden>
+    <p>まだ保存したスポットはありません。</p>
+    <p class="band-link"><a href="${url(SPOTS_PATH)}" class="btn-band">スポット一覧を見る${icon.arrow(14)}</a></p>
+  </div>
+</section>`;
+  return layout({ title: '保存したスポット', description: '保存した福岡のおでかけスポットの一覧。', pathName: SAVED_PATH, body, noindex: true });
+}
+
 // ---------- お仕事のご依頼（PR）・媒体資料 ----------
 const WORK_PATH = '/work/';
 function workPage() {
@@ -1080,6 +1133,7 @@ for (const { city } of citiesByCount()) write(`area/${CITY_SLUGS[city]}/index.ht
 for (const sp of spots) write(`s/${sp.id}/index.html`, spotPage(sp));
 write('about/index.html', aboutPage());
 write('work/index.html', workPage());
+write('saved/index.html', savedPage());
 write('404.html', notFoundPage());
 for (const p of posts) {
   write(`p/${slugOf(p)}/index.html`, postPage(p));

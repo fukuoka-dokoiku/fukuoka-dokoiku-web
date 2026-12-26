@@ -93,6 +93,13 @@ test('お手本データでサイトを生成できる', () => {
   assert.match(area, /"@type":"BreadcrumbList"/);
   assert.match(read('area/index.html'), /href="\/fukuoka-dokoiku-web\/area\/fukuoka\/"/);
   assert.match(read('sitemap.xml'), /\/area\/fukuoka\//);
+  // 保存（ハート）：カードと、スポットページのボタン、保存したスポットのページ
+  assert.match(read('spots/index.html'), /class="heart" data-save=/);
+  assert.match(read('saved/index.html'), /id="saved-list"/);
+  // スポットページ：タップで読み込む地図、構造化データ
+  const spotLd = read('s/sample-cafe-b/index.html');
+  assert.match(spotLd, /class="map-box" data-map="https:\/\/maps\.google\.com\/maps\?q=/);
+  assert.match(spotLd, /"@type":"TouristAttraction"/);
   // お仕事のご依頼（媒体資料）：数字・PR表記の方針・DMへの導線
   const work = read('work/index.html');
   assert.match(work, /お仕事のご依頼/);
