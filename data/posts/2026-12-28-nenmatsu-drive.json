@@ -1,0 +1,153 @@
+{
+  "id": "2026-12-28-nenmatsu-drive",
+  "title": "福岡 年末ドライブ7選",
+  "lead": "海の展望、山の眺望、清流と温泉。年末に車で巡りたい福岡のドライブスポットを集めました。",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2026-12-28T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "海ドライブ派？山ドライブ派？",
+  "question_options": [
+    "海ドライブ派",
+    "山ドライブ派"
+  ],
+  "spots": [
+    {
+      "spot_id": "hatsu-kaigan",
+      "name": "波津海岸",
+      "area": "岡垣町・原",
+      "genre": "海・海岸",
+      "price": "散策無料",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "岡垣町原、国道495号から車で約5分",
+      "point": "弓なりの砂浜と松原の海岸線",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.qsr.mlit.go.jp/n-michi/torupa/area/fukuokaken/kitakoku040.html",
+      "checked_at": "2026-12-26",
+      "city": "岡垣町",
+      "category": "海・ビーチ"
+    },
+    {
+      "spot_id": "natsuigahama-hamayu-park",
+      "name": "夏井ヶ浜はまゆう公園",
+      "area": "芦屋町・山鹿",
+      "genre": "公園・展望",
+      "price": "入園無料",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "芦屋町山鹿796-1、無料駐車場35台",
+      "point": "響愛の鐘から響灘を一望",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.town.ashiya.lg.jp/site/kanko/24397.html",
+      "checked_at": "2026-12-26",
+      "city": "芦屋町",
+      "category": "絶景・展望"
+    },
+    {
+      "spot_id": "orihata-jinja",
+      "name": "織幡神社",
+      "area": "宗像市・鐘崎",
+      "genre": "神社・展望",
+      "price": "参拝無料",
+      "hours": "参拝自由",
+      "closed": "なし",
+      "access": "宗像市鐘崎岬224、無料駐車場あり",
+      "point": "石段の先に漁港と玄界灘",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12513",
+      "checked_at": "2026-12-26",
+      "city": "宗像市",
+      "category": "神社"
+    },
+    {
+      "spot_id": "tachibanayama",
+      "name": "立花山",
+      "area": "新宮町・立花口",
+      "genre": "山・展望",
+      "price": "登山無料",
+      "hours": "登山自由",
+      "closed": "なし（石垣ルートは通行不可）",
+      "access": "新宮町立花口、登山者用無料駐車場あり",
+      "point": "山頂から玄界灘と福岡市街",
+      "photo": "04.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/spot/11611",
+      "checked_at": "2026-12-26",
+      "city": "新宮町",
+      "category": "山・滝・渓谷"
+    },
+    {
+      "spot_id": "inogawa-ino-park",
+      "name": "猪野川・猪野公園",
+      "area": "久山町・猪野",
+      "genre": "川・公園",
+      "price": "散策無料（夏休み駐車500円）",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "久山町猪野、駐車場約60台",
+      "point": "清流と赤い橋、山あいの静けさ",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.town.hisayama.fukuoka.jp/soshiki/keiei_design/gyomu/kanko_joho/kanko_spot/leisure/724.html",
+      "checked_at": "2026-12-26",
+      "city": "久山町",
+      "category": "公園"
+    },
+    {
+      "spot_id": "tenpaizan",
+      "name": "天拝山",
+      "area": "筑紫野市・武蔵",
+      "genre": "山・展望",
+      "price": "登山無料",
+      "hours": "登山自由",
+      "closed": "なし",
+      "access": "筑紫野市武蔵、天拝公園駐車場あり",
+      "point": "山頂展望台から博多湾まで一望",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://yokanavi.com/spots/27182",
+      "checked_at": "2026-12-26",
+      "city": "筑紫野市",
+      "category": "山・滝・渓谷"
+    },
+    {
+      "spot_id": "wakita-onsen",
+      "name": "脇田温泉",
+      "area": "宮若市・脇田",
+      "genre": "温泉",
+      "price": "日帰り入浴 大人900円〜",
+      "hours": "湯乃禅の里 11:00〜22:30",
+      "closed": "水曜（施設により異なる）",
+      "access": "宮若市脇田、九州道若宮ICから車で約10分",
+      "point": "犬鳴川沿いの湯の里で締める",
+      "photo": "07.jpg",
+      "tags": [
+        "屋内"
+      ],
+      "official_url": "https://tabitabi-japan.net/articles/fukuoka-wakita-onsen",
+      "checked_at": "2026-12-26",
+      "city": "宮若市",
+      "category": "温泉・サウナ"
+    }
+  ]
+}
