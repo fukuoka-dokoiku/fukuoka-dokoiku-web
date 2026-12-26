@@ -19,6 +19,22 @@
     });
   });
 
+  // ---------- 特集ページ：いま見ているスポットの番号を光らせる ----------
+  var navLinks = $$('[data-spot-nav]');
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    var mark = function (n) {
+      navLinks.forEach(function (a) {
+        var on = a.getAttribute('data-spot-nav') === n;
+        a.classList.toggle('is-current', on);
+        if (on && a.parentNode.scrollTo) a.parentNode.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+      });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id.replace('spot-', '')); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('.spot[id^="spot-"]').forEach(function (el) { io.observe(el); });
+  }
+
   // ---------- シーンで探す（トップのタブ） ----------
   var sceneTabs = $$('.scene-tabs [role="tab"]');
   var pickScene = function (t, focus) {

@@ -45,7 +45,9 @@ test('お手本データでサイトを生成できる', () => {
 
   const post = read('p/sample-date/index.html');
   assert.match(post, /スポットを比べる/);
-  assert.match(post, /<td>(<span class="num">)?—/);  // close_time / end_date がない行は —
+  assert.match(post, /class="compare-list"/);        // 比べる：表ではなく1行ずつのリスト（スポット名が1文字ずつ折り返さない）
+  assert.match(post, /class="spot-nav"/);            // スクロールしても上に残る番号ナビ
+  assert.match(post, /"@type":"ItemList"/);
   assert.match(post, /屋内派/);
   assert.match(post, /地下鉄〇〇駅から徒歩5分/);
   assert.match(post, /label label-end/);

@@ -522,15 +522,38 @@ function related(post) {
 }
 
 function spotCard(post, s, i) {
+  const labels = spotTags(s).map((t) => `<span class="label${t === '無料' ? ' label-free' : ''}">${esc(t)}</span>`);
+  if (s.end_date && s.end_date >= today) labels.push(`<span class="label label-end">${num(md(s.end_date))}まで</span>`);
+  const more = [
+    ['定休日', esc(s.closed)],
+    s.access && ['アクセス', esc(s.access)],
+    s.address && ['住所', esc(s.address)],
+  ].filter(Boolean);
   return `<article class="spot" id="spot-${i + 1}">
-  ${s.photo ? `<a href="${url(spotPath(s.spot_id))}" class="spot-photo-link" tabindex="-1" aria-hidden="true">${photo(post, s, 'spot-photo', { alt: '' })}</a>` : ''}
+  <a href="${url(spotPath(s.spot_id))}" class="spot-photo-link" tabindex="-1" aria-hidden="true">${photo(post, s, 'spot-photo', { alt: '' })}<span class="spot-photo-num">${i + 1}</span></a>
   <div class="spot-body">
-    <div class="spot-head">
-      <span class="spot-num">${i + 1}</span>
-      <div><h3 class="spot-name"><a href="${url(spotPath(s.spot_id))}">${esc(s.name)}</a></h3><p class="spot-area">${esc(s.area)} ・ ${esc(s.genre)}</p></div>
+    <h3 class="spot-name"><a href="${url(spotPath(s.spot_id))}">${esc(s.name)}</a></h3>
+    <p class="spot-area">${icon.pin(12)}${esc(placeLabel(s))} ・ ${esc(s.genre)}</p>
+    ${labels.length ? `<div class="labels">${labels.join('')}</div>` : ''}
+    <p class="spot-point">${esc(s.point)}</p>
+    <dl class="spot-info spot-info-key">
+      <div><dt>料金目安</dt><dd${isFree(s) ? ' class="free"' : ''}>${esc(s.price)}</dd></div>
+      <div><dt>営業時間</dt><dd>${esc(s.hours)}</dd></div>
+    </dl>
+    <details class="spot-more-info">
+      <summary>定休日・アクセスなど</summary>
+      <dl class="spot-info">
+        ${more.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n        ')}
+      </dl>
+      ${s.note ? `<p class="spot-note">※${esc(s.note)}</p>` : ''}
+      <p class="checked">情報確認日：${ymdJa(s.checked_at)}</p>
+    </details>
+    <div class="spot-links">
+      <a href="${esc(mapUrl(s))}" ${ext} class="btn-outline">${icon.pin(15)}地図</a>
+      ${s.official_url ? `<a href="${esc(s.official_url)}" ${ext} class="btn-outline">公式サイト</a>` : ''}
+      <a href="${url(spotPath(s.spot_id))}" class="btn-outline">詳しく${icon.arrow(13)}</a>
     </div>
-    ${spotDetails(s)}
-    <p class="spot-more"><a href="${url(spotPath(s.spot_id))}">${esc(s.name)}のページを見る${icon.arrow(14)}</a></p>
+    ${bookingLinks(s.spot_id)}
   </div>
 </article>`;
 }
@@ -603,18 +626,20 @@ function postPage(post) {
 
 <section class="band band-sand band-full" aria-labelledby="h-compare">
   ${bandHead({ ic: icon.scale(14), label: 'Compare', title: `${post.spots.length}スポットを比べる`, id: 'h-compare', desc: '料金・何時まで・終了日をひと目で' })}
-  <div class="table-wrap">
-    <table class="compare">
-      <thead><tr><th scope="col">スポット</th><th scope="col">料金</th><th scope="col">まで</th><th scope="col">終了</th></tr></thead>
-      <tbody>
-        ${post.spots.map((s, i) => `<tr><th scope="row"><a href="#spot-${i + 1}"><span class="num">${i + 1}</span>${esc(s.name)}</a></th><td class="${isFree(s) ? 'free' : ''}">${esc(s.price)}</td><td>${s.close_time ? num(s.close_time) : '—'}</td><td>${s.end_date ? num(md(s.end_date)) : '—'}</td></tr>`).join('\n        ')}
-      </tbody>
-    </table>
-  </div>
+  <ol class="compare-list">
+    ${post.spots.map((s, i) => `<li><a href="#spot-${i + 1}" class="compare-row">
+      <span class="compare-num">${i + 1}</span>
+      <span class="compare-main"><span class="compare-name">${esc(s.name)}</span><span class="compare-area">${esc(placeLabel(s))}</span></span>
+      <span class="compare-side"><span class="compare-price${isFree(s) ? ' free' : ''}">${esc(s.price)}</span>${s.close_time || s.end_date ? `<span class="compare-time">${s.close_time ? `${num(s.close_time)}まで` : ''}${s.close_time && s.end_date ? ' ・ ' : ''}${s.end_date ? `${num(md(s.end_date))}終了` : ''}</span>` : ''}</span>
+    </a></li>`).join('\n    ')}
+  </ol>
 </section>
 
 <section class="band band-cream band-full" aria-labelledby="h-spots">
   ${bandHead({ ic: icon.spot(14), label: 'Spots', title: 'スポット詳細', id: 'h-spots', desc: '料金・営業時間・定休日・地図' })}
+  <nav class="spot-nav" aria-label="スポットの番号">
+    ${post.spots.map((s, i) => `<a href="#spot-${i + 1}" data-spot-nav="${i + 1}"><span class="num">${i + 1}</span>${esc(s.name.length > 7 ? `${s.name.slice(0, 7)}…` : s.name)}</a>`).join('\n    ')}
+  </nav>
   <div class="spots">
   ${post.spots.map((s, i) => spotCard(post, s, i)).join('\n  ')}
   </div>
@@ -639,7 +664,12 @@ ${rel.length ? `<section class="band band-mint band-full" aria-labelledby="h-rel
   <p class="notes-label">${icon.info(13)}ご利用にあたって</p>
   ${hero ? `<p>${esc(CONFIG.photo_notice)}。実際の様子とは異なる場合があります。</p>` : ''}
   <p>掲載情報は各スポットの情報確認日時点のものです。料金・営業時間・定休日は変更されることがあるため、お出かけ前に公式サイト等で最新情報をご確認ください。</p>
-</section>`;
+</section>
+${crumbLd([['トップ', '/'], ['特集', LIST_PATH], [post.title, postPath(post)]])}
+${jsonLd({
+    '@context': 'https://schema.org', '@type': 'ItemList', name: post.title, numberOfItems: post.spots.length,
+    itemListElement: post.spots.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(spotPath(s.spot_id)) })),
+  })}`;
   return layout({
     title: post.title, description, pathName: postPath(post), body, ogType: 'article',
     ogImage: hero ? photoPath(post, hero) : '',
