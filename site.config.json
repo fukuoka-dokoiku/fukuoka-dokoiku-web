@@ -40,5 +40,49 @@
     "温泉・リラックス": "assets/genre/onsen.jpg",
     "アウトドア・体験": "assets/genre/outdoor.jpg"
   },
-  "_area_photos_note": "area_photos / genre_photos / area_hero: エリア・ジャンルのカードとエリア別ページの写真（リポジトリ内のパス）。書いていないエリアは、そのエリアでいちばん多く紹介したスポットの写真を使う"
+  "_area_photos_note": "area_photos / genre_photos / area_hero: エリア・ジャンルのカードとエリア別ページの写真（リポジトリ内のパス）。書いていないエリアは、そのエリアでいちばん多く紹介したスポットの写真を使う",
+  "booking": {},
+  "_booking_note": "booking: 予約・チケットのアフィリエイトリンク。スポットの spot_id ごとに [{\"label\": \"入場券を予約（アソビュー）\", \"url\": \"https://...\"}] を並べる。スポットのページと特集の詳細に「PR」付きのボタンで出る",
+  "media_kit": {
+    "as_of": "2026-12-26",
+    "tiktok_followers": 657,
+    "tiktok_likes": 7937,
+    "tiktok_videos": 63,
+    "instagram_followers": null,
+    "best": [
+      {
+        "title": "福岡 夜デートスポット7選",
+        "plays": 3408,
+        "saves": 44,
+        "likes": 62
+      },
+      {
+        "title": "福岡 ドライブスポット7選",
+        "plays": 1949,
+        "saves": 21,
+        "likes": 38
+      },
+      {
+        "title": "福岡 冬の絶景スポット7選",
+        "plays": 948,
+        "saves": 8,
+        "likes": 10
+      }
+    ],
+    "menu": [
+      {
+        "name": "TikTok・Instagram 紹介動画",
+        "desc": "「福岡〇〇7選」の1スポットとして、またはお店・施設だけを紹介する動画を投稿します。",
+        "price": "ご相談ください"
+      },
+      {
+        "name": "サイト（WKD FUKUOKA）への掲載",
+        "desc": "スポットのページに、料金・営業時間・地図とあわせて掲載します。動画の公開後も検索から見つけてもらえます。",
+        "price": "ご相談ください"
+      }
+    ]
+  },
+  "_media_kit_note": "media_kit: お仕事依頼ページ（/work/）の数字。as_of の日付とあわせて月に1回ほど更新する。instagram_followers が null なら表示しない。menu の price は料金表示（未定なら「ご相談ください」）",
+  "google_site_verification": "",
+  "_google_site_verification_note": "google_site_verification: Google Search Console の「HTMLタグ」で確認するときの content の値（例: abc123...）。空なら出さない"
 }

@@ -126,7 +126,7 @@ function header(current) {
 </header>`;
 }
 
-function footer(hasPhotos) {
+function footer(hasPhotos, hasAd = false) {
   return `<footer class="site-footer">
   ${brand(44, 'brand brand-footer')}
   <p class="footer-text">「${esc(CONFIG.sns_name)}」で毎日、<br>福岡のおでかけ先を紹介しています</p>
@@ -135,8 +135,9 @@ function footer(hasPhotos) {
     <a href="${esc(CONFIG.instagram_profile)}" ${ext} class="sns-circle" aria-label="Instagramをフォロー">${icon.instagram(24)}</a>
   </div>
   <p class="footer-handle">${esc(CONFIG.handle)}</p>
-  <p class="footer-links"><a href="${url(LIST_PATH)}">特集一覧</a><a href="${url(SPOTS_PATH)}">スポット一覧</a><a href="${url('/about/')}">このサイトについて</a></p>
+  <p class="footer-links"><a href="${url(LIST_PATH)}">特集一覧</a><a href="${url(SPOTS_PATH)}">スポット一覧</a><a href="${url('/about/')}">このサイトについて</a><a href="${url(WORK_PATH)}">お仕事のご依頼</a></p>
   ${hasPhotos ? `<p class="footer-note">${esc(CONFIG.photo_notice)}。</p>` : ''}
+  ${hasAd ? '<p class="footer-note">※このページには広告（アフィリエイトリンク・PR）を含みます。</p>' : ''}
   <p class="footer-copy">© ${esc(CONFIG.site_name)}</p>
 </footer>`;
 }
@@ -160,6 +161,7 @@ function layout({ title, description, pathName, body, current = '', ogType = 'we
 ${ogImage ? `<meta property="og:image" content="${esc(abs(ogImage))}">` : ''}
 <meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#167da7">
+${CONFIG.google_site_verification ? `<meta name="google-site-verification" content="${esc(CONFIG.google_site_verification)}">` : ''}
 ${SITE_URL ? `<link rel="canonical" href="${esc(abs(pathName))}">` : ''}
 ${preview || noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${url('/assets/logo.svg')}" type="image/svg+xml">
@@ -175,7 +177,7 @@ ${header(current)}
 <main>
 ${body}
 </main>
-${footer(hasPhotos)}
+${footer(hasPhotos, body.includes('data-pr="1"'))}
 ${analyticsTag}
 </body>
 </html>
@@ -511,6 +513,14 @@ function spotCard(post, s, i) {
 </article>`;
 }
 
+/** 予約・チケットのアフィリエイトリンク（site.config.json の booking）。「PR」を明示し、rel="sponsored" を付ける */
+function bookingLinks(spotId) {
+  const list = ((CONFIG.booking || {})[spotId] || []).filter((b) => b && /^https:\/\//.test(b.url || ''));
+  if (!list.length) return '';
+  return `<div class="booking" data-pr="1">
+      ${list.map((b) => `<a href="${esc(b.url)}" target="_blank" rel="sponsored noopener" class="btn-booking"><span class="pr-badge">PR</span>${esc(b.label || '予約・チケット')}${icon.external(13)}</a>`).join('\n      ')}
+    </div>`;
+}
 /** スポットの詳細（ラベル・ポイント・料金などの表・地図／公式サイト・確認日）。特集ページとスポットページで共通 */
 function spotDetails(s) {
   const labels = spotTags(s).map((t) => `<span class="label${t === '無料' ? ' label-free' : ''}">${esc(t)}</span>`);
@@ -532,6 +542,7 @@ function spotDetails(s) {
       <a href="${esc(mapUrl(s))}" ${ext} class="btn-outline">${icon.pin(15)}地図で開く</a>
       ${s.official_url ? `<a href="${esc(s.official_url)}" ${ext} class="btn-outline">公式サイト</a>` : ''}
     </div>
+    ${bookingLinks(s.spot_id)}
     <p class="checked">情報確認日：${ymdJa(s.checked_at)}</p>`;
 }
 
@@ -908,9 +919,87 @@ ${GC ? `  <h2 class="sec-title sec-title-s">アクセス解析について</h2>
 ` : ''}  <h2 class="sec-title sec-title-s">動画の再生について</h2>
   <p>動画ページでは、TikTokが提供する埋め込みプレーヤーで動画を再生しています。プレーヤーの利用には<a href="https://www.tiktok.com/legal/page/global/privacy-policy/ja" ${ext}>TikTokのプライバシーポリシー</a>が適用されます。</p>
   <h2 class="sec-title sec-title-s">掲載内容の修正・掲載のご相談</h2>
-  <p>情報の誤りのご指摘や掲載に関するご相談は、TikTokまたはInstagramのDMからご連絡ください。</p>
+  <p>情報の誤りのご指摘や掲載に関するご相談は、TikTokまたはInstagramのDMからご連絡ください。紹介・掲載のご依頼は「<a href="${url(WORK_PATH)}">お仕事のご依頼</a>」をご覧ください。</p>
+  <h2 class="sec-title sec-title-s">広告（PR）について</h2>
+  <p>ご依頼を受けて紹介する場合は、動画・サイトともに「PR」と明記します。また、一部のページには予約・チケットサイトへのアフィリエイトリンク（「PR」と表示）を掲載することがあり、そこから予約があった場合に紹介料を受け取ることがあります。掲載するスポットや内容は、紹介料の有無にかかわらず編集方針にもとづいて選んでいます。</p>
 </section>`;
   return layout({ title: 'このサイトについて', description: CONFIG.description, pathName: '/about/', body });
+}
+
+// ---------- お仕事のご依頼（PR）・媒体資料 ----------
+const WORK_PATH = '/work/';
+function workPage() {
+  const mk = CONFIG.media_kit || {};
+  const fmt = (n) => Number(n).toLocaleString('ja-JP');
+  const stats = [
+    mk.tiktok_followers != null && ['TikTok フォロワー', fmt(mk.tiktok_followers), '人'],
+    mk.tiktok_likes != null && ['TikTok いいね合計', fmt(mk.tiktok_likes), ''],
+    mk.instagram_followers != null && ['Instagram フォロワー', fmt(mk.instagram_followers), '人'],
+    ['紹介したスポット', fmt(spots.length), 'か所'],
+    ['特集', fmt(posts.length), '本'],
+    ['掲載エリア', fmt(citiesByCount().length), '市町村'],
+  ].filter(Boolean);
+  const ymd = mk.as_of ? ymdJa(mk.as_of) : '';
+  const body = `${pageHead({
+    crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><span>お仕事のご依頼</span>`,
+    ic: icon.chat(20), label: 'For business', title: 'お仕事のご依頼', lead: '紹介のご相談はこちら',
+  })}
+<section class="sec prose work-intro">
+  <p>「${esc(CONFIG.sns_name)}」（${esc(CONFIG.handle)}）は、福岡のデート・おでかけ先を毎日紹介しているTikTok・Instagramアカウントです。紹介したスポットは、このサイト「${esc(CONFIG.site_name)}」に料金・営業時間・地図とあわせて掲載し、動画を見たあとに「行く」ための情報まで届けています。</p>
+  <p>お店・施設・イベントの紹介のご依頼を受け付けています。</p>
+  <p class="work-print"><button type="button" class="btn-band" onclick="window.print()">媒体資料として印刷・PDF保存</button></p>
+</section>
+
+<section class="sec" aria-labelledby="h-work-stats">
+  ${bandHead({ ic: icon.sparkle(20), label: 'Numbers', title: '数字で見る', id: 'h-work-stats', lead: 'どれくらい届く？', desc: ymd ? `${ymd}時点` : '' })}
+  <div class="work-stats">
+    ${stats.map(([k, v, u]) => `<div class="work-stat"><span class="num">${v}</span><span class="work-stat-u">${u}</span><span class="work-stat-k">${k}</span></div>`).join('\n    ')}
+  </div>
+</section>
+
+${(mk.best || []).length ? `<section class="sec" aria-labelledby="h-work-best">
+  ${bandHead({ ic: icon.film(20), label: 'Top videos', title: '反応のよかった動画', id: 'h-work-best', lead: 'どんな投稿が見られてる？', desc: '「保存」は、あとで行くために残してくれた人の数です' })}
+  <ol class="work-best">
+    ${mk.best.map((b) => `<li><span class="work-best-title">${esc(b.title)}</span><span class="work-best-nums">再生 <span class="num">${fmt(b.plays)}</span> ・ 保存 <span class="num">${fmt(b.saves)}</span> ・ いいね <span class="num">${fmt(b.likes)}</span></span></li>`).join('\n    ')}
+  </ol>
+</section>` : ''}
+
+<section class="band band-mustard band-full" aria-labelledby="h-work-menu">
+  ${bandHead({ ic: icon.list(20), label: 'Menu', title: 'できること', id: 'h-work-menu', lead: 'どう紹介する？' })}
+  <div class="work-menu">
+    ${(mk.menu || []).map((m) => `<div class="work-menu-item"><p class="work-menu-name">${esc(m.name)}</p><p class="work-menu-desc">${esc(m.desc)}</p><p class="work-menu-price">${esc(m.price || 'ご相談ください')}</p></div>`).join('\n    ')}
+  </div>
+</section>
+
+<section class="sec prose" aria-labelledby="h-work-flow">
+  ${bandHead({ ic: icon.clock(20), label: 'Flow', title: 'ご依頼の流れ', id: 'h-work-flow', lead: 'どう進む？' })}
+  <ol class="work-flow">
+    <li><b>DMでご連絡</b>：TikTokまたはInstagramのDMで、お店・施設の名前と、紹介してほしい内容をお送りください。</li>
+    <li><b>内容・日程のご相談</b>：紹介の形（7選の1スポット／単独紹介）と投稿日を決めます。</li>
+    <li><b>情報・写真のご提供</b>：料金・営業時間・定休日と、使ってよい写真をいただきます。</li>
+    <li><b>投稿・掲載</b>：「PR」と明記して投稿し、このサイトにも掲載します。</li>
+    <li><b>結果のご報告</b>：投稿から1週間後の再生数・保存数などをお伝えします。</li>
+  </ol>
+</section>
+
+<section class="band band-cream band-full" aria-labelledby="h-work-policy">
+  ${bandHead({ ic: icon.info(20), label: 'Policy', title: '大切にしていること', id: 'h-work-policy', lead: 'ご依頼の前に' })}
+  <ul class="work-policy">
+    <li>ご依頼による投稿には、動画・キャプション・サイトのすべてに「PR」と明記します（景品表示法のステルスマーケティング規制に沿った表示です）。</li>
+    <li>見てくれる人が実際に行って「よかった」と思えることを大切にしています。内容によってはお受けできない場合があります。</li>
+    <li>料金・営業時間などの情報は、確認日とあわせて正確に掲載します。</li>
+  </ul>
+</section>
+
+<section class="sec work-contact" aria-labelledby="h-work-contact">
+  ${bandHead({ ic: icon.chat(20), label: 'Contact', title: 'お問い合わせ', id: 'h-work-contact', lead: 'まずはお気軽に' })}
+  <div class="work-contact-btns">
+    <a href="${esc(CONFIG.tiktok_profile)}" ${ext} class="btn-primary">${icon.tiktok(18)}TikTokのDMで相談</a>
+    <a href="${esc(CONFIG.instagram_profile)}" ${ext} class="btn-primary btn-ig">${icon.instagram(18)}InstagramのDMで相談</a>
+  </div>
+</section>
+${crumbLd([['トップ', '/'], ['お仕事のご依頼', WORK_PATH]])}`;
+  return layout({ title: 'お仕事のご依頼（PR・掲載）', description: `福岡のおでかけアカウント「${CONFIG.sns_name}」への紹介・掲載のご依頼について。数字・できること・ご依頼の流れ。`, pathName: WORK_PATH, body, current: 'work' });
 }
 
 function notFoundPage() {
@@ -938,6 +1027,7 @@ write('area/index.html', areasIndex());
 for (const { city } of citiesByCount()) write(`area/${CITY_SLUGS[city]}/index.html`, areaPage(city));
 for (const sp of spots) write(`s/${sp.id}/index.html`, spotPage(sp));
 write('about/index.html', aboutPage());
+write('work/index.html', workPage());
 write('404.html', notFoundPage());
 for (const p of posts) {
   write(`p/${slugOf(p)}/index.html`, postPage(p));
@@ -951,7 +1041,7 @@ for (const p of posts) {
 }
 write('.nojekyll', '');
 if (SITE_URL && !preview) {
-  const urls = ['/', LIST_PATH, SPOTS_PATH, AREA_PATH, ...citiesByCount().map(({ city }) => areaPath(city)), '/about/', ...posts.flatMap((p) => (videoIdOf(p) ? [postPath(p), videoPath(p)] : [postPath(p)])), ...spots.map((sp) => spotPath(sp.id))];
+  const urls = ['/', LIST_PATH, SPOTS_PATH, AREA_PATH, ...citiesByCount().map(({ city }) => areaPath(city)), '/about/', WORK_PATH, ...posts.flatMap((p) => (videoIdOf(p) ? [postPath(p), videoPath(p)] : [postPath(p)])), ...spots.map((sp) => spotPath(sp.id))];
   write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

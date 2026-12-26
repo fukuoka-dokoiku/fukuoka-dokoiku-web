@@ -91,6 +91,12 @@ test('お手本データでサイトを生成できる', () => {
   assert.match(area, /"@type":"BreadcrumbList"/);
   assert.match(read('area/index.html'), /href="\/fukuoka-dokoiku-web\/area\/fukuoka\/"/);
   assert.match(read('sitemap.xml'), /\/area\/fukuoka\//);
+  // お仕事のご依頼（媒体資料）：数字・PR表記の方針・DMへの導線
+  const work = read('work/index.html');
+  assert.match(work, /お仕事のご依頼/);
+  assert.match(work, /class="work-stats"/);
+  assert.match(work, /ステルスマーケティング/);
+  assert.match(read('index.html'), /href="\/fukuoka-dokoiku-web\/work\/"/);
   // スポット個別ページ・スポット一覧
   const spotHtml = read('s/sample-cafe-b/index.html');
   assert.match(spotHtml, /<title>サンプル珈琲店 福岡｜WKD FUKUOKA/);                      // SEOタイトル＝スポット名＋福岡

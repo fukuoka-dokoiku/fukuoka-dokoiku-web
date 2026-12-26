@@ -672,3 +672,44 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toc-photo.noimg .noimg-name, .end-photo.noimg .noimg-name { font-size: 12px; }
 .toc-photo.noimg .noimg-note { display: none; }
 .toc-photo.noimg .noimg-logo svg { width: 26px; height: 26px; }
+
+/* ---------- 予約リンク（アフィリエイト・PR） ---------- */
+.booking { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.btn-booking {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 14px; border-radius: 12px;
+  background: #fbf3d9; border: 1px solid #ecd9a0; color: #6b4f12; font-family: var(--round); font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.btn-booking:hover { background: #f6e9bf; color: #6b4f12; }
+.pr-badge { padding: 1px 6px; border-radius: 4px; background: #8a6a1f; color: #fff; font-family: var(--latin); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; }
+
+/* ---------- お仕事のご依頼・媒体資料 ---------- */
+.work-print { margin-top: 14px; }
+.work-print .btn-band { border: 0; cursor: pointer; background: var(--blue); }
+.work-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.work-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; padding: 14px; border-radius: 14px; background: #eaf4f8; }
+.work-stat .num { font-size: 26px; color: #0f5f80; line-height: 1.2; }
+.work-stat-u { font-size: 12px; color: #0f5f80; font-weight: 700; }
+.work-stat-k { flex-basis: 100%; font-size: 11.5px; color: var(--sub); }
+.work-best { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: wb; }
+.work-best li { counter-increment: wb; position: relative; padding: 12px 14px 12px 46px; border: 1px solid var(--line); border-radius: 12px; }
+.work-best li::before { content: counter(wb); position: absolute; left: 14px; top: 12px; font-family: var(--latin); font-size: 20px; font-weight: 800; color: var(--gold-ink, #8a6a1f); }
+.work-best-title { display: block; font-family: var(--round); font-weight: 700; font-size: 14px; }
+.work-best-nums { font-size: 12px; color: var(--sub); }
+.work-best-nums .num { color: var(--ink); }
+.work-menu { display: flex; flex-direction: column; gap: 10px; }
+.work-menu-item { padding: 14px; border-radius: 14px; background: #fff; }
+.work-menu-name { font-family: var(--round); font-weight: 700; font-size: 15px; color: #6b4f12; }
+.work-menu-desc { margin-top: 4px; font-size: 13px; line-height: 1.8; }
+.work-menu-price { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: #8a6a1f; }
+.work-flow { padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.8; }
+.work-policy { padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8; }
+.work-contact-btns { display: flex; flex-direction: column; gap: 10px; }
+.work-contact-btns .btn-primary { justify-content: center; gap: 8px; }
+.btn-ig { background: #c13584; }
+.btn-ig:hover { background: #a02a6e; }
+@media print {
+  .site-header, .site-footer, .work-print, .breadcrumb, .preview-bar { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .band, .sec { break-inside: avoid; }
+}
+.work-contact-btns .btn-primary { min-height: 50px; font-size: 15px; }
