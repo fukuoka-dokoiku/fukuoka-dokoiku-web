@@ -1,0 +1,151 @@
+{
+  "id": "2027-01-02-cafe",
+  "title": "福岡 カフェ7選",
+  "lead": "あまおうパフェ、大濠プリン、サイフォンコーヒー、まん丸パンケーキ、海辺の和スイーツ、アンティークカフェ、木組みのコンセプトストア。三が日営業を確認した福岡のカフェを集めました。",
+  "theme": "seasonal",
+  "status": "approved",
+  "publish_at": "2027-01-02T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "パフェ派？パンケーキ派？",
+  "question_options": [
+    "パフェ派",
+    "パンケーキ派"
+  ],
+  "spots": [
+    {
+      "access": "博多駅直結、アミュプラザ博多9F",
+      "area": "福岡市博多区・博多駅",
+      "city": "福岡市",
+      "closed": "アミュプラザ博多に準ずる（1/1休業）",
+      "genre": "フルーツパフェ・パンケーキ",
+      "hours": "11:00〜22:00（1/2〜通常営業）",
+      "name": "キャンベル・アーリー 博多店",
+      "official_url": "http://nangoku-f.co.jp/",
+      "point": "あまおう約10粒のプリンセスパフェ",
+      "price": "あまおうパフェ2,300円〜",
+      "spot_id": "campbell-early-hakata",
+      "tags": [
+        "屋内"
+      ],
+      "ward": "博多区",
+      "photo": "01.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "access": "大濠公園駅から徒歩約3分",
+      "area": "福岡市中央区・大濠",
+      "city": "福岡市",
+      "closed": "なし",
+      "genre": "コーヒー・プリン",
+      "hours": "8:00〜20:00（1/1は10:00〜18:00）",
+      "name": "FUK COFFEE Parks",
+      "official_url": "https://fuk-coffee.net/",
+      "point": "大濠プリンと飛行機モチーフ",
+      "price": "ラテ650円・大濠プリン550円",
+      "spot_id": "fuk-coffee-parks",
+      "tags": [
+        "屋内"
+      ],
+      "ward": "中央区",
+      "photo": "02.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "access": "赤坂駅から徒歩約12分",
+      "area": "福岡市中央区・警固",
+      "city": "福岡市",
+      "closed": "不定休（年末年始も営業）",
+      "genre": "自家焙煎コーヒー",
+      "hours": "12/31〜1/2 10:00〜18:00",
+      "name": "SHIROUZU COFFEE 警固店",
+      "official_url": "http://www.shirouzucoffee.com",
+      "point": "サイフォンのコーヒーとゼリー",
+      "price": "予算〜999円",
+      "spot_id": "shirouzu-coffee-kego",
+      "tags": [
+        "屋内"
+      ],
+      "ward": "中央区",
+      "photo": "03.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "access": "薬院駅から徒歩約10分",
+      "area": "福岡市中央区・白金",
+      "city": "福岡市",
+      "closed": "なし（三が日予約受付あり）",
+      "genre": "パンケーキ・和カフェ",
+      "hours": "土日祝8:00〜18:30（平日〜17:30）",
+      "name": "白金茶房",
+      "official_url": "http://s-sabo.com/",
+      "point": "まん丸クラシックパンケーキ",
+      "price": "クラシックパンケーキ1,100円",
+      "spot_id": "shirogane-sabo",
+      "tags": [
+        "屋内"
+      ],
+      "ward": "中央区",
+      "photo": "04.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "access": "糸島茶房前バス停から徒歩約1分",
+      "area": "福岡市西区・二見ヶ浦",
+      "city": "福岡市",
+      "closed": "1/1・1/4〜6休業",
+      "genre": "海辺カフェ・和スイーツ",
+      "hours": "11:00〜19:00（1/2・3特別メニュー）",
+      "name": "糸島茶房",
+      "official_url": "https://futamigaura.com/itoshima-sabo/index.html",
+      "point": "海を眺める和パンケーキ",
+      "price": "クラシックパンケーキ1,100円",
+      "spot_id": "itoshima-sabo",
+      "tags": [
+        "屋内"
+      ],
+      "ward": "西区",
+      "photo": "05.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "access": "赤間駅から車で約15分",
+      "area": "宗像市・田野",
+      "city": "宗像市",
+      "closed": "水曜・1/1休業",
+      "genre": "アンティークカフェ",
+      "hours": "11:00〜17:00（1/2〜営業）",
+      "name": "PAYAN PAYAN",
+      "official_url": "https://www.instagram.com/payanpayancafe/",
+      "point": "何でもない日おめでとうの世界観",
+      "price": "予算1,000円〜2,000円",
+      "spot_id": "payan-payan-munakata",
+      "tags": [
+        "屋内"
+      ],
+      "photo": "06.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "access": "太宰府駅から徒歩約4分",
+      "area": "太宰府市・宰府",
+      "city": "太宰府市",
+      "closed": "不定休（年末年始営業）",
+      "genre": "コンセプトストア",
+      "hours": "1/1〜1/3 7:00〜21:00",
+      "name": "スターバックス 太宰府天満宮表参道店",
+      "official_url": "https://store.starbucks.co.jp/detail-1058/",
+      "point": "隈研吾設計の木組み格子",
+      "price": "ドリンク500円前後〜",
+      "spot_id": "starbucks-dazaifu-omotesando",
+      "tags": [
+        "屋内"
+      ],
+      "photo": "07.jpg",
+      "checked_at": "2026-12-27"
+    }
+  ]
+}
