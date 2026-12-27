@@ -1,0 +1,160 @@
+{
+  "id": "2027-01-03-hoshizora",
+  "title": "福岡 星空スポット7選",
+  "lead": "星野村の湖畔、棚田サイト、森林のキャンプ場、温泉併設サイト、標高610mの展望台、かがみの海、ダム湖畔。街灯の少ない福岡の星空スポットを集めました。",
+  "theme": "seasonal",
+  "status": "approved",
+  "publish_at": "2027-01-03T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "キャンプで星空派？日帰りで星空派？",
+  "question_options": [
+    "キャンプで星空派",
+    "日帰りで星空派"
+  ],
+  "spots": [
+    {
+      "name": "池の山キャンプ場",
+      "area": "八女市・星野村",
+      "city": "八女市",
+      "price": "テント1張2,600円〜",
+      "hours": "通年・イン12:00〜17:00",
+      "closed": "なし（要予約）",
+      "point": "麻生池に星が映る星野村の夜",
+      "access": "八女ICから車で約50分",
+      "genre": "キャンプ場・湖畔",
+      "official_url": "https://www.hoshinomura-ikenoyama.com/",
+      "spot_id": "ikenoyama-camp-hoshinomura",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "photo": "01.jpg",
+      "checked_at": "2026-12-27",
+      "category": "絶景・展望"
+    },
+    {
+      "name": "岩屋キャンプ場",
+      "area": "東峰村・宝珠山",
+      "city": "東峰村",
+      "price": "フリー1張1,500円＋550円/人",
+      "hours": "通年・イン12:00〜16:30",
+      "closed": "年末年始・不定休",
+      "point": "棚田サイトから見上げる満天の星",
+      "access": "杷木ICから車で約25分",
+      "genre": "キャンプ場・棚田",
+      "official_url": "https://toho-iwayacamp.com/",
+      "spot_id": "iwaya-camp-toho",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "photo": "02.jpg",
+      "checked_at": "2026-12-27",
+      "category": "絶景・展望"
+    },
+    {
+      "name": "牧の原キャンプ場",
+      "area": "築上町・寒田",
+      "city": "築上町",
+      "price": "フリー700円/人・区画1,200円",
+      "hours": "通年・イン13:00〜17:00",
+      "closed": "火・水曜、年末年始",
+      "point": "森林浴100選の森で星空キャンプ",
+      "access": "築城ICから車で約30分",
+      "genre": "キャンプ場・森林",
+      "official_url": "https://www.town.chikujo.fukuoka.jp/map2/140/makinoharacamp.html",
+      "spot_id": "makinohara-camp-chikujo",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "photo": "03.jpg",
+      "checked_at": "2026-12-27",
+      "category": "絶景・展望"
+    },
+    {
+      "name": "源じいの森",
+      "area": "赤村・赤",
+      "city": "赤村",
+      "price": "フリーサイト3,000円〜",
+      "hours": "通年・イン13:00〜18:00",
+      "closed": "第3木曜・年末年始",
+      "point": "温泉と星空、駅から徒歩2分",
+      "access": "源じいの森駅から徒歩約2分",
+      "genre": "キャンプ場・温泉",
+      "official_url": "https://www.genjii.com/",
+      "spot_id": "genjii-no-mori-aka",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "photo": "04.jpg",
+      "checked_at": "2026-12-27",
+      "category": "絶景・展望"
+    },
+    {
+      "name": "いきさん展望台",
+      "area": "糸島市・二丈一貴山",
+      "city": "糸島市",
+      "price": "見学無料",
+      "hours": "終日開放",
+      "closed": "なし",
+      "point": "標高610mから海と星を一望",
+      "access": "前原ICから車で約30分",
+      "genre": "展望台",
+      "official_url": "https://www.walkerplus.com/trend/matome/article/149560/",
+      "spot_id": "ikisan-observatory-itoshima",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "photo": "05.jpg",
+      "checked_at": "2026-12-27",
+      "category": "絶景・展望"
+    },
+    {
+      "name": "宮地浜海水浴場",
+      "area": "福津市・宮司浜",
+      "city": "福津市",
+      "price": "散策無料・駐車無料",
+      "hours": "散策自由（駐車場24時間）",
+      "closed": "なし",
+      "point": "かがみの海に星が映る夜の浜",
+      "access": "福間駅から車で約15分",
+      "genre": "海岸",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12423",
+      "spot_id": "miyajihama-beach-fukutsu",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "photo": "06.jpg",
+      "checked_at": "2026-12-27",
+      "category": "絶景・展望"
+    },
+    {
+      "name": "朝倉オートキャンプ場",
+      "area": "朝倉市・矢野竹",
+      "city": "朝倉市",
+      "price": "フリーサイト4,400円〜",
+      "hours": "イン13:00〜17:00",
+      "closed": "月曜・第3火曜",
+      "point": "寺内ダム湖畔の広々サイトで星空",
+      "access": "甘木ICから車で約20分",
+      "genre": "キャンプ場・湖畔",
+      "official_url": "https://asakura.camp",
+      "spot_id": "asakura-auto-camp",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "photo": "07.jpg",
+      "checked_at": "2026-12-27",
+      "category": "絶景・展望"
+    }
+  ]
+}
