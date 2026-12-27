@@ -1,0 +1,151 @@
+{
+  "id": "2027-01-05-onsen-date",
+  "title": "福岡 温泉デート7選",
+  "lead": "サウナ付き貸切、全室露天付きの家族湯専門館、休憩室付き家族風呂、筑後川を望む展望貸切露天、完全個室の家族風呂、貸切12室の温泉、とろとろ美肌の湯。2人で入れる福岡の温泉デートスポットを集めました。",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2027-01-05T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "貸切風呂派？大浴場派？",
+  "question_options": [
+    "貸切風呂派",
+    "大浴場派"
+  ],
+  "spots": [
+    {
+      "name": "宗像王丸 天然温泉 やまつばさ",
+      "area": "宗像市・王丸",
+      "city": "宗像市",
+      "price": "家族風呂 平日4,000円/60分",
+      "hours": "10:00〜23:00（金土祝前〜24:00）",
+      "point": "サウナ付き貸切「椿」も選べる",
+      "access": "JR東郷駅から車で約10分",
+      "genre": "温泉・家族風呂",
+      "official_url": "https://www.yamatsubasa.jp/",
+      "spot_id": "yamatsubasa-munakata",
+      "tags": [
+        "屋内",
+        "夜遅くまでOK"
+      ],
+      "closed": "第3水曜（3・8月はなし）",
+      "photo": "01.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "いづみ乃湯",
+      "area": "久留米市・新合川",
+      "city": "久留米市",
+      "price": "貸切風呂 2,400円〜/60分",
+      "hours": "10:00〜翌3:00",
+      "point": "全20室すべて内湯＋露天付き",
+      "access": "JR久留米駅から車で約10分",
+      "genre": "温泉・貸切風呂",
+      "official_url": "https://www.izuminoyu.com/",
+      "spot_id": "izuminoyu-kurume",
+      "tags": [
+        "屋内",
+        "夜遅くまでOK"
+      ],
+      "closed": "12/31・1/1",
+      "photo": "02.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "伊都の湯どころ",
+      "area": "糸島市・泊",
+      "city": "糸島市",
+      "price": "家族風呂 4,800円/60分",
+      "hours": "10:00〜23:00（受付22:00）",
+      "point": "ミストサウナと専用休憩室付き",
+      "access": "JR筑前前原駅から車で約10分",
+      "genre": "温浴・家族風呂",
+      "official_url": "https://www.ito-yudokoro.com/",
+      "spot_id": "ito-yudokoro-itoshima",
+      "tags": [
+        "屋内",
+        "夜遅くまでOK"
+      ],
+      "closed": "第2・3水曜ほか・1/1",
+      "photo": "03.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "筑後川温泉 清乃屋",
+      "area": "うきは市・浮羽町古川",
+      "city": "うきは市",
+      "price": "家族湯 2,500円〜/50分",
+      "hours": "家族湯10:00〜14:00",
+      "point": "筑後川を望む展望貸切露天",
+      "access": "JRうきは駅から車で約10分",
+      "genre": "温泉旅館・家族湯",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/10325",
+      "spot_id": "kiyonoya-ukiha",
+      "tags": [
+        "屋内"
+      ],
+      "closed": "不定休（要確認）",
+      "photo": "04.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "ほうじょう温泉 ふじ湯の里",
+      "area": "福智町・弁城",
+      "city": "福智町",
+      "price": "家族風呂 平日1,700円＋入浴料",
+      "hours": "10:00〜22:00（受付21:30）",
+      "point": "趣の違う完全個室が4室",
+      "access": "JR金田駅から車で約15分",
+      "genre": "温泉・家族風呂",
+      "official_url": "https://fujiyunosato.com/",
+      "spot_id": "fujiyunosato-fukuchi",
+      "tags": [
+        "屋内"
+      ],
+      "closed": "第3月曜（祝日は翌日）",
+      "photo": "05.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "筑紫野温泉 Amandi",
+      "area": "筑紫野市・原田",
+      "city": "筑紫野市",
+      "price": "家族風呂 平日2,500円〜/60分",
+      "hours": "10:00〜24:00（受付23:00）",
+      "point": "ひのき・岩風呂など貸切12室",
+      "access": "JR原田駅から送迎バスあり",
+      "genre": "温泉・家族風呂",
+      "official_url": "https://www.amandi.jp/index2.html",
+      "spot_id": "amandi-chikushino",
+      "tags": [
+        "屋内",
+        "夜遅くまでOK"
+      ],
+      "closed": "不定休",
+      "photo": "06.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "大牟田天然温泉 最高の湯",
+      "area": "大牟田市・新勝立町",
+      "city": "大牟田市",
+      "price": "家族風呂 平日2,500円〜/60分",
+      "hours": "家族風呂10:00〜22:00",
+      "point": "とろとろ美肌の湯と4種のサウナ",
+      "access": "西鉄大牟田駅から車で約10分",
+      "genre": "温泉・家族風呂",
+      "official_url": "https://saikonoyu.com/",
+      "spot_id": "saikonoyu-omuta",
+      "tags": [
+        "屋内",
+        "夜遅くまでOK"
+      ],
+      "closed": "毎週水曜（変動あり）",
+      "photo": "07.jpg",
+      "checked_at": "2026-12-27"
+    }
+  ]
+}
