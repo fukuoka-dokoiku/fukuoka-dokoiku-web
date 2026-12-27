@@ -27,12 +27,11 @@
       "access": "北九州市八幡東区河内2-2-48、無料駐車場あり",
       "point": "80mと110mの藤トンネル",
       "tags": [
-        "屋外",
-        "季節限定"
+        "屋外"
       ],
       "official_url": "https://kawachi-fujien.com/",
       "city": "北九州市",
-      "category": "自然・花",
+      "category": "絶景・展望",
       "ward": "八幡東区",
       "photo": "01.jpg",
       "checked_at": "2026-12-27"
@@ -71,7 +70,7 @@
       ],
       "official_url": "http://www.senbutsu-cave.com/",
       "city": "北九州市",
-      "category": "自然・絶景",
+      "category": "絶景・展望",
       "ward": "小倉南区",
       "photo": "03.jpg",
       "checked_at": "2026-12-27"
@@ -106,12 +105,11 @@
       "access": "広川町久泉1004、広川ICから指定駐車場へ",
       "point": "黄金色のイチョウと落ち葉の絨毯",
       "tags": [
-        "屋外",
-        "季節限定"
+        "屋外"
       ],
       "official_url": "https://www.crossroadfukuoka.jp/feature/taibaru",
       "city": "広川町",
-      "category": "自然・花",
+      "category": "絶景・展望",
       "photo": "05.jpg",
       "checked_at": "2026-12-27"
     },
