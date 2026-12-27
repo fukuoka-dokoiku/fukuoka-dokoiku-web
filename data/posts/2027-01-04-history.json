@@ -1,0 +1,148 @@
+{
+  "id": "2027-01-04-history",
+  "title": "福岡 歴史スポット7選",
+  "lead": "弥生時代の水田跡、古代の土塁、世界遺産の古墳群、石人・石馬の前方後円墳、元寇防塁、江戸時代の城跡、銅鏡が出土した王墓。1月4日に屋外で見られる福岡の歴史スポットを集めました。",
+  "theme": "seasonal",
+  "status": "approved",
+  "publish_at": "2027-01-04T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "古墳派？城跡派？",
+  "question_options": [
+    "古墳派",
+    "城跡派"
+  ],
+  "spots": [
+    {
+      "name": "板付遺跡弥生のムラ",
+      "area": "福岡市博多区・板付",
+      "city": "福岡市",
+      "price": "見学無料",
+      "hours": "弥生館9:00〜17:00（入館16:30）",
+      "closed": "12月29日〜1月3日",
+      "point": "日本最古級の水田と環濠集落",
+      "access": "博多駅から西鉄バス40番「板付団地第二」下車徒歩約3分",
+      "genre": "遺跡・弥生時代",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12576",
+      "spot_id": "itazuke-ruins-fukuoka",
+      "tags": [
+        "屋外"
+      ],
+      "ward": "博多区",
+      "photo": "01.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "水城跡",
+      "area": "太宰府市・国分",
+      "city": "太宰府市",
+      "price": "散策無料",
+      "hours": "屋外散策自由（水城館9:00〜16:30）",
+      "closed": "水城館は月曜・12月28日〜1月4日",
+      "point": "全長約1.2kmの巨大な土塁",
+      "access": "西鉄都府楼前駅から徒歩約20分",
+      "genre": "史跡・古代山城",
+      "official_url": "https://www.city.dazaifu.lg.jp/site/kanko/11428.html",
+      "spot_id": "mizuki-ruins-dazaifu",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "02.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "新原・奴山古墳群",
+      "area": "福津市・奴山",
+      "city": "福津市",
+      "price": "見学無料",
+      "hours": "見学自由",
+      "closed": "なし",
+      "point": "世界遺産の古墳41基と海の眺め",
+      "access": "JR福間駅から車で約15分",
+      "genre": "古墳群・世界遺産",
+      "official_url": "https://www.city.fukutsu.lg.jp/soshiki/bunkazai/sekaiisan/2083.html",
+      "spot_id": "shinbaru-nuyama-kofun-fukutsu",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "03.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "岩戸山古墳",
+      "area": "八女市・吉田",
+      "city": "八女市",
+      "price": "見学無料",
+      "hours": "古墳はいつでも見学可",
+      "closed": "交流館は月曜・年末年始（1/4まで休館）",
+      "point": "石人・石馬が並ぶ前方後円墳",
+      "access": "八女ICから車で約15分",
+      "genre": "古墳・前方後円墳",
+      "official_url": "https://www.city.yame.fukuoka.jp/iwatoyama/index.html",
+      "spot_id": "iwatoyama-kofun-yame",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "04.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "元寇防塁・生の松原",
+      "area": "福岡市西区・生の松原",
+      "city": "福岡市",
+      "price": "見学無料（駐車場有料）",
+      "hours": "屋外見学自由",
+      "closed": "なし",
+      "point": "蒙古襲来に備えた石築地と松原",
+      "access": "JR下山門駅から徒歩約15分",
+      "genre": "史跡・鎌倉時代",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12574",
+      "spot_id": "genko-borui-iki-no-matsubara",
+      "tags": [
+        "屋外"
+      ],
+      "ward": "西区",
+      "photo": "05.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "久留米城跡",
+      "area": "久留米市・篠山町",
+      "city": "久留米市",
+      "price": "散策無料",
+      "hours": "散策自由",
+      "closed": "なし（施設は要確認）",
+      "point": "有馬氏の居城跡、石垣と内堀",
+      "access": "JR久留米駅から徒歩約15分",
+      "genre": "城跡・江戸時代",
+      "official_url": "https://welcome-kurume.com/en/spots/detail/1a6c3e9c-6caa-4b03-9541-07ddc14a1cc6",
+      "spot_id": "kurume-castle-ruins",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "06.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "name": "平原遺跡",
+      "area": "糸島市・有田",
+      "city": "糸島市",
+      "price": "見学無料",
+      "hours": "見学自由（駐車場8:30〜17:00）",
+      "closed": "なし",
+      "point": "日本最大の銅鏡が出た王墓",
+      "access": "JR筑前前原駅からバス約15分",
+      "genre": "遺跡・弥生時代",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12525",
+      "spot_id": "hirabaru-ruins-itoshima",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "07.jpg",
+      "checked_at": "2026-12-27"
+    }
+  ]
+}
