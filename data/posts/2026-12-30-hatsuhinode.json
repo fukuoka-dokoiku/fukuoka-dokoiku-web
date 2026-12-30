@@ -1,0 +1,159 @@
+{
+  "id": "2026-12-30-hatsuhinode",
+  "title": "福岡 初日の出スポット7選",
+  "lead": "2027年1月1日の福岡市の日の出は7:23ごろ。山の上、神社、カルスト台地、空港の展望デッキまで、元日の朝に間に合う初日の出スポットを集めました。",
+  "theme": "seasonal",
+  "status": "published",
+  "publish_at": "2026-12-30T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7724895979240967432",
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "山の上派？街の展望派？",
+  "question_options": [
+    "山の上派",
+    "街の展望派"
+  ],
+  "spots": [
+    {
+      "spot_id": "aburayama-fukuoka",
+      "name": "ABURAYAMA FUKUOKA 中央展望台",
+      "area": "福岡市南区・油山",
+      "genre": "展望台・初日の出",
+      "price": "駐車3時間300円（元日）",
+      "hours": "元日 駐車場6:00〜13:00",
+      "closed": "元日は市民の森側のみ",
+      "access": "福岡市南区桧原855-4、元日は市民の森側駐車場のみ・公共交通なし",
+      "point": "中央展望台から市街と博多湾",
+      "photo": "01.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.aburayama-fukuoka.com/",
+      "checked_at": "2026-12-27",
+      "city": "福岡市",
+      "category": "絶景・展望",
+      "ward": "南区"
+    },
+    {
+      "spot_id": "sarakurayama-observatory",
+      "name": "皿倉山 山頂展望台",
+      "area": "北九州市八幡東区",
+      "genre": "山・展望台",
+      "price": "通し券 大人1,230円",
+      "hours": "元日 ケーブルカー4:30〜",
+      "closed": "火曜運休（祝日除く）",
+      "access": "北九州市八幡東区、JR八幡駅から無料シャトルバスで山麓駅へ",
+      "point": "標高622m、関門海峡まで一望",
+      "photo": "02.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.sarakurayama-cablecar.co.jp/",
+      "checked_at": "2026-12-27",
+      "city": "北九州市",
+      "category": "絶景・展望",
+      "ward": "八幡東区"
+    },
+    {
+      "spot_id": "solaland-hiraodai",
+      "name": "ソラランド平尾台",
+      "area": "北九州市小倉南区・平尾台",
+      "genre": "カルスト台地・公園",
+      "price": "入場無料・駐車300円",
+      "hours": "元日 特別開園6:00〜8:00",
+      "closed": "年末年始休園（元日特別開園）",
+      "access": "北九州市小倉南区平尾台1-1-1、車が中心",
+      "point": "カルスト台地と天狗岩の朝日",
+      "photo": "03.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://cocokite-yokatta.jp/",
+      "checked_at": "2026-12-27",
+      "city": "北九州市",
+      "category": "絶景・展望",
+      "ward": "小倉南区"
+    },
+    {
+      "spot_id": "washio-atago-shrine",
+      "name": "鷲尾愛宕神社",
+      "area": "福岡市西区・愛宕",
+      "genre": "神社・展望",
+      "price": "参拝無料",
+      "hours": "元旦祭 1/1 3:00〜",
+      "closed": "なし",
+      "access": "福岡市西区愛宕2-7-1、地下鉄室見駅から徒歩15〜20分",
+      "point": "初詣と一緒に博多湾の朝日",
+      "photo": "04.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://washioatago-jinja.com/",
+      "checked_at": "2026-12-27",
+      "city": "福岡市",
+      "category": "神社",
+      "ward": "西区"
+    },
+    {
+      "spot_id": "mikazukiyama-fukuoka",
+      "name": "三日月山",
+      "area": "福岡市東区・久山町境",
+      "genre": "山・展望",
+      "price": "登山無料",
+      "hours": "登山口から山頂まで約40分",
+      "closed": "なし",
+      "access": "福岡市東区香椎、三日月山霊園横の登山口から徒歩約40分",
+      "point": "標高272m、志賀島まで一望",
+      "photo": "05.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-27",
+      "city": "福岡市",
+      "category": "絶景・展望",
+      "ward": "東区"
+    },
+    {
+      "spot_id": "homanzan",
+      "name": "宝満山",
+      "area": "太宰府市・筑紫野市",
+      "genre": "山・神社",
+      "price": "駐車400円（竈門神社）",
+      "hours": "山頂まで登り約2時間",
+      "closed": "なし",
+      "access": "太宰府市内山883（竈門神社）から正面登山道",
+      "point": "標高829m、山頂上宮でご来光",
+      "photo": "06.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://kamadojinja.or.jp/",
+      "checked_at": "2026-12-27",
+      "city": "太宰府市",
+      "category": "絶景・展望"
+    },
+    {
+      "spot_id": "fukuoka-airport-observation-deck",
+      "name": "福岡空港 展望デッキ",
+      "area": "福岡市博多区・国内線4F",
+      "genre": "展望デッキ・空港",
+      "price": "入場無料",
+      "hours": "展望デッキ 7:00開場",
+      "closed": "なし（荒天時閉鎖の場合）",
+      "access": "福岡市博多区、地下鉄福岡空港駅直結・国内線ターミナル4F",
+      "point": "飛行機と一緒に迎える朝日",
+      "photo": "07.jpg",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": null,
+      "checked_at": "2026-12-27",
+      "city": "福岡市",
+      "category": "絶景・展望",
+      "ward": "博多区"
+    }
+  ]
+}
