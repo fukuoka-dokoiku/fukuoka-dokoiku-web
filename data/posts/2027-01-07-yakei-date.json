@@ -1,0 +1,160 @@
+{
+  "id": "2027-01-07-yakei-date",
+  "title": "福岡 夜景デート7選",
+  "lead": "海に浮かぶマリゾンの灯り、丘の上の公園から見る市街地、峠や岩峰から見下ろす街明かり。既出の定番夜景とは被らない、2人で行きたい福岡の夜景デートスポットを集めました。",
+  "theme": "date",
+  "status": "approved",
+  "publish_at": "2027-01-07T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "海辺の夜景派？山の上から見下ろす夜景派？",
+  "question_options": [
+    "海辺の夜景派",
+    "山の上の夜景派"
+  ],
+  "spots": [
+    {
+      "name": "マリゾン",
+      "area": "福岡市早良区・百道浜",
+      "city": "福岡市",
+      "price": "入場無料（飲食・駐車場別）",
+      "hours": "11:00〜22:00（店舗により異なる）",
+      "point": "海に浮かぶ建物と夕景〜夜景",
+      "access": "西鉄バス「福岡タワー南口」から徒歩約3分",
+      "genre": "夜景",
+      "official_url": "https://marizon.co.jp/",
+      "spot_id": "marizon-momochihama-fukuoka",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "closed": "不定休（店舗により異なる）",
+      "ward": "早良区",
+      "photo": "01.jpg",
+      "checked_at": "2026-12-31",
+      "category": "夜景・イルミネーション"
+    },
+    {
+      "name": "生松台中央公園",
+      "area": "福岡市西区・生松台",
+      "city": "福岡市",
+      "price": "入園無料（公式駐車場なし）",
+      "hours": "終日開放（夜景は日没後〜21時ごろ目安）",
+      "point": "丘の上から福岡市街と博多湾",
+      "access": "西鉄バス「生松台三丁目」等から坂道を徒歩約10〜15分",
+      "genre": "夜景",
+      "official_url": "https://www.city.fukuoka.lg.jp/sawaraku/ijikanri/life/sawara_kouen_ijikanri.html",
+      "spot_id": "ikimatsudai-central-park-fukuoka",
+      "tags": [
+        "屋外"
+      ],
+      "closed": "なし",
+      "ward": "西区",
+      "photo": "02.jpg",
+      "checked_at": "2026-12-31",
+      "category": "夜景・イルミネーション"
+    },
+    {
+      "name": "西油山中央公園",
+      "area": "福岡市早良区・西油山",
+      "city": "福岡市",
+      "price": "入園無料",
+      "hours": "終日開放（グラウンド等は要確認）",
+      "point": "芝生広場から福岡タワーまで眺望",
+      "access": "車で来園が便利（駐車場あり・台数要確認）",
+      "genre": "夜景",
+      "official_url": "http://www.city.fukuoka.lg.jp/sawaraku/c-shinko/sawara-yokatoko-map.html",
+      "spot_id": "nishiaburayama-central-park-fukuoka",
+      "tags": [
+        "屋外"
+      ],
+      "closed": "なし",
+      "ward": "早良区",
+      "photo": "03.jpg",
+      "checked_at": "2026-12-31",
+      "category": "夜景・イルミネーション"
+    },
+    {
+      "name": "八木山展望公園",
+      "area": "飯塚市・大日寺",
+      "city": "飯塚市",
+      "price": "入園無料（駐車場無料）",
+      "hours": "入園自由（駐車場24時間）",
+      "point": "八木山峠から飯塚市街を一望",
+      "access": "福岡ICから車で約20分（国道201号沿い）",
+      "genre": "夜景",
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12197",
+      "spot_id": "yagiyama-observation-park-iizuka",
+      "tags": [
+        "屋外",
+        "夜遅くまでOK"
+      ],
+      "closed": "なし",
+      "photo": "04.jpg",
+      "checked_at": "2026-12-31",
+      "category": "夜景・イルミネーション"
+    },
+    {
+      "name": "風師山・風頭",
+      "area": "北九州市門司区・小森江",
+      "city": "北九州市",
+      "price": "入山無料",
+      "hours": "終日（山道に街灯なし・要ライト）",
+      "point": "関門海峡と関門橋を岩峰から",
+      "access": "JR門司港駅から徒歩約90分／9合目まで車＋徒歩約20分",
+      "genre": "夜景",
+      "official_url": "https://www.city.kitakyushu.lg.jp/moji/w1100449.html",
+      "spot_id": "kazashiyama-kazagashira-kitakyushu",
+      "tags": [
+        "屋外"
+      ],
+      "closed": "なし",
+      "ward": "門司区",
+      "photo": "05.jpg",
+      "checked_at": "2026-12-31",
+      "category": "夜景・イルミネーション"
+    },
+    {
+      "name": "足立公園展望広場",
+      "area": "北九州市小倉北区・小文字",
+      "city": "北九州市",
+      "price": "入園無料（展望広場駐車場無料）",
+      "hours": "終日開放（赤松林駐車場は9:00〜17:00）",
+      "point": "小倉市街を一望する展望デッキ",
+      "access": "西鉄バス「森林公園入口」下車徒歩約10分／車（展望広場14台）",
+      "genre": "夜景",
+      "official_url": "https://www.city.kitakyushu.lg.jp/contents/924_00677.html",
+      "spot_id": "adachi-park-observation-kitakyushu",
+      "tags": [
+        "屋外"
+      ],
+      "closed": "なし",
+      "ward": "小倉北区",
+      "photo": "06.jpg",
+      "checked_at": "2026-12-31",
+      "category": "夜景・イルミネーション"
+    },
+    {
+      "name": "大峰山展望台",
+      "area": "福津市・渡",
+      "city": "福津市",
+      "price": "入園無料",
+      "hours": "展望台の照明は20:00消灯（目安）",
+      "point": "津屋崎の街明かりと玄界灘360度",
+      "access": "車で山頂付近まで（駐車場約60台）",
+      "genre": "夜景",
+      "official_url": "https://www.mlit.go.jp/tagengo-db/R2-00403.html",
+      "spot_id": "omineyama-observatory-fukutsu",
+      "tags": [
+        "屋外"
+      ],
+      "closed": "なし（キャンプ場は閉鎖中）",
+      "photo": "07.jpg",
+      "checked_at": "2026-12-31",
+      "category": "夜景・イルミネーション"
+    }
+  ]
+}
