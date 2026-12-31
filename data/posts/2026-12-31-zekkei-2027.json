@@ -1,0 +1,155 @@
+{
+  "id": "2026-12-31-zekkei-2027",
+  "title": "福岡 2027年に行きたい絶景7選",
+  "lead": "藤トンネル、石積み棚田、鍾乳洞、ハート岩、黄金色のイチョウ、糸島富士、修験の山。2027年のおでかけ計画に入れたい福岡の絶景を集めました。",
+  "theme": "seasonal",
+  "status": "published",
+  "publish_at": "2026-12-31T19:00:00+09:00",
+  "sns": {
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7725405819071679762",
+    "instagram_url": "https://www.instagram.com/p/DhnB7Iqk0gL/"
+  },
+  "cover_photo": "cover.jpg",
+  "question": "花の絶景派？山の絶景派？",
+  "question_options": [
+    "花の絶景派",
+    "山の絶景派"
+  ],
+  "spots": [
+    {
+      "spot_id": "kawachi-fujien",
+      "name": "河内藤園",
+      "area": "北九州市八幡東区・河内",
+      "genre": "藤園・花",
+      "price": "藤の時期 大人1,600円（2026年）",
+      "hours": "藤の時期 8:00〜18:00・予約制",
+      "closed": "期間限定開園",
+      "access": "北九州市八幡東区河内2-2-48、無料駐車場あり",
+      "point": "80mと110mの藤トンネル",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://kawachi-fujien.com/",
+      "city": "北九州市",
+      "category": "絶景・展望",
+      "ward": "八幡東区",
+      "photo": "01.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "tsuzura-tanada",
+      "name": "つづら棚田",
+      "area": "うきは市・浮羽町新川",
+      "genre": "棚田・彼岸花",
+      "price": "散策無料",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "うきは市浮羽町新川つづら、杷木ICから車で約25分",
+      "point": "約300枚の石積み棚田と彼岸花",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://welcome-ukiha.jp/",
+      "city": "うきは市",
+      "category": "絶景・展望",
+      "photo": "02.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "senbutsu-cave",
+      "name": "千仏鍾乳洞",
+      "area": "北九州市小倉南区・平尾台",
+      "genre": "鍾乳洞",
+      "price": "大人1,100円（現金のみ）",
+      "hours": "平日9:00〜17:00／土日祝9:00〜18:00",
+      "closed": "なし（天候次第）",
+      "access": "北九州市小倉南区平尾台3-2-1、無料駐車場100台",
+      "point": "地下水の中を歩く鍾乳洞",
+      "tags": [
+        "屋内"
+      ],
+      "official_url": "http://www.senbutsu-cave.com/",
+      "city": "北九州市",
+      "category": "絶景・展望",
+      "ward": "小倉南区",
+      "photo": "03.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "hyugami-kyo",
+      "name": "日向神峡",
+      "area": "八女市・矢部村",
+      "genre": "峡谷・ハート岩",
+      "price": "散策無料",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "八女市矢部村北矢部、八女ICから車で約60分",
+      "point": "ハート岩と赤い蹴洞橋",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://yame.travel/spot/10718",
+      "city": "八女市",
+      "category": "絶景・展望",
+      "photo": "04.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "taibaru-ginkgo",
+      "name": "太原のイチョウ",
+      "area": "広川町・久泉",
+      "genre": "イチョウ・紅葉",
+      "price": "公式サイトで確認",
+      "hours": "例年11月中旬〜下旬 9:00〜17:00",
+      "closed": "観覧期間外は立入不可",
+      "access": "広川町久泉1004、広川ICから指定駐車場へ",
+      "point": "黄金色のイチョウと落ち葉の絨毯",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/feature/taibaru",
+      "city": "広川町",
+      "category": "絶景・展望",
+      "photo": "05.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "kayasan",
+      "name": "可也山",
+      "area": "糸島市・志摩",
+      "genre": "山・展望",
+      "price": "登山無料",
+      "hours": "登山口から山頂まで約50分",
+      "closed": "なし",
+      "access": "糸島市志摩小金丸、筑前前原駅からバス・師吉公民館下車",
+      "point": "糸島富士から玄界灘を一望",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://kanko-itoshima.jp/spot/kayasan/",
+      "city": "糸島市",
+      "category": "絶景・展望",
+      "photo": "06.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "kubotesan",
+      "name": "求菩提山",
+      "area": "豊前市・求菩提",
+      "genre": "山・修験道",
+      "price": "登山無料",
+      "hours": "登山口から山頂まで約60〜80分",
+      "closed": "なし",
+      "access": "豊前市大字求菩提、豊前ICから約20分",
+      "point": "棚田越しに望む円錐形の修験の山",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.city.buzen.lg.jp/kanko/shizen/kubote.html",
+      "city": "豊前市",
+      "category": "絶景・展望",
+      "photo": "07.jpg",
+      "checked_at": "2026-12-27"
+    }
+  ]
+}
