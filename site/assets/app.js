@@ -19,6 +19,13 @@
     });
   });
 
+  // ---------- アフィリエイト（PR）リンクのクリックを GoatCounter に記録（どのスポット・どの予約サイトが押されたか） ----------
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-aff]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    window.goatcounter.count({ path: 'aff/' + a.getAttribute('data-aff'), title: a.textContent.trim(), event: true });
+  });
+
   // ---------- 保存（ハート）：この端末の localStorage にだけ保存する ----------
   var SAVE_KEY = 'wkd-saved-spots';
   var readSaved = function () { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || []; } catch (e) { return []; } };

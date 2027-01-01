@@ -273,6 +273,70 @@
               "駅から近い"
             ]
           }
+        },
+        "affiliate_links": {
+          "description": "予約・チケット・宿・飲食のアフィリエイトリンク（任意）。ご本人がアフィリエイトの会社で作ったリンクだけを書く。サイトでは「PR」表記と rel=\"sponsored nofollow\" を自動で付ける。",
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/affiliate_link"
+          }
+        }
+      }
+    },
+    "affiliate_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "type",
+        "label",
+        "url"
+      ],
+      "properties": {
+        "provider": {
+          "description": "予約サイト名。例: アソビュー、じゃらん、楽天トラベル",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "type": {
+          "description": "ticket=入場券・チケット / activity=体験 / tour=ツアー / rental=レンタル / other=その他の予約 / hotel=宿 / restaurant=飲食",
+          "enum": [
+            "ticket",
+            "activity",
+            "tour",
+            "rental",
+            "other",
+            "hotel",
+            "restaurant"
+          ]
+        },
+        "label": {
+          "description": "ボタンの文字。例: 入場券を予約",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "url": {
+          "description": "アフィリエイトリンクのURL（https:// から始まる）",
+          "type": "string",
+          "pattern": "^https://\\S+$",
+          "maxLength": 2000
+        },
+        "note": {
+          "description": "ボタンの下に出す補足（任意）。例: 前売りで割引あり",
+          "type": "string",
+          "maxLength": 60
+        },
+        "priority": {
+          "description": "並び順（1が最優先・いちばん大きいボタン）。省略時は5",
+          "type": "number"
+        },
+        "checked_at": {
+          "description": "リンク先を確認した日（YYYY-MM-DD）",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
         }
       }
     }
