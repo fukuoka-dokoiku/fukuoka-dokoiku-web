@@ -1,0 +1,21 @@
+{
+  "id": "2027-01-08-rainy-spots",
+  "title": "福岡 雨の日スポット7選",
+  "lead": "科学館に大型モール、猫カフェにスポッチャまで。既出の雨の日デートとは被らない、雨でも予定どおり楽しめる福岡の屋内スポットを集めました。",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2027-01-08T19:00:00+09:00",
+  "sns": { "tiktok_url": null, "instagram_url": null },
+  "cover_photo": "cover.jpg",
+  "question": "体を動かす派？のんびり癒やされる派？",
+  "question_options": ["体を動かす派", "のんびり癒やされる派"],
+  "spots": [
+    { "spot_id": "space-labo-kitakyushu", "name": "スペースLABO（北九州市科学館）", "area": "北九州市八幡東区・東田", "genre": "科学館", "price": "常設展 大人400円（プラネタリウム別）", "hours": "10:00〜18:00（最終入館17:30）", "closed": "年末年始（12/29〜1/3）ほか臨時休館あり", "close_time": "18:00", "access": "JRスペースワールド駅から徒歩約3分", "point": "アポロ司令船と体験型の科学展示", "official_url": "https://www.kitakyushuspacelabo.jp/", "city": "北九州市", "ward": "八幡東区", "category": "科学館・プラネタリウム", "tags": ["屋内", "雨の日OK", "駅から近い"], "photo": "01.jpg", "checked_at": "2027-01-01" },
+    { "spot_id": "aeon-mall-fukuoka-kasuya", "name": "イオンモール福岡", "area": "糟屋郡粕屋町・酒殿", "genre": "商業施設", "price": "入館無料", "hours": "専門店街10:00〜21:00", "closed": "年中無休（臨時休業あり）", "close_time": "21:00", "access": "福岡空港から車で約10分", "point": "約210店と映画館で一日遊べる", "official_url": "https://fukuoka.aeonmall.jp/", "city": "粕屋町", "category": "商業施設", "tags": ["屋内", "雨の日OK", "夜遅くまでOK"], "photo": "02.jpg", "checked_at": "2027-01-01" },
+    { "spot_id": "ikea-fukuoka-shingu", "name": "IKEA福岡新宮", "area": "糟屋郡新宮町・中央駅前", "genre": "商業施設", "price": "入館無料", "hours": "10:00〜20:00（レストラン9:30〜）", "closed": "1月1日", "close_time": "20:00", "access": "JR新宮中央駅から徒歩すぐ", "point": "北欧ショールームとスウェーデンレストラン", "official_url": null, "city": "新宮町", "category": "商業施設", "tags": ["屋内", "雨の日OK", "駅から近い"], "photo": "03.jpg", "checked_at": "2027-01-01" },
+    { "spot_id": "round1-hakata-hanmichibashi", "name": "ラウンドワンスタジアム博多・半道橋店", "area": "福岡市博多区・半道橋", "genre": "体験", "price": "ボウリング1ゲーム800円〜（貸靴別）", "hours": "平日10:00〜翌6:00（土日祝は早朝開店）", "closed": "年中無休（営業時間は日により異なる）", "close_time": "翌6:00", "access": "博多駅からバス約15分", "point": "スポッチャ・ボウリング・カラオケが全部入り", "official_url": "https://www.round1.co.jp/shop/tenpo/fukuoka-hanmichibashi.html", "city": "福岡市", "ward": "博多区", "category": "川下り・体験", "tags": ["屋内", "雨の日OK", "夜遅くまでOK"], "photo": "04.jpg", "checked_at": "2027-01-01" },
+    { "spot_id": "cat-cafe-mocha-tenjin-daimyo", "name": "猫カフェMOCHA天神大名店", "area": "福岡市中央区・大名", "genre": "体験", "price": "最初の30分 平日1,045円〜（ドリンクバー込）", "hours": "10:00〜20:00（最終入店19:30）", "closed": "年中無休", "close_time": "20:00", "access": "西鉄福岡（天神）駅から徒歩約4分", "point": "猫たちに囲まれてほっこり癒やし時間", "official_url": "https://catmocha.jp/en/shop/tenjindaimyo", "city": "福岡市", "ward": "中央区", "category": "川下り・体験", "tags": ["屋内", "雨の日OK", "駅から近い"], "photo": "05.jpg", "checked_at": "2027-01-01" },
+    { "spot_id": "omuta-coal-industry-science-museum", "name": "大牟田市石炭産業科学館", "area": "大牟田市・岬町", "genre": "ミュージアム", "price": "大人420円", "hours": "9:30〜17:00", "closed": "月曜（祝日の場合は翌平日）・年末年始", "close_time": "17:00", "access": "大牟田駅からバス約6分＋徒歩", "point": "模擬坑道ダイナミックトンネルを体験", "official_url": "https://sekitankan.com/", "city": "大牟田市", "category": "美術館・博物館", "tags": ["屋内", "雨の日OK"], "photo": "06.jpg", "checked_at": "2027-01-01" },
+    { "spot_id": "kyushu-geibunkan-chikugo", "name": "九州芸文館", "area": "筑後市・津島", "genre": "文化施設", "price": "入館無料（展覧会は別料金の場合あり）", "hours": "9:00〜21:00", "closed": "月曜（祝日の場合は翌平日）", "close_time": "21:00", "access": "JR筑後船小屋駅から徒歩約1分", "point": "隈研吾設計の建築とアート展示", "official_url": "http://www.kyushu-geibun.jp/", "city": "筑後市", "category": "図書館・文化施設", "tags": ["屋内", "雨の日OK", "駅から近い"], "photo": "07.jpg", "checked_at": "2027-01-01" }
+  ]
+}
