@@ -1,0 +1,156 @@
+{
+  "id": "2027-01-01-winter-date",
+  "title": "福岡 冬デート7選",
+  "lead": "手つなぎスケート、元日の初売り、新春護摩、源泉かけ流しの湯、海の洞穴、博多湾の展望、氷瀑。三が日から楽しめる福岡の冬デートを集めました。",
+  "theme": "seasonal",
+  "status": "published",
+  "publish_at": "2027-01-01T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": "https://www.tiktok.com/@fukuoka_dokoiku/video/7725638971857980680",
+    "instagram_url": "https://www.instagram.com/p/Dho92VTjmSj/"
+  },
+  "cover_photo": "cover.jpg",
+  "question": "屋内デート派？冬の絶景派？",
+  "question_options": [
+    "屋内デート派",
+    "冬の絶景派"
+  ],
+  "spots": [
+    {
+      "spot_id": "ovision-ice-arena-fukuoka",
+      "name": "オーヴィジョンアイスアリーナ福岡",
+      "area": "福岡市博多区・千代",
+      "genre": "アイススケート",
+      "price": "大人2,000円（貸靴込・正月料金）",
+      "hours": "1/1 12:00〜17:00／1/2・3 10:00〜17:00",
+      "closed": "公式スケジュールで確認",
+      "access": "千代県庁口駅から徒歩約3分",
+      "point": "屋内リンクで手つなぎスケート",
+      "tags": [
+        "屋内"
+      ],
+      "official_url": "https://www.papio.jp/arena/",
+      "city": "福岡市",
+      "ward": "博多区",
+      "category": "町並み・建造物",
+      "photo": "01.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "the-outlets-kitakyushu",
+      "name": "THE OUTLETS KITAKYUSHU",
+      "area": "北九州市八幡東区",
+      "genre": "アウトレット・初売り",
+      "price": "入場無料・駐車無料",
+      "hours": "10:00〜20:00（1/1〜初売り）",
+      "closed": "公式サイトで確認",
+      "access": "スペースワールド駅から徒歩、枝光ICから約2分",
+      "point": "元日から初売り・福袋デート",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://the-outlets-kitakyushu.aeonmall.com/",
+      "city": "北九州市",
+      "ward": "八幡東区",
+      "category": "町並み・建造物",
+      "photo": "02.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "nomiyama-kannonji",
+      "name": "呑山観音寺",
+      "area": "篠栗町・萩尾",
+      "genre": "寺院・新春護摩",
+      "price": "境内無料・添え護摩1,000円",
+      "hours": "参拝6:00〜17:00／護摩10:30・13:00",
+      "closed": "なし",
+      "access": "篠栗駅から車で約20分",
+      "point": "瑜祇大宝塔と新春護摩",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.nomiyamakannonji.com/",
+      "city": "篠栗町",
+      "category": "町並み・建造物",
+      "photo": "03.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "futsukaichi-onsen-hakatayu",
+      "name": "二日市温泉 博多湯",
+      "area": "筑紫野市・二日市",
+      "genre": "温泉",
+      "price": "大人450円（1/1〜1/3休日料金）",
+      "hours": "1/1〜1/3 9:00〜21:30（受付21:00）",
+      "closed": "年中無休（メンテ休館あり）",
+      "access": "二日市駅から徒歩約10分、駐車場なし",
+      "point": "源泉かけ流しの木造湯屋",
+      "tags": [
+        "屋内"
+      ],
+      "official_url": "http://hakatayu.jp/",
+      "city": "筑紫野市",
+      "category": "温泉・サウナ",
+      "photo": "04.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "doyama-ashiya",
+      "name": "洞山",
+      "area": "芦屋町・山鹿",
+      "genre": "海・洞穴",
+      "price": "散策無料",
+      "hours": "散策自由（満潮時は渡れない）",
+      "closed": "なし",
+      "access": "洞山入口バス停から徒歩約10分、駐車場なし",
+      "point": "海に開く洞穴の額縁構図",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/spot/10385",
+      "city": "芦屋町",
+      "category": "海・ビーチ",
+      "photo": "05.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "kinin-park",
+      "name": "金印公園",
+      "area": "福岡市東区・志賀島",
+      "genre": "公園・展望",
+      "price": "散策無料",
+      "hours": "散策自由",
+      "closed": "なし",
+      "access": "金印塚バス停から徒歩約2分、駐車場あり",
+      "point": "金印モニュメントと博多湾展望",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/spot/12490",
+      "city": "福岡市",
+      "ward": "東区",
+      "category": "公園",
+      "photo": "06.jpg",
+      "checked_at": "2026-12-27"
+    },
+    {
+      "spot_id": "nansho-gataki",
+      "name": "河原谷の大つらら・難所ヶ滝",
+      "area": "宇美町・河原谷",
+      "genre": "氷瀑・登山",
+      "price": "登山無料",
+      "hours": "1月〜2月の寒波後が見頃",
+      "closed": "なし",
+      "access": "一本松公園から往復約2.5〜3時間、登山装備必須",
+      "point": "高さ20m級の氷瀑",
+      "tags": [
+        "屋外"
+      ],
+      "official_url": "https://www.crossroadfukuoka.jp/spot/11608",
+      "city": "宇美町",
+      "category": "山・滝・渓谷",
+      "photo": "07.jpg",
+      "checked_at": "2026-12-27"
+    }
+  ]
+}
