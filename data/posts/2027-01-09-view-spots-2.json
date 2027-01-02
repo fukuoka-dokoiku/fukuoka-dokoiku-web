@@ -1,0 +1,155 @@
+{
+  "id": "2027-01-09-view-spots-2",
+  "title": "福岡展望スポット7選",
+  "lead": "関門海峡から有明海まで、福岡県内の眺めのいい展望スポットを集めました。既出の定番展望台とは被らない7か所です。",
+  "theme": "spot",
+  "status": "approved",
+  "publish_at": "2027-01-09T10:00:00+09:00",
+  "sns": {
+    "tiktok_url": null,
+    "instagram_url": null
+  },
+  "cover_photo": "cover.jpg",
+  "question": "海の眺め派？街の眺め派？",
+  "question_options": [
+    "海の眺め派",
+    "街の眺め派"
+  ],
+  "spots": [
+    {
+      "spot_id": "mekari-park-second-observatory",
+      "name": "和布刈公園第二展望台",
+      "area": "北九州市門司区・和布刈",
+      "genre": "展望台",
+      "price": "無料",
+      "hours": "散策自由（公園内）",
+      "closed": "なし",
+      "point": "関門橋と関門海峡を一望できる大型展望台",
+      "official_url": "https://www.gururich-kitaq.com/spot/brown-seaweed-harvest-park",
+      "city": "北九州市",
+      "category": "絶景・展望",
+      "tags": [
+        "屋外"
+      ],
+      "ward": "門司区",
+      "access": "JR門司港駅からバス「和布刈公園前」下車徒歩約15分",
+      "photo": "01.jpg",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "spot_id": "shirouzu-ohike-park-observatory",
+      "name": "白水大池公園展望台",
+      "area": "春日市・下白水",
+      "genre": "展望台",
+      "price": "無料",
+      "hours": "散策自由（公園内）",
+      "closed": "なし",
+      "point": "高さ13mの展望塔から池と市街地を一望",
+      "official_url": null,
+      "city": "春日市",
+      "category": "絶景・展望",
+      "tags": [
+        "屋外"
+      ],
+      "access": "JR春日駅から西鉄バス「松ヶ丘入口」下車徒歩約5分",
+      "photo": "02.jpg",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "spot_id": "konomiyama-summit",
+      "name": "許斐山山頂",
+      "area": "宗像市・王丸",
+      "genre": "展望スポット",
+      "price": "無料",
+      "hours": "散策自由（登山道）",
+      "closed": "なし",
+      "point": "標高271mから玄界灘と宗像四塚を一望",
+      "official_url": null,
+      "city": "宗像市",
+      "category": "絶景・展望",
+      "tags": [
+        "屋外"
+      ],
+      "access": "このみ公園駐車場から登山道約45分",
+      "photo": "03.jpg",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "spot_id": "kurume-forest-tsutsuji-park",
+      "name": "久留米森林つつじ公園",
+      "area": "久留米市・御井町",
+      "genre": "展望スポット",
+      "price": "無料",
+      "hours": "入園自由",
+      "closed": "なし",
+      "point": "約6万1千株のつつじ越しに筑後平野の眺め",
+      "official_url": "https://welcome-kurume.com/spots/detail/c32a775d-6f82-4835-9011-e6a1b1ee87cf",
+      "city": "久留米市",
+      "category": "絶景・展望",
+      "tags": [
+        "屋外"
+      ],
+      "access": "九州自動車道久留米ICから車で約20分",
+      "photo": "04.jpg",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "spot_id": "zoyama-historic-forest-park-observatory",
+      "name": "女山史跡森林公園・展望台",
+      "area": "みやま市・瀬高町",
+      "genre": "展望台",
+      "price": "無料",
+      "hours": "散策自由（公園内）",
+      "closed": "なし",
+      "point": "古代のやぐら風展望台から有明海を一望",
+      "official_url": null,
+      "city": "みやま市",
+      "category": "絶景・展望",
+      "tags": [
+        "屋外"
+      ],
+      "photo": "05.jpg",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "spot_id": "shioji-kenmin-no-mori-yakikomegahara",
+      "name": "四王寺県民の森・焼米ヶ原",
+      "area": "糟屋郡宇美町・四王寺",
+      "genre": "展望スポット",
+      "price": "無料",
+      "hours": "4〜9月9:00〜18:00／10〜3月9:00〜17:00",
+      "closed": "月曜（祝日の場合は翌日）・年末年始",
+      "point": "標高約300mから太宰府の町並みを一望",
+      "official_url": null,
+      "city": "宇美町",
+      "category": "絶景・展望",
+      "tags": [
+        "屋外"
+      ],
+      "access": "西鉄太宰府駅から徒歩約60分",
+      "close_time": "17:00",
+      "photo": "06.jpg",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "spot_id": "fukuoka-castle-tenshudai-observatory",
+      "name": "福岡城跡・天守台展望台",
+      "area": "福岡市中央区・城内",
+      "genre": "展望台",
+      "price": "無料",
+      "hours": "散策自由（公園内）",
+      "closed": "なし",
+      "point": "再開した天守台から市街と博多湾を一望",
+      "official_url": "https://fukuokajyo.com/",
+      "city": "福岡市",
+      "category": "絶景・展望",
+      "tags": [
+        "屋外"
+      ],
+      "ward": "中央区",
+      "access": "地下鉄大濠公園駅から徒歩約8分",
+      "photo": "07.jpg",
+      "checked_at": "2027-01-02"
+    }
+  ]
+}
