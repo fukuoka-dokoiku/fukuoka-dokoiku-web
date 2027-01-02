@@ -408,17 +408,18 @@ export function validateAreas({ areas, raw, parseError }, { now = new Date() } =
   for (const [key, v] of Object.entries(areas || {})) {
     const at = `data/areas.json: ${key}`;
     const [city, ward] = key.split('/');
-    if (!CITY_SLUGS_LOCAL[city] || (ward && !(WARDS[city] || []).includes(ward))) errors.push(`${at}: エリア名が分かりません（「福岡市」や「福岡市/博多区」の形で書いてください）`);
+    const known = key === PREF || (CITY_SLUGS_LOCAL[city] && (!ward || (WARDS[city] || []).includes(ward)));
+    if (!known) errors.push(`${at}: エリア名が分かりません（「${PREF}」「福岡市」「福岡市/博多区」の形で書いてください）`);
     for (const slot of Object.keys(v || {})) {
-      if (!['stay', 'eat'].includes(slot)) errors.push(`${at}.${slot}: 知らない項目です（stay＝宿、eat＝飲食 だけ書けます）`);
+      if (!AREA_SLOTS[slot]) errors.push(`${at}.${slot}: 知らない項目です（stay＝宿、play＝遊び・体験、eat＝飲食 だけ書けます）`);
     }
-    for (const [slot, type] of [['stay', 'hotel'], ['eat', 'restaurant']]) {
+    for (const [slot, types] of Object.entries(AREA_SLOTS)) {
       const l = v && v[slot];
       if (!l) continue;
       const se = checkSchema(l, SCHEMA.$defs.affiliate_link, SCHEMA, `${at}.${slot}`);
       errors.push(...se.map((m) => `data/areas.json: ${m}`));
       if (se.length) continue;
-      if (l.type !== type) errors.push(`${at}.${slot}: type は "${type}" にしてください`);
+      if (!types.includes(l.type)) errors.push(`${at}.${slot}: type は ${types.map((t) => `"${t}"`).join(' か ')} にしてください`);
       const r = checkAffiliateLinks([l], `${at}.${slot}`, { now });
       errors.push(...r.errors.map((m) => m.replace(/ affiliate_links\[0\]/, '')));
       warnings.push(...r.warnings.map((m) => m.replace(/ affiliate_links\[0\]/, '')));
@@ -426,14 +427,16 @@ export function validateAreas({ areas, raw, parseError }, { now = new Date() } =
   }
   return { errors, warnings };
 }
-/** スポットが受け継ぐエリアの宿・飲食リンク（区 → 市町村の順に、いちばん細かいエリアのものを使う） */
+/** エリアマスタに書ける項目と、そこに書ける type */
+export const AREA_SLOTS = { stay: ['hotel'], play: ['activity', 'tour', 'ticket', 'rental', 'other'], eat: ['restaurant'] };
+/** スポットが受け継ぐエリアのリンク（区 → 市町村 → 福岡県の順に、いちばん細かいエリアのものを使う） */
 export function areaLinksFor(info, areas) {
-  const keys = placeKeys(info).slice().reverse();
+  const keys = [PREF, ...placeKeys(info)].reverse();
   const pick = (slot) => {
-    for (const k of keys) if (areas[k] && areas[k][slot]) return { ...areas[k][slot], area: k };
+    for (const k of keys) if (areas[k] && areas[k][slot]) return { ...areas[k][slot], area: k, slot };
     return null;
   };
-  return [pick('stay'), pick('eat')].filter(Boolean);
+  return Object.keys(AREA_SLOTS).map(pick).filter(Boolean);
 }
 /** 予約 box を出さない「完全に無料」のスポット（一部有料・料金の記載があるものは出す） */
 export const isFullyFree = (s) => isFree(s) && !/有料|円/.test(String(s.price));

@@ -581,7 +581,7 @@ function affOf(info) {
   const all = (info.affiliate_links || []).filter((l) => l && /^https:\/\//.test(l.url || ''));
   const book = isFullyFree(info) ? [] : byPrio(all.filter((l) => BOOK_TYPES.includes(l.type)));
   const seen = new Set();
-  const stay = [...byPrio(all.filter((l) => STAY_TYPES.includes(l.type))), ...areaLinksFor(info, AREAS)]
+  const stay = [...byPrio(all.filter((l) => STAY_TYPES.includes(l.type))), ...areaLinksFor(info, AREAS)]   // エリアの宿・遊び・飲食
     .filter((l) => /^https:\/\//.test(l.url || '') && !seen.has(l.url) && seen.add(l.url));
   return { book, stay };
 }
@@ -602,14 +602,19 @@ function bookBox(info, spotId) {
     </section>`;
 }
 /** 近くで泊まる・食べる（ページ下部）。スポットの宿・飲食リンクと、エリアマスタから受け継いだリンク */
+const KIND_OF = (l) => (l.type === 'hotel' ? 'stay' : l.type === 'restaurant' ? 'eat' : 'play');
+const KIND_LABEL = { stay: '泊まる', play: '遊ぶ', eat: '食べる' };
 function stayBox(info, spotId) {
-  const { stay } = affOf(info);
+  const order = ['stay', 'play', 'eat'];
+  const stay = affOf(info).stay.map((l, i) => ({ l, i, k: KIND_OF(l) }))
+    .sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k) || a.i - b.i);
   if (!stay.length) return '';
+  const title = `近くで${order.filter((k) => stay.some((x) => x.k === k)).map((k) => KIND_LABEL[k]).join('・')}`;
   return `<section class="sec" aria-labelledby="h-stay">
   <div class="aff-box aff-stay" data-pr="1">
-    <p class="aff-head"><span class="pr-badge">PR</span><span id="h-stay">近くで泊まる・食べる</span></p>
+    <p class="aff-head"><span class="pr-badge">PR</span><span id="h-stay">${title}</span></p>
     <div class="aff-stay-list">
-      ${stay.map((l) => `<div class="aff-stay-item"><span class="aff-kind aff-kind-${l.type}">${AFF_TYPE[l.type]}</span>${affButton(l, 'aff-btn aff-btn-sub', spotId)}${l.note ? `<p class="aff-note">${esc(l.note)}</p>` : ''}</div>`).join('\n      ')}
+      ${stay.map(({ l, k }) => `<div class="aff-stay-item"><span class="aff-kind aff-kind-${k}">${KIND_LABEL[k]}</span>${affButton(l, 'aff-btn aff-btn-sub', spotId)}${l.note ? `<p class="aff-note">${esc(l.note)}</p>` : ''}</div>`).join('\n      ')}
     </div>
     <p class="aff-disclaimer">外部の予約サイトに移動します。</p>
   </div>
