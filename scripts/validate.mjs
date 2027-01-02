@@ -1,10 +1,14 @@
 // 使い方: node scripts/validate.mjs
 // data/posts/*.json をチェックする。エラーがあれば終了コード1（Pull Requestのチェックが✗になる）
-import { loadPosts, validateAll, DATA_DIR } from './lib.mjs';
+import { loadPosts, validateAll, DATA_DIR, loadAreas, validateAreas } from './lib.mjs';
 
 const entries = loadPosts();
 const now = process.env.BUILD_NOW ? new Date(process.env.BUILD_NOW) : new Date();
 const { errors, warnings } = validateAll(entries, { now });
+// エリアマスタ（data/areas.json：エリアごとの宿・飲食リンク）
+const areaCheck = validateAreas(loadAreas(), { now });
+errors.push(...areaCheck.errors);
+warnings.push(...areaCheck.warnings);
 
 console.log(`チェック対象: ${entries.length}件（${DATA_DIR}）`);
 for (const w of warnings) console.log(`⚠ 注意: ${w}`);

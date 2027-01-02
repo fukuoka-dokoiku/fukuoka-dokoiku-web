@@ -10,6 +10,7 @@ import {
   ROOT, CONFIG, PHOTO_DIR, loadPosts, validateAll, visiblePosts,
   spotTags, isFree, wardOf, jstYmd, daysBetween, md, tiktokVideoId, aggregateSpots,
   placeKeys, placeOf, categoryKey, categoryOf, PREF, WARDS, CATEGORIES, CITY_SLUGS, WARD_SLUGS,
+  BOOK_TYPES, STAY_TYPES, loadAreas, validateAreas, areaLinksFor, isFullyFree,
 } from './lib.mjs';
 import * as icon from './icons.mjs';
 
@@ -18,7 +19,7 @@ const now = process.env.BUILD_NOW ? new Date(process.env.BUILD_NOW) : new Date()
 const today = jstYmd(now);
 const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '');
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/+$/, '');
-const OUT = path.join(ROOT, 'dist');
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, 'dist'); // テストでは別のフォルダに出す
 // アクセス解析（GoatCounter・Cookie不使用）。site.config.json の goatcounter_code が空なら読み込まない。プレビューでは読み込まない
 const GC = (process.env.GOATCOUNTER_CODE ?? CONFIG.goatcounter_code ?? '').trim(); // テスト用に環境変数でも指定可
 if (GC && !/^[a-z0-9][a-z0-9-]{1,48}$/.test(GC)) {
@@ -31,6 +32,8 @@ const analyticsTag = GC && !preview
 
 const entries = loadPosts();
 const { errors } = validateAll(entries, { now });
+const AREA_DATA = loadAreas();
+errors.push(...validateAreas(AREA_DATA, { now }).errors);
 if (errors.length) {
   for (const e of errors) console.error(`✗ ${e}`);
   console.error('データにエラーがあるためビルドを中止しました（node scripts/validate.mjs で詳細を確認）');
@@ -528,7 +531,7 @@ function related(post) {
   return out;
 }
 
-function spotCard(post, s, i) {
+function spotCard(post, s, i, info = s) {
   const labels = spotTags(s).map((t) => `<span class="label${t === '無料' ? ' label-free' : ''}">${esc(t)}</span>`);
   if (s.end_date && s.end_date >= today) labels.push(`<span class="label label-end">${num(md(s.end_date))}まで</span>`);
   const more = [
@@ -560,18 +563,63 @@ function spotCard(post, s, i) {
       ${s.official_url ? `<a href="${esc(s.official_url)}" ${ext} class="btn-outline">公式サイト</a>` : ''}
       <a href="${url(spotPath(s.spot_id))}" class="btn-outline">詳しく${icon.arrow(13)}</a>
     </div>
-    ${bookingLinks(s.spot_id)}
+    ${miniCta(info, s.spot_id)}
   </div>
 </article>`;
 }
 
-/** 予約・チケットのアフィリエイトリンク（site.config.json の booking）。「PR」を明示し、rel="sponsored" を付ける */
-function bookingLinks(spotId) {
-  const list = ((CONFIG.booking || {})[spotId] || []).filter((b) => b && /^https:\/\//.test(b.url || ''));
-  if (!list.length) return '';
-  return `<div class="booking" data-pr="1">
-      ${list.map((b) => `<a href="${esc(b.url)}" target="_blank" rel="sponsored noopener" class="btn-booking"><span class="pr-badge">PR</span>${esc(b.label || '予約・チケット')}${icon.external(13)}</a>`).join('\n      ')}
-    </div>`;
+// ---------- アフィリエイト（予約・チケット・宿・飲食）。リンクが無ければ何も出さない ----------
+const AREAS = AREA_DATA.areas;
+// PR 表記と rel はビルドで必ず付ける（データ側では書かない）
+const AFF_ATTRS = 'target="_blank" rel="sponsored nofollow noopener"';
+const PR_BAR = '<p class="pr-bar" data-pr="1">PR｜このページにはアフィリエイト広告が含まれています</p>';
+const AFF_TYPE = { ticket: 'チケット', activity: '体験', tour: 'ツアー', rental: 'レンタル', other: '予約', hotel: '泊まる', restaurant: '食べる' };
+const prio = (l) => (Number.isInteger(l.priority) ? l.priority : 5);
+const byPrio = (ls) => ls.map((l, i) => ({ l, i })).sort((a, b) => prio(a.l) - prio(b.l) || a.i - b.i).map((x) => x.l);
+/** スポットのリンクを { book: 予約・チケット, stay: 泊まる・食べる（スポットのもの＋エリアから受け継ぐもの） } に分ける */
+function affOf(info) {
+  const all = (info.affiliate_links || []).filter((l) => l && /^https:\/\//.test(l.url || ''));
+  const book = isFullyFree(info) ? [] : byPrio(all.filter((l) => BOOK_TYPES.includes(l.type)));
+  const seen = new Set();
+  const stay = [...byPrio(all.filter((l) => STAY_TYPES.includes(l.type))), ...areaLinksFor(info, AREAS)]
+    .filter((l) => /^https:\/\//.test(l.url || '') && !seen.has(l.url) && seen.add(l.url));
+  return { book, stay };
+}
+function affButton(l, cls, spotId = '') {
+  return `<a href="${esc(l.url)}" ${AFF_ATTRS} class="${cls}" data-aff="${esc(`${spotId || l.area || ''}/${l.provider}/${l.type}`)}"><span class="aff-label">${esc(l.label)}</span><span class="aff-provider">${esc(l.provider)}${icon.external(12)}</span></a>`;
+}
+/** 予約・チケットの box（料金・営業時間の表の直下）。主ボタン1つを大きく、ほかは副ボタン */
+function bookBox(info, spotId) {
+  const { book } = affOf(info);
+  if (!book.length) return '';
+  const [main, ...rest] = book;
+  return `<section class="aff-box aff-book" data-pr="1" aria-label="予約・チケット（広告）">
+      <p class="aff-head"><span class="pr-badge">PR</span>予約・チケット</p>
+      ${affButton(main, 'aff-btn aff-btn-main', spotId)}
+      ${main.note ? `<p class="aff-note">${esc(main.note)}</p>` : ''}
+      ${rest.length ? `<div class="aff-sub">${rest.map((l) => affButton(l, 'aff-btn aff-btn-sub', spotId)).join('')}</div>` : ''}
+      <p class="aff-disclaimer">外部の予約サイトに移動します。料金・空き状況はリンク先でご確認ください。</p>
+    </section>`;
+}
+/** 近くで泊まる・食べる（ページ下部）。スポットの宿・飲食リンクと、エリアマスタから受け継いだリンク */
+function stayBox(info, spotId) {
+  const { stay } = affOf(info);
+  if (!stay.length) return '';
+  return `<section class="sec" aria-labelledby="h-stay">
+  <div class="aff-box aff-stay" data-pr="1">
+    <p class="aff-head"><span class="pr-badge">PR</span><span id="h-stay">近くで泊まる・食べる</span></p>
+    <div class="aff-stay-list">
+      ${stay.map((l) => `<div class="aff-stay-item"><span class="aff-kind aff-kind-${l.type}">${AFF_TYPE[l.type]}</span>${affButton(l, 'aff-btn aff-btn-sub', spotId)}${l.note ? `<p class="aff-note">${esc(l.note)}</p>` : ''}</div>`).join('\n      ')}
+    </div>
+    <p class="aff-disclaimer">外部の予約サイトに移動します。</p>
+  </div>
+</section>`;
+}
+/** 特集の各スポット詳細の末尾に置く小さな予約ボタン */
+function miniCta(info, spotId) {
+  const { book } = affOf(info);
+  if (!book.length) return '';
+  return `<div class="aff-mini" data-pr="1"><span class="pr-badge">PR</span>${affButton(book[0], 'aff-btn aff-btn-mini', spotId)}</div>`;
 }
 /** スポットの詳細（ラベル・ポイント・料金などの表・地図／公式サイト・確認日）。特集ページとスポットページで共通 */
 function spotDetails(s) {
@@ -589,12 +637,12 @@ function spotDetails(s) {
     <dl class="spot-info">
       ${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n      ')}
     </dl>
+    ${bookBox(s, s.spot_id)}
     ${s.note ? `<p class="spot-note">※${esc(s.note)}</p>` : ''}
     <div class="spot-links">
       <a href="${esc(mapUrl(s))}" ${ext} class="btn-outline">${icon.pin(15)}地図で開く</a>
       ${s.official_url ? `<a href="${esc(s.official_url)}" ${ext} class="btn-outline">公式サイト</a>` : ''}
     </div>
-    ${bookingLinks(s.spot_id)}
     <p class="checked">情報確認日：${ymdJa(s.checked_at)}</p>`;
 }
 
@@ -606,11 +654,15 @@ function postPage(post) {
   const isDraftView = post.status === 'draft' || Date.parse(post.publish_at) > now.getTime();
   const rel = related(post);
   const answerUrl = esc(tiktokOf(post));
+  const spotIndex = new Map(spots.map((sp) => [sp.id, sp]));
+  const infoOf = (s) => (spotIndex.get(s.spot_id) || { info: s }).info;   // 別の特集で登録したリンクも使う
+  const bookable = post.spots.map((s, i) => ({ s, i, book: affOf(infoOf(s)).book })).filter((x) => x.book.length);
   const body = `${photo(post, hero, 'post-hero', { eager: true, alt: '' })}
 <section class="post-card">
   ${isDraftView ? `<p class="draft-flag">未公開（status: ${esc(post.status)} / 公開予定 ${esc(post.publish_at)}）</p>` : ''}
   <nav class="breadcrumb" aria-label="現在地"><a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(LIST_PATH)}?theme=${post.theme}">${esc(THEME[post.theme])}</a></nav>
   <h1 class="post-title">${esc(post.title)}</h1>
+  ${bookable.length ? PR_BAR : ''}
   ${post.lead ? `<p class="post-lead">${esc(post.lead)}</p>` : ''}
   <p class="post-meta">${num(dotDate(post.publish_at))} 公開 ・ ${post.spots.length}スポット ・ 情報確認 ${num(checkedText)}</p>
   <div class="post-actions">
@@ -636,7 +688,7 @@ function postPage(post) {
   <ol class="compare-list">
     ${post.spots.map((s, i) => `<li><a href="#spot-${i + 1}" class="compare-row">
       <span class="compare-num">${i + 1}</span>
-      <span class="compare-main"><span class="compare-name">${esc(s.name)}</span><span class="compare-area">${esc(placeLabel(s))}</span></span>
+      <span class="compare-main"><span class="compare-name">${esc(s.name)}</span><span class="compare-area">${esc(placeLabel(s))}${affOf(infoOf(s)).book.length ? '<span class="badge-book">予約可</span>' : ''}</span></span>
       <span class="compare-side"><span class="compare-price${isFree(s) ? ' free' : ''}">${esc(s.price)}</span>${s.close_time || s.end_date ? `<span class="compare-time">${s.close_time ? `${num(s.close_time)}まで` : ''}${s.close_time && s.end_date ? ' ・ ' : ''}${s.end_date ? `${num(md(s.end_date))}終了` : ''}</span>` : ''}</span>
     </a></li>`).join('\n    ')}
   </ol>
@@ -648,9 +700,19 @@ function postPage(post) {
     ${post.spots.map((s, i) => `<a href="#spot-${i + 1}" data-spot-nav="${i + 1}"><span class="num">${i + 1}</span>${esc(s.name.length > 7 ? `${s.name.slice(0, 7)}…` : s.name)}</a>`).join('\n    ')}
   </nav>
   <div class="spots">
-  ${post.spots.map((s, i) => spotCard(post, s, i)).join('\n  ')}
+  ${post.spots.map((s, i) => spotCard(post, s, i, infoOf(s))).join('\n  ')}
   </div>
 </section>
+
+${bookable.length ? `<section class="sec" aria-labelledby="h-book-sum">
+  <div class="aff-box aff-summary" data-pr="1">
+    <p class="aff-head"><span class="pr-badge">PR</span><span id="h-book-sum">この特集で予約できるスポット</span></p>
+    <ul class="aff-sum-list">
+      ${bookable.map(({ s, i, book }) => `<li><span class="aff-sum-num">${i + 1}</span><span class="aff-sum-name">${esc(s.name)}</span>${affButton(book[0], 'aff-btn aff-btn-mini', s.spot_id)}</li>`).join('\n      ')}
+    </ul>
+    <p class="aff-disclaimer">外部の予約サイトに移動します。料金・空き状況はリンク先でご確認ください。</p>
+  </div>
+</section>` : ''}
 
 ${post.question ? `<section class="band band-navy band-full question" aria-labelledby="h-question">
   ${bandHead({ ic: icon.chat(14), label: 'Question', title: esc(post.question), id: 'h-question', desc: 'あなたはどっち？' })}
@@ -703,6 +765,7 @@ function spotPage(sp) {
     crumbs: `<a href="${url('/')}">トップ</a><span aria-hidden="true">›</span><a href="${url(SPOTS_PATH)}">スポット一覧</a><span aria-hidden="true">›</span><span>${esc(s.name)}</span>`,
     ic: icon.spot(14), label: 'Spot', title: esc(s.name),
   })}
+${affOf(s).book.length || affOf(s).stay.length ? PR_BAR : ''}
 <p class="spot-page-area">${icon.pin(13)}${esc(s.area)} ・ ${esc(s.genre)}</p>
 <section class="sec spot-page">
   <article class="spot spot-single">
@@ -755,6 +818,8 @@ ${nearby.length ? `<section class="band band-blue" aria-labelledby="h-nearby">
     ${nearby.map((o) => spotTile(o)).join('\n    ')}
   </div>
 </section>` : ''}
+
+${stayBox(s, sp.id)}
 
 <section class="sec notes">
   <p class="notes-label">${icon.info(13)}ご利用にあたって</p>

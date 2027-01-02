@@ -41,8 +41,6 @@
     "アウトドア・体験": "assets/genre/outdoor.jpg"
   },
   "_area_photos_note": "area_photos / genre_photos / area_hero: エリア・ジャンルのカードとエリア別ページの写真（リポジトリ内のパス）。書いていないエリアは、そのエリアでいちばん多く紹介したスポットの写真を使う",
-  "booking": {},
-  "_booking_note": "booking: 予約・チケットのアフィリエイトリンク。スポットの spot_id ごとに [{\"label\": \"入場券を予約（アソビュー）\", \"url\": \"https://...\"}] を並べる。スポットのページと特集の詳細に「PR」付きのボタンで出る",
   "media_kit": {
     "as_of": "2026-12-26",
     "tiktok_followers": 657,

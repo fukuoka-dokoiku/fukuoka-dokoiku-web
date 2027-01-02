@@ -673,15 +673,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toc-photo.noimg .noimg-note { display: none; }
 .toc-photo.noimg .noimg-logo svg { width: 26px; height: 26px; }
 
-/* ---------- 予約リンク（アフィリエイト・PR） ---------- */
-.booking { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.btn-booking {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 14px; border-radius: 12px;
-  background: #fbf3d9; border: 1px solid #ecd9a0; color: #6b4f12; font-family: var(--round); font-size: 14px; font-weight: 700; text-decoration: none;
-}
-.btn-booking:hover { background: #f6e9bf; color: #6b4f12; }
-.pr-badge { padding: 1px 6px; border-radius: 4px; background: #8a6a1f; color: #fff; font-family: var(--latin); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; }
-
 /* ---------- お仕事のご依頼・媒体資料 ---------- */
 .work-print { margin-top: 14px; }
 .work-print .btn-band { border: 0; cursor: pointer; background: var(--blue); }
@@ -820,3 +811,41 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .spot-single .spot-links .btn-outline { white-space: nowrap; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
 .footer-links a { white-space: nowrap; margin: 0 !important; }
+
+/* ---------- アフィリエイト（PR）：PR表記バー・予約box・泊まる食べるbox・ミニCTA ---------- */
+.pr-bar {
+  margin: 8px 20px 0; padding: 6px 12px; border-radius: 8px; background: #f3f1e6; color: #5a5638;
+  font-size: 11.5px; line-height: 1.6;
+}
+.post-card .pr-bar { margin: 10px 0 0; }
+.pr-badge { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #8a6a1f; color: #fff; font-family: var(--latin); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; line-height: 1.6; }
+.aff-box { margin-top: 14px; padding: 14px; border-radius: 16px; background: #fbf3d9; border: 1px solid #ecd9a0; }
+.aff-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--round); font-size: 14px; font-weight: 700; color: #6b4f12; }
+.aff-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 12px; text-decoration: none;
+  font-family: var(--round); font-weight: 700;
+}
+.aff-btn .aff-provider { display: inline-flex; align-items: center; gap: 3px; font-family: var(--sans); font-size: 11px; font-weight: 500; opacity: 0.85; white-space: nowrap; }
+.aff-btn-main { min-height: 54px; padding: 10px 16px; background: #d9480f; color: #fff; font-size: 16px; box-shadow: 0 2px 8px rgba(217, 72, 15, 0.25); }
+.aff-btn-main:hover { background: #c03f0c; color: #fff; }
+.aff-btn-sub { min-height: 44px; padding: 8px 14px; background: #fff; color: #6b4f12; border: 1px solid #ecd9a0; font-size: 14px; }
+.aff-btn-sub:hover { border-color: #8a6a1f; color: #6b4f12; }
+.aff-btn-mini { min-height: 40px; padding: 6px 12px; background: #fff; color: #c03f0c; border: 1px solid #f0c8b0; font-size: 13px; flex: 1; }
+.aff-btn-mini:hover { border-color: #d9480f; color: #c03f0c; }
+.aff-sub { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.aff-note { margin-top: 4px; font-size: 11.5px; color: #6b5a35; }
+.aff-disclaimer { margin-top: 10px; font-size: 10.5px; color: #8a7a55; }
+.aff-stay-list { display: flex; flex-direction: column; gap: 10px; }
+.aff-stay-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.aff-stay-item .aff-btn { flex: 1; min-width: 0; }
+.aff-stay-item .aff-note { flex-basis: 100%; }
+.aff-kind { flex: 0 0 auto; padding: 3px 8px; border-radius: 999px; font-family: var(--round); font-size: 11px; font-weight: 700; color: #fff; background: #167da7; }
+.aff-kind-restaurant { background: #9c3d22; }
+.aff-mini { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.badge-book { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: #d9480f; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.7; vertical-align: 1px; }
+.aff-sum-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.aff-sum-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 10px; align-items: center; }
+.aff-sum-num { width: 24px; height: 24px; border-radius: 50%; background: #b4530e; color: #fff; font-family: var(--latin); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.aff-sum-name { font-family: var(--round); font-weight: 700; font-size: 14px; }
+.aff-sum-list .aff-btn { grid-column: 2; }
+.spot-single .aff-box { margin-bottom: 4px; }

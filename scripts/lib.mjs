@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PREF, WARDS, PLACE_KEYWORDS, CATEGORIES, GENRE_KEYWORDS } from './taxonomy.mjs';
+import { PREF, WARDS, PLACE_KEYWORDS, CATEGORIES, GENRE_KEYWORDS, CITY_SLUGS as CITY_SLUGS_LOCAL } from './taxonomy.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA_DIR = process.env.DATA_DIR
@@ -186,6 +186,14 @@ export function validateAll(
     }
     post.spots.forEach((s, i) => {
       const label = `spots[${i}] ${s.name}`;
+      if (s.affiliate_links) {
+        const r = checkAffiliateLinks(s.affiliate_links, label, { now });
+        r.errors.forEach(err);
+        r.warnings.forEach(warn);
+        if (isFullyFree(s) && s.affiliate_links.some((l) => BOOK_TYPES.includes(l.type))) {
+          warn(`${label}: 無料のスポットなので、予約・チケットのリンク（${s.affiliate_links.filter((l) => BOOK_TYPES.includes(l.type)).map((l) => l.type).join('・')}）はサイトに表示されません（宿・飲食のリンクは表示されます）`);
+        }
+      }
       if (seen.has(s.spot_id)) err(`${label}: spot_id "${s.spot_id}" がこの特集の中で重複しています`);
       seen.add(s.spot_id);
       if (!isRealDate(s.checked_at)) err(`${label}: checked_at ${s.checked_at} が存在しない日付です`);
@@ -261,7 +269,7 @@ export const tiktokVideoId = (u) => {
 
 // ---------- スポット個別ページ用の集約 ----------
 /** 特集をまたいで変わらない情報。最新の記録に無いときだけ、古い記録の値で補う */
-const STABLE_FIELDS = ['official_url', 'address', 'access', 'map_query'];
+const STABLE_FIELDS = ['official_url', 'address', 'access', 'map_query', 'affiliate_links'];
 
 /**
  * 公開中の特集から spot_id ごとにスポットをまとめる。
@@ -335,3 +343,97 @@ export const categoryKey = (s) => {
   const { big, small } = categoryOf(s);
   return `${big}/${small}`;
 };
+
+
+// ---------- アフィリエイト（予約・チケット・宿・飲食） ----------
+/** 予約・チケットの box に出す種類 */
+export const BOOK_TYPES = ['ticket', 'activity', 'tour', 'rental', 'other'];
+/** 「近くで泊まる・食べる」の box に出す種類 */
+export const STAY_TYPES = ['hotel', 'restaurant'];
+/** エリアマスタ（エリアごとの宿・飲食リンク）。市町村（例: 福岡市）か 市町村/区（例: 福岡市/博多区）ごとに書く */
+export const AREAS_PATH = process.env.AREAS_PATH ? path.resolve(process.env.AREAS_PATH) : path.join(ROOT, 'data', 'areas.json');
+export function loadAreas(file = AREAS_PATH) {
+  if (!fs.existsSync(file)) return { areas: {}, parseError: null };
+  try {
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return { areas: (j && j.areas) || {}, raw: j, parseError: null };
+  } catch (e) {
+    return { areas: {}, parseError: e.message };
+  }
+}
+
+// 公開してはいけないリンク（テスト用・書きかけ）の目印
+const DUMMY_HOSTS = /(^|\.)(example\.(com|org|net)|localhost|test|invalid)$/i;
+const DUMMY_WORDS = /dummy|xxxx|your[-_]?id|todo|placeholder|ダミー/i;
+/** アフィリエイトリンク1つを確かめる。返り値はエラーの文（無ければ空の配列） */
+export function checkAffiliateUrl(url) {
+  const out = [];
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return [`URL として読めません（${JSON.stringify(url)}）`];
+  }
+  if (u.protocol !== 'https:') out.push('URL は https:// から始めてください');
+  if (!u.hostname.includes('.')) out.push(`URL のドメインが正しくありません（${u.hostname}）`);
+  if (DUMMY_HOSTS.test(u.hostname) || DUMMY_WORDS.test(url)) out.push('テスト用・書きかけのリンクのようです。アフィリエイトの会社で作った本物のリンクを書いてください（ダミーは公開しません）');
+  if (/\s/.test(url)) out.push('URL に空白が入っています');
+  return out;
+}
+/** affiliate_links（配列）の中身を確かめる。schema で形は確認済みの前提 */
+export function checkAffiliateLinks(links, label, { now = new Date(), staleDays = 180 } = {}) {
+  const errors = [];
+  const warnings = [];
+  const urls = new Set();
+  (links || []).forEach((l, i) => {
+    const at = `${label} affiliate_links[${i}]（${l.provider}）`;
+    for (const m of checkAffiliateUrl(l.url)) errors.push(`${at}: ${m}`);
+    if (urls.has(l.url)) errors.push(`${at}: 同じURLが2回書かれています`);
+    urls.add(l.url);
+    if (l.priority != null && !(Number.isInteger(l.priority) && l.priority >= 1 && l.priority <= 9)) errors.push(`${at}: priority は 1〜9 の整数にしてください`);
+    if (l.checked_at) {
+      const t = Date.parse(`${l.checked_at}T00:00:00+09:00`);
+      if (Number.isNaN(t)) errors.push(`${at}: checked_at ${l.checked_at} が正しい日付ではありません`);
+      else if ((now.getTime() - t) / 86400000 > staleDays) warnings.push(`${at}: リンクの確認日 ${l.checked_at} から${staleDays}日以上たっています。リンク切れ・キャンペーン終了がないか確認してください`);
+    }
+  });
+  return { errors, warnings };
+}
+/** エリアマスタを確かめる */
+export function validateAreas({ areas, raw, parseError }, { now = new Date() } = {}) {
+  const errors = [];
+  const warnings = [];
+  if (parseError) return { errors: [`data/areas.json: JSONとして読めません: ${parseError}`], warnings };
+  if (raw && typeof raw !== 'object') return { errors: ['data/areas.json: 中身はオブジェクトにしてください'], warnings };
+  for (const [key, v] of Object.entries(areas || {})) {
+    const at = `data/areas.json: ${key}`;
+    const [city, ward] = key.split('/');
+    if (!CITY_SLUGS_LOCAL[city] || (ward && !(WARDS[city] || []).includes(ward))) errors.push(`${at}: エリア名が分かりません（「福岡市」や「福岡市/博多区」の形で書いてください）`);
+    for (const slot of Object.keys(v || {})) {
+      if (!['stay', 'eat'].includes(slot)) errors.push(`${at}.${slot}: 知らない項目です（stay＝宿、eat＝飲食 だけ書けます）`);
+    }
+    for (const [slot, type] of [['stay', 'hotel'], ['eat', 'restaurant']]) {
+      const l = v && v[slot];
+      if (!l) continue;
+      const se = checkSchema(l, SCHEMA.$defs.affiliate_link, SCHEMA, `${at}.${slot}`);
+      errors.push(...se.map((m) => `data/areas.json: ${m}`));
+      if (se.length) continue;
+      if (l.type !== type) errors.push(`${at}.${slot}: type は "${type}" にしてください`);
+      const r = checkAffiliateLinks([l], `${at}.${slot}`, { now });
+      errors.push(...r.errors.map((m) => m.replace(/ affiliate_links\[0\]/, '')));
+      warnings.push(...r.warnings.map((m) => m.replace(/ affiliate_links\[0\]/, '')));
+    }
+  }
+  return { errors, warnings };
+}
+/** スポットが受け継ぐエリアの宿・飲食リンク（区 → 市町村の順に、いちばん細かいエリアのものを使う） */
+export function areaLinksFor(info, areas) {
+  const keys = placeKeys(info).slice().reverse();
+  const pick = (slot) => {
+    for (const k of keys) if (areas[k] && areas[k][slot]) return { ...areas[k][slot], area: k };
+    return null;
+  };
+  return [pick('stay'), pick('eat')].filter(Boolean);
+}
+/** 予約 box を出さない「完全に無料」のスポット（一部有料・料金の記載があるものは出す） */
+export const isFullyFree = (s) => isFree(s) && !/有料|円/.test(String(s.price));
