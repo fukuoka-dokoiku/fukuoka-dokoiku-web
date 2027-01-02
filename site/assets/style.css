@@ -844,3 +844,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .aff-sum-name { font-family: var(--round); font-weight: 700; font-size: 14px; }
 .aff-sum-list .aff-btn { grid-column: 2; }
 .spot-single .aff-box { margin-bottom: 4px; }
+
+/* ---------- 写真の直下の予約ボタン（PR） ---------- */
+.photo-cta { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 0; }
+.photo-cta-btn {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border-radius: 14px;
+  background: #d9480f; color: #fff; text-decoration: none; font-family: var(--round); font-weight: 700; font-size: 16px;
+  box-shadow: 0 3px 10px rgba(217, 72, 15, 0.3);
+}
+.photo-cta-btn:hover { background: #b93c0b; color: #fff; }
+.photo-cta-btn-2 { background: #0f5f80; box-shadow: 0 3px 10px rgba(15, 95, 128, 0.3); }
+.photo-cta-btn-2:hover { background: #0b4a64; }
+.photo-cta-btn .pr-badge { background: rgba(255, 255, 255, 0.24); }
+.photo-cta-text { flex: 1; min-width: 0; }
+.photo-cta-provider { display: inline-flex; align-items: center; gap: 3px; font-family: var(--sans); font-size: 11px; font-weight: 500; opacity: 0.9; white-space: nowrap; }
+/* 下部「近くで泊まる・遊ぶ・食べる」のボタンも、写真の直下のボタンと同じ文字の大きさ・色に */
+.aff-stay .aff-btn {
+  min-height: 52px; padding: 8px 14px; border: 0; border-radius: 14px; color: #fff; font-size: 16px;
+  background: #0f5f80; box-shadow: 0 3px 10px rgba(15, 95, 128, 0.3);
+}
+.aff-stay .aff-btn:hover { color: #fff; filter: brightness(0.9); }
+.aff-stay .aff-kind-stay + .aff-btn { background: #d9480f; box-shadow: 0 3px 10px rgba(217, 72, 15, 0.3); }
+.aff-stay .aff-kind-play + .aff-btn { background: #0f5f80; }
+.aff-stay .aff-kind-eat + .aff-btn { background: #9c3d22; box-shadow: 0 3px 10px rgba(156, 61, 34, 0.3); }
+.aff-stay .aff-btn .aff-provider { font-size: 11px; opacity: 0.9; }
+.aff-kind-stay { background: #d9480f; }
+.aff-kind-play { background: #0f5f80; }
+/* 文言（動詞）を1行で全部見せ、予約サイト名はその下に小さく */
+.photo-cta-btn { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; }
+.photo-cta-btn .pr-badge { grid-row: 1 / span 2; }
+.photo-cta-text, .photo-cta-provider { grid-column: 2; }
+.aff-stay .aff-btn { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+.photo-cta-text, .aff-stay .aff-label { letter-spacing: 0; line-height: 1.35; }
+.photo-cta-provider, .aff-stay .aff-provider { line-height: 1.4; }
