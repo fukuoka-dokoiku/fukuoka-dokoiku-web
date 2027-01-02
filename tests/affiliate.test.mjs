@@ -56,6 +56,10 @@ test('リンクがあると PR 表記・予約 box・泊まる食べる box・�
     areas: {
       福岡市: { stay: { provider: '楽天トラベル', type: 'hotel', label: '福岡市の宿を探す', url: 'https://travel.rakuten.co.jp/test-5/' } },
       '福岡市/博多区': { eat: { provider: 'ホットペッパー', type: 'restaurant', label: '博多区のお店を探す', url: 'https://www.hotpepper.jp/test-6/' } },
+      福岡県: {
+        stay: { provider: '楽天トラベル', type: 'hotel', label: '福岡県の宿', url: 'https://a.r10.to/test-8' },   // 福岡市の宿が優先される
+        play: { provider: '楽天トラベル', type: 'activity', label: '遊び・体験を探す', url: 'https://a.r10.to/test-7' },
+      },
     },
   });
   const cafe = read('s/sample-cafe-b/index.html');
@@ -66,7 +70,7 @@ test('リンクがあると PR 表記・予約 box・泊まる食べる box・�
   assert.match(cafe, /class="aff-btn aff-btn-sub"[^>]*><span class="aff-label">席を予約する/);
   assert.match(cafe, /前売りで割引あり/);
   // 下部：スポットの飲食リンク＋エリア（福岡市）の宿を自動で受け継ぐ
-  assert.match(cafe, /近くで泊まる・食べる/);
+  assert.match(cafe, /近くで泊まる・遊ぶ・食べる/);                                   // 福岡県の「遊ぶ」も受け継ぐ
   assert.match(cafe, /近くのお店を探す/);
   assert.match(cafe, /福岡市の宿を探す/);
   assert.match(cafe, /このページには広告（アフィリエイトリンク・PR）を含みます/);   // フッター
@@ -75,10 +79,15 @@ test('リンクがあると PR 表記・予約 box・泊まる食べる box・�
   assert.doesNotMatch(park, /aff-book|test-4/);
   assert.match(park, /aff-stay/);
   assert.match(park, /pr-bar/);
+  assert.doesNotMatch(park, /福岡県の宿/);                                          // 細かいエリア（福岡市）のものを使う
   // リンクを書いていない博多区のスポットも、区（飲食）と市（宿）のリンクを受け継ぐ
   const shrine = read('s/sample-shrine-g/index.html');
   assert.match(shrine, /博多区のお店を探す/);
   assert.match(shrine, /福岡市の宿を探す/);
+  // 福岡県（いちばん広いエリア）の遊び・体験は全スポットへ。見出しは出ている種類に合わせる
+  assert.match(shrine, /<span id="h-stay">近くで泊まる・遊ぶ・食べる<\/span>/);
+  assert.match(shrine, /<span class="aff-kind aff-kind-play">遊ぶ<\/span><a href="https:\/\/a\.r10\.to\/test-7" target="_blank" rel="sponsored nofollow noopener"/);
+  assert.doesNotMatch(shrine, /aff-book/);                                          // エリアのリンクは予約 box には入れない
   // 特集ページ
   const post = read('p/sample-date/index.html');
   assert.match(post, /pr-bar/);
@@ -117,6 +126,8 @@ test('データチェック：affiliate_links の形・URL・priority、無料�
 test('エリアマスタのチェック：エリア名・type・URL', () => {
   const ok = { provider: '楽天トラベル', type: 'hotel', label: '宿を探す', url: 'https://travel.rakuten.co.jp/x/' };
   assert.deepEqual(validateAreas({ areas: { 福岡市: { stay: ok } } }).errors, []);
+  assert.deepEqual(validateAreas({ areas: { 福岡県: { stay: ok, play: { ...ok, type: 'activity' } } } }).errors, []);
+  assert.ok(validateAreas({ areas: { 福岡県: { play: { ...ok, type: 'hotel' } } } }).errors.length);
   assert.ok(validateAreas({ areas: { 大阪市: { stay: ok } } }).errors.length);
   assert.ok(validateAreas({ areas: { 福岡市: { stay: { ...ok, type: 'restaurant' } } } }).errors.length);
   assert.ok(validateAreas({ areas: { 福岡市: { stay: { ...ok, url: 'http://x.jp' } } } }).errors.length);
