@@ -69,6 +69,10 @@ test('リンクがあると PR 表記・予約 box・泊まる食べる box・�
   assert.match(cafe, /<a href="https:\/\/www\.asoview\.com\/item\/ticket\/test-1\/" target="_blank" rel="sponsored nofollow noopener" class="aff-btn aff-btn-main"/);
   assert.match(cafe, /class="aff-btn aff-btn-sub"[^>]*><span class="aff-label">席を予約する/);
   assert.match(cafe, /前売りで割引あり/);
+  // 写真の直下の予約ボタン：スポットの予約（主ボタンのリンク）→ エリアの宿、の2つ。文言は動詞
+  assert.match(cafe, /spot-photo[\s\S]*?<div class="photo-cta" data-pr="1">[\s\S]*?<div class="spot-actions">/);
+  assert.match(cafe, /<a href="https:\/\/www\.asoview\.com\/item\/ticket\/test-1\/" target="_blank" rel="sponsored nofollow noopener" class="photo-cta-btn"[^>]*><span class="pr-badge">PR<\/span><span class="photo-cta-text">チケットを予約する/);
+  assert.match(cafe, /class="photo-cta-btn photo-cta-btn-2"[^>]*>[\s\S]*?近くの宿を予約する/);
   // 下部：スポットの飲食リンク＋エリア（福岡市）の宿を自動で受け継ぐ
   assert.match(cafe, /近くで泊まる・遊ぶ・食べる/);                                   // 福岡県の「遊ぶ」も受け継ぐ
   assert.match(cafe, /近くのお店を探す/);
@@ -79,7 +83,8 @@ test('リンクがあると PR 表記・予約 box・泊まる食べる box・�
   assert.doesNotMatch(park, /aff-book|test-4/);
   assert.match(park, /aff-stay/);
   assert.match(park, /pr-bar/);
-  assert.doesNotMatch(park, /福岡県の宿/);                                          // 細かいエリア（福岡市）のものを使う
+  assert.doesNotMatch(park, /福岡県の宿/);
+  assert.match(park, /近くの宿を予約する[\s\S]*遊び・体験を予約する/);                  // 無料スポットは宿と遊び・体験のボタン                                          // 細かいエリア（福岡市）のものを使う
   // リンクを書いていない博多区のスポットも、区（飲食）と市（宿）のリンクを受け継ぐ
   const shrine = read('s/sample-shrine-g/index.html');
   assert.match(shrine, /博多区のお店を探す/);

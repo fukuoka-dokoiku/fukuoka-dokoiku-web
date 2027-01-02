@@ -588,6 +588,22 @@ function affOf(info) {
 function affButton(l, cls, spotId = '') {
   return `<a href="${esc(l.url)}" ${AFF_ATTRS} class="${cls}" data-aff="${esc(`${spotId || l.area || ''}/${l.provider}/${l.type}`)}"><span class="aff-label">${esc(l.label)}</span><span class="aff-provider">${esc(l.provider)}${icon.external(12)}</span></a>`;
 }
+/** 写真の直下の予約ボタン（最大2つ）。スポットの予約リンク → エリアの宿 → エリアの遊び・体験 の順。文言は行動が分かる動詞にそろえる */
+const CTA_VERB = { ticket: 'チケットを予約する', activity: '体験を予約する', tour: 'ツアーを予約する', rental: 'レンタルを予約する', other: '予約する', hotel: '近くの宿を予約する', restaurant: 'お店を予約する' };
+const CTA_PLAY_VERB = '遊び・体験を予約する';
+function photoCta(info, spotId) {
+  const { book, stay } = affOf(info);
+  const pick = [];
+  if (book[0]) pick.push({ l: book[0], text: CTA_VERB[book[0].type] });
+  const hotel = stay.find((l) => l.type === 'hotel');
+  if (hotel) pick.push({ l: hotel, text: CTA_VERB.hotel });
+  const play = stay.find((l) => l.slot === 'play' || BOOK_TYPES.includes(l.type));
+  if (play && pick.length < 2) pick.push({ l: play, text: CTA_PLAY_VERB });
+  if (!pick.length) return '';
+  return `<div class="photo-cta" data-pr="1">
+      ${pick.slice(0, 2).map(({ l, text }, i) => `<a href="${esc(l.url)}" ${AFF_ATTRS} class="photo-cta-btn${i ? ' photo-cta-btn-2' : ''}" data-aff="${esc(`${spotId}/${l.provider}/${l.type}/photo`)}"><span class="pr-badge">PR</span><span class="photo-cta-text">${esc(text)}</span><span class="photo-cta-provider">${esc(l.provider)}${icon.external(12)}</span></a>`).join('\n      ')}
+    </div>`;
+}
 /** 予約・チケットの box（料金・営業時間の表の直下）。主ボタン1つを大きく、ほかは副ボタン */
 function bookBox(info, spotId) {
   const { book } = affOf(info);
@@ -775,6 +791,7 @@ ${affOf(s).book.length || affOf(s).stay.length ? PR_BAR : ''}
 <section class="sec spot-page">
   <article class="spot spot-single">
     ${spotPhoto(sp, 'spot-photo', { eager: true, alt: `${s.name}のイメージ写真` })}
+    ${photoCta(s, sp.id)}
     <div class="spot-actions">
       ${saveButton(sp, 'btn-action')}
       <button type="button" class="btn-action" data-share>${icon.share(18)}<span>共有</span></button>
