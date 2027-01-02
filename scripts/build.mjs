@@ -780,8 +780,8 @@ ${affOf(s).book.length || affOf(s).stay.length ? PR_BAR : ''}
       ${spotDetails(s)}
     </div>
   </article>
-  <div class="map-box" data-map="${esc(`https://maps.google.com/maps?q=${encodeURIComponent(s.map_query || s.name)}&output=embed&hl=ja`)}">
-    <button type="button" class="map-load">${icon.pin(18)}<span>タップして地図を表示</span><small>Googleマップを読み込みます</small></button>
+  <div class="map-box">
+    <iframe src="${esc(`https://maps.google.com/maps?q=${encodeURIComponent(s.map_query || s.name)}&output=embed&hl=ja`)}" title="${esc(s.name)}の地図" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   </div>
 </section>
 
