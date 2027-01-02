@@ -98,7 +98,8 @@ test('お手本データでサイトを生成できる', () => {
   assert.match(read('saved/index.html'), /id="saved-list"/);
   // スポットページ：タップで読み込む地図、構造化データ
   const spotLd = read('s/sample-cafe-b/index.html');
-  assert.match(spotLd, /class="map-box" data-map="https:\/\/maps\.google\.com\/maps\?q=/);
+  assert.match(spotLd, /<div class="map-box">\s*<iframe src="https:\/\/maps\.google\.com\/maps\?q=[^"]*&amp;output=embed[^"]*" title="サンプル珈琲店の地図"/);   // 地図はページを開いた時点で表示（タップ不要）
+  assert.doesNotMatch(spotLd, /map-load|タップして地図を表示/);
   assert.match(spotLd, /"@type":"TouristAttraction"/);
   // お仕事のご依頼（媒体資料）：数字・PR表記の方針・DMへの導線
   const work = read('work/index.html');

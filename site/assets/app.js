@@ -91,17 +91,6 @@
     savedList.addEventListener('click', function () { setTimeout(drawSaved, 0); });
   }
 
-  // ---------- 地図：タップしてから読み込む（ページを重くしない） ----------
-  $$('.map-box').forEach(function (box) {
-    var b = $('.map-load', box);
-    if (!b) return;
-    b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = box.getAttribute('data-map'); f.title = '地図'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-      box.textContent = ''; box.appendChild(f); box.classList.add('is-loaded');
-    });
-  });
-
   // ---------- 特集ページ：いま見ているスポットの番号を光らせる ----------
   var navLinks = $$('[data-spot-nav]');
   if (navLinks.length && 'IntersectionObserver' in window) {
